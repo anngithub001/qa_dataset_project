@@ -1,0 +1,14 @@
+# Ignore virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Generated output folders
+output/extracted_text/
+output/contexts/
+
+# OS files
+.DS_Store
+

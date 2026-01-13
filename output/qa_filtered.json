@@ -1,0 +1,452 @@
+[
+  {
+    "context": "CHAPTER 1 INTRODUCTION Mood disorder is a very highly prevalent and frequently recurring group of disorders with a high mortality attributable to suicide [1] , they include primarily unipolar depression (UD) and bipolar disorder (BD) A disorder such as mood disorder can throw your day-to-day life into chaos. There are many types of mental health issues but Unipolar Depression (UD) and Bipolar Disorder (BD) are the two most commonly diagnosed mood disorders that share many similar symptoms. Unipolar Depression (UD) is primarily characterised by a consistently low mood over a long period of time.",
+    "question": "What are the two most commonly diagnosed mood disorders?",
+    "answer": "Unipolar Depression (UD) and Bipolar Disorder (BD)",
+    "confidence": 0.5357416721817572
+  },
+  {
+    "context": "Bipolar Disorder (BD) is characterised by periods of high mood such as mania or hypomania, where there is an increase in activity and racing thoughts, followed by depressive phases characterised by a slowing of thought, low mood, reduced energy and lack of motivation. Both UD and BD have persistent disturbances in emotional, cognitive and behavioural functioning [4]. However, BD presents initially with depressive episodes. As a result, because of their similar symptoms, it can be difficult to differentiate between the two disorders. In fact, misdiagnosis is very common, as BD can also present with depressive episodes which make the depressive phase of the disorder resemble UD",
+    "question": "What is the difference between BD and UD?",
+    "answer": "persistent disturbances in emotional, cognitive and behavioural functioning",
+    "confidence": 0.4098101854324341
+  },
+  {
+    "context": "Research has shown that 40% to 69% of BD cases are misdiagnosed initially [5,6]. Misdiagnosis of BD can have serious consequences, including inappropriate medication, risk of inducing manic symptoms, longer duration of untreated illness, higher recurrence rates, increased suicidal tendencies and in general poorer treatment outcome [5,7–10]. Database searches (n=2555) 2555 abstracts © PsycINFO (n=90) PubMed (n=114) IEEE Xplore (n=231) Embase (n=356) - Web of Science (n=782) 1013 duplicates Scopus (n=982) ia Identification Ad Studies screened 1542 abstracts independently by 2 authors (RZ and XW) based on titles and abstracts Election supervised by acts excluded after initial the last author (YF) 2 of titles and abstracts Screening Manuscripts reviewed 89 fll texts 68 full text studies excluded: 35 studies used digital phenotypes but studies accor ish between UD and BD eligibility erterin. and or eiasify UD, BD, and HC decision discussed wit 11 studies did not apply digital the last author (YF) phenotypes for cassifeation IT studies used digical phenotypes for tracking emotional states or prediction II studies were protocols, introductions to machine learning methods, or reviews Inclusion of original Eligibility Study included in the final collection (n=21): ‘Smartphone apps (n=6) levices (n-3",
+    "question": "How many studies did not apply digital phenotypes for cassifeation?",
+    "answer": "11",
+    "confidence": 0.7336511611938477
+  },
+  {
+    "context": "Research has shown that 40% to 69% of BD cases are misdiagnosed initially [5,6]. Misdiagnosis of BD can have serious consequences, including inappropriate medication, risk of inducing manic symptoms, longer duration of untreated illness, higher recurrence rates, increased suicidal tendencies and in general poorer treatment outcome [5,7–10]. Database searches (n=2555) 2555 abstracts © PsycINFO (n=90) PubMed (n=114) IEEE Xplore (n=231) Embase (n=356) - Web of Science (n=782) 1013 duplicates Scopus (n=982) ia Identification Ad Studies screened 1542 abstracts independently by 2 authors (RZ and XW) based on titles and abstracts Election supervised by acts excluded after initial the last author (YF) 2 of titles and abstracts Screening Manuscripts reviewed 89 fll texts 68 full text studies excluded: 35 studies used digital phenotypes but studies accor ish between UD and BD eligibility erterin. and or eiasify UD, BD, and HC decision discussed wit 11 studies did not apply digital the last author (YF) phenotypes for cassifeation IT studies used digical phenotypes for tracking emotional states or prediction II studies were protocols, introductions to machine learning methods, or reviews Inclusion of original Eligibility Study included in the final collection (n=21): ‘Smartphone apps (n=6) levices (n-3",
+    "question": "How many studies did not use digital phenotypes for cassifeation?",
+    "answer": "11",
+    "confidence": 0.6218716502189636
+  },
+  {
+    "context": ") Au 1 recordings (n=11) Multimodal technology (n=1) Included Figure 1. Flowchart of review process and study selection. BD: bipolar disorder; UD: unipolar depression. With the growing use of devices in our daily lives, it is now possible to use these to gain a more continuous and less subjective understanding of our mental health. Digital phenotyping is a technique of using the day- to-day behaviour collected from a device such as a smartphone or wearables to gain information on our moods and activities.",
+    "question": "What is a BD?",
+    "answer": "bipolar disorder",
+    "confidence": 0.9716718792915344
+  },
+  {
+    "context": ") Au 1 recordings (n=11) Multimodal technology (n=1) Included Figure 1. Flowchart of review process and study selection. BD: bipolar disorder; UD: unipolar depression. With the growing use of devices in our daily lives, it is now possible to use these to gain a more continuous and less subjective understanding of our mental health. Digital phenotyping is a technique of using the day- to-day behaviour collected from a device such as a smartphone or wearables to gain information on our moods and activities.",
+    "question": "What is a BD/UD?",
+    "answer": "bipolar disorder",
+    "confidence": 0.9200460910797119
+  },
+  {
+    "context": ") Au 1 recordings (n=11) Multimodal technology (n=1) Included Figure 1. Flowchart of review process and study selection. BD: bipolar disorder; UD: unipolar depression. With the growing use of devices in our daily lives, it is now possible to use these to gain a more continuous and less subjective understanding of our mental health. Digital phenotyping is a technique of using the day- to-day behaviour collected from a device such as a smartphone or wearables to gain information on our moods and activities.",
+    "question": "What is the type of depression that is BD?",
+    "answer": "bipolar disorder",
+    "confidence": 0.8882755041122437
+  },
+  {
+    "context": "This is done by looking at the digital indicators of mobility (using GPS), sleep duration and regularity, frequency of communication, time spent using the phone, and general activity level, and using these as inputs to a machine learning model, allowing the model to learn the patterns within the data and differentiate between the two conditions. This work aims to show how digital data, in combination with ai, can provide a useful tool to help improve accuracy in diagnosis and early detection of mood related disorders. In this seminar report, I showed a simple ai approach to show how behavioural data can be used to classify UD and BD. A Random Forest machine learning model was created in Python and streamlit was used to create an easy-to-use interface. SHAP explanations were also included to show which features typically influenced the model (e.g. sleep, activity, or mobility).",
+    "question": "What did the Random Forest machine learning model use to classify UD and BD?",
+    "answer": "behavioural data",
+    "confidence": 0.46048271656036377
+  },
+  {
+    "context": "This is done by looking at the digital indicators of mobility (using GPS), sleep duration and regularity, frequency of communication, time spent using the phone, and general activity level, and using these as inputs to a machine learning model, allowing the model to learn the patterns within the data and differentiate between the two conditions. This work aims to show how digital data, in combination with ai, can provide a useful tool to help improve accuracy in diagnosis and early detection of mood related disorders. In this seminar report, I showed a simple ai approach to show how behavioural data can be used to classify UD and BD. A Random Forest machine learning model was created in Python and streamlit was used to create an easy-to-use interface. SHAP explanations were also included to show which features typically influenced the model (e.g. sleep, activity, or mobility).",
+    "question": "What did the Random Forest machine learning model use to help classify UD and BD?",
+    "answer": "behavioural data",
+    "confidence": 0.49845385551452637
+  },
+  {
+    "context": "Encourages sustainable, data-driven mental healthcare accessible through smartphones and wearables. Supports preventive healthcare by identifying behavioral changes before severe symptoms appear. Aligns with: Target 3.4 — “Reduce premature mortality and promote mental health and well-being.” GOOD HEALTH AND WELL-BEING ¥ Figure 2. represents SDG 3, which focuses on ensuring healthy lives and promoting well-being for all. It highlights the global commitment to improving physical and mental health outcomes.",
+    "question": "What is the focus of SDG 3?",
+    "answer": "ensuring healthy lives and promoting well-being for all",
+    "confidence": 0.7365202307701111
+  },
+  {
+    "context": "Encourages sustainable, data-driven mental healthcare accessible through smartphones and wearables. Supports preventive healthcare by identifying behavioral changes before severe symptoms appear. Aligns with: Target 3.4 — “Reduce premature mortality and promote mental health and well-being.” GOOD HEALTH AND WELL-BEING ¥ Figure 2. represents SDG 3, which focuses on ensuring healthy lives and promoting well-being for all. It highlights the global commitment to improving physical and mental health outcomes.",
+    "question": "What is the goal of SDG 3?",
+    "answer": "ensuring healthy lives and promoting well-being for all",
+    "confidence": 0.7022789716720581
+  },
+  {
+    "context": "Encourages sustainable, data-driven mental healthcare accessible through smartphones and wearables. Supports preventive healthcare by identifying behavioral changes before severe symptoms appear. Aligns with: Target 3.4 — “Reduce premature mortality and promote mental health and well-being.” GOOD HEALTH AND WELL-BEING ¥ Figure 2. represents SDG 3, which focuses on ensuring healthy lives and promoting well-being for all. It highlights the global commitment to improving physical and mental health outcomes.",
+    "question": "What is the focus of the SDG 3?",
+    "answer": "ensuring healthy lives and promoting well-being for all",
+    "confidence": 0.7119584083557129
+  },
+  {
+    "context": "For instance, accelerometer information can help understand basic aspects of movement and activity. GPS readings can help understand basic aspects of mobility and day-to-day travel patterns. How a person uses their screen (e.g., how often they check their phone and how long they interact with an app) can provide clues about their focus, interest, and cognitive energy. With regard to smartphone-based approaches, In addition to smartphone sensors, Wearable devices or sensors are tools that can be worn by individuals to monitor their physiological and behavioral information, such as heart rate, movement, and temperature, and thus provide continuous and noninvasive monitoring of health and activity patterns. Three out of twenty-one studies used such devices, and 2 (67%) of studies classified UD, BD and 1 study directly discriminated between UD and BD.",
+    "question": "What can help a person understand basic aspects of movement and activity?",
+    "answer": "accelerometer information",
+    "confidence": 0.8358087525703013
+  },
+  {
+    "context": "For instance, accelerometer information can help understand basic aspects of movement and activity. GPS readings can help understand basic aspects of mobility and day-to-day travel patterns. How a person uses their screen (e.g., how often they check their phone and how long they interact with an app) can provide clues about their focus, interest, and cognitive energy. With regard to smartphone-based approaches, In addition to smartphone sensors, Wearable devices or sensors are tools that can be worn by individuals to monitor their physiological and behavioral information, such as heart rate, movement, and temperature, and thus provide continuous and noninvasive monitoring of health and activity patterns. Three out of twenty-one studies used such devices, and 2 (67%) of studies classified UD, BD and 1 study directly discriminated between UD and BD.",
+    "question": "What information can help a person understand basic aspects of movement and activity?",
+    "answer": "accelerometer",
+    "confidence": 0.7997019887843635
+  },
+  {
+    "context": "For instance, accelerometer information can help understand basic aspects of movement and activity. GPS readings can help understand basic aspects of mobility and day-to-day travel patterns. How a person uses their screen (e.g., how often they check their phone and how long they interact with an app) can provide clues about their focus, interest, and cognitive energy. With regard to smartphone-based approaches, In addition to smartphone sensors, Wearable devices or sensors are tools that can be worn by individuals to monitor their physiological and behavioral information, such as heart rate, movement, and temperature, and thus provide continuous and noninvasive monitoring of health and activity patterns. Three out of twenty-one studies used such devices, and 2 (67%) of studies classified UD, BD and 1 study directly discriminated between UD and BD.",
+    "question": "What can help a person understand basic aspects of movement?",
+    "answer": "accelerometer information",
+    "confidence": 0.7875074848998338
+  },
+  {
+    "context": "In total, 2 studies used the Actiwatch, a lightweight wrist worn accelerometer to discriminate between UD and BD or classify UD and BD. The third source of data relates to application logs that capture communication behavior, such as how often a person makes or receives calls, text messages, etc., or other forms of social behavior that occur within the context of the app store. A decrease or irregularity in this behavior reflects emotional withdrawal and sudden increases reflect elevated mood states. Duration of usage of an app provides an indirect measure of cognitive energy and engagement. All of this information is collected passively and continuously, such that we have an unobtrusive digital representation of a person’s day-to-day life.",
+    "question": "What did the Actiwatch discriminate between?",
+    "answer": "UD and BD",
+    "confidence": 0.9370844483128167
+  },
+  {
+    "context": "This ensures that the behaviors that are collected are not a result of active self-report or deliberate record-keeping on the subject’s part, which makes the collected behavioral signals more reliable and reflective of real-world mood. ae Smartphone Wearable Application Sensors Sensors Logs Figure 3. Sources of Digital Behavioural Data Component 2: Intelligent Feature Extraction Raw digital data collected from sensors and applications must be transformed into more understandable representations before they can be used for analysis. This process of transforming raw data into extracted features is necessary because machine learning models tend to be more effective when provided with structured behavioural indicators rather than raw sensor values [11]. In this study, we explore extracted features related to behaviour in which we expect differences between UD and BD based on previous literature and clinical experience.",
+    "question": "What is the purpose of collecting behavioral signals?",
+    "answer": "more reliable and reflective of real-world mood",
+    "confidence": 0.5936595797538757
+  },
+  {
+    "context": "This ensures that the behaviors that are collected are not a result of active self-report or deliberate record-keeping on the subject’s part, which makes the collected behavioral signals more reliable and reflective of real-world mood. ae Smartphone Wearable Application Sensors Sensors Logs Figure 3. Sources of Digital Behavioural Data Component 2: Intelligent Feature Extraction Raw digital data collected from sensors and applications must be transformed into more understandable representations before they can be used for analysis. This process of transforming raw data into extracted features is necessary because machine learning models tend to be more effective when provided with structured behavioural indicators rather than raw sensor values [11]. In this study, we explore extracted features related to behaviour in which we expect differences between UD and BD based on previous literature and clinical experience.",
+    "question": "What is the purpose of collecting behavioral signals from a subject?",
+    "answer": "more reliable and reflective of real-world mood",
+    "confidence": 0.32281410694122314
+  },
+  {
+    "context": "Individuals with BD activity levels during elevated mood states, followed by periods with UD are expected to have more stable, low activity levels[12]. derived from smartphone data indicating the total amount of mobile phone each day. This behaviour can indicate a person’s withdrawal. Changes in levels of screen time can indicate changes behaviour: a measure derived from smartphone data indicating how balanced their patterns of calls and messages are. Changes changes in social engagement, emotion, and cognition.",
+    "question": "What is a measure derived from smartphone data indicating how balanced their patterns of calls and messages are?",
+    "answer": "Changes in levels of screen time can indicate changes behaviour",
+    "confidence": 0.3680577278137207
+  },
+  {
+    "context": "features are cleaned, and inconsistencies are removed from the from the data and ensures that there are no missing values. It Sleep regularity: a measure derived from both wearable and smartphone data indicating how regular a person’s sleep is from day-to-day. Sleep irregularity can indicate mood instability, and long sleep durations are often observed during depressive episodes. Activity variability: a measure derived from both wearable and smartphone data indicating how much variability a person’s level of movement has throughout a day. Individuals with BD are expected to have periods of increased activity levels during elevated mood states, followed by periods of reduced activity.",
+    "question": "What is a measure derived from both wearable and smartphone data indicating how much variability a person's level of movement has throughout a day?",
+    "answer": "Activity variability",
+    "confidence": 0.9656617641448975
+  },
+  {
+    "context": "features are cleaned, and inconsistencies are removed from the from the data and ensures that there are no missing values. It Sleep regularity: a measure derived from both wearable and smartphone data indicating how regular a person’s sleep is from day-to-day. Sleep irregularity can indicate mood instability, and long sleep durations are often observed during depressive episodes. Activity variability: a measure derived from both wearable and smartphone data indicating how much variability a person’s level of movement has throughout a day. Individuals with BD are expected to have periods of increased activity levels during elevated mood states, followed by periods of reduced activity.",
+    "question": "What is a measure derived from both wearable and smartphone data indicating how regular a person's sleep is from day-to-day?",
+    "answer": "Sleep regularity",
+    "confidence": 0.8192909911304014
+  },
+  {
+    "context": "features are cleaned, and inconsistencies are removed from the from the data and ensures that there are no missing values. It Sleep regularity: a measure derived from both wearable and smartphone data indicating how regular a person’s sleep is from day-to-day. Sleep irregularity can indicate mood instability, and long sleep durations are often observed during depressive episodes. Activity variability: a measure derived from both wearable and smartphone data indicating how much variability a person’s level of movement has throughout a day. Individuals with BD are expected to have periods of increased activity levels during elevated mood states, followed by periods of reduced activity.",
+    "question": "What is a measure derived from both wearable and smartphone data indicating how regular a person’s sleep is from day-to-day?",
+    "answer": "Sleep regularity",
+    "confidence": 0.8504887069429969
+  },
+  {
+    "context": "In contrast, individuals with UD are expected to have more stable, low activity levels[12]. Screen time: a measure derived from smartphone data indicating the total amount of time a person spends interacting with their mobile phone each day. This behaviour can indicate a person’s current energy level, interest, or even social withdrawal. Changes in levels of screen time can indicate changes in motivation and emotion. Communication behaviour: a measure derived from smartphone data indicating how often a person communicates and how balanced their patterns of calls and messages are.",
+    "question": "What is a measure derived from smartphone data indicating how often a person communicates and how balanced their patterns of calls and messages are?",
+    "answer": "Communication behaviour",
+    "confidence": 0.9416341781616211
+  },
+  {
+    "context": "In contrast, individuals with UD are expected to have more stable, low activity levels[12]. Screen time: a measure derived from smartphone data indicating the total amount of time a person spends interacting with their mobile phone each day. This behaviour can indicate a person’s current energy level, interest, or even social withdrawal. Changes in levels of screen time can indicate changes in motivation and emotion. Communication behaviour: a measure derived from smartphone data indicating how often a person communicates and how balanced their patterns of calls and messages are.",
+    "question": "What is a measure derived from smartphone data indicating how often a person communicates?",
+    "answer": "Communication behaviour",
+    "confidence": 0.9131522178649902
+  },
+  {
+    "context": "In contrast, individuals with UD are expected to have more stable, low activity levels[12]. Screen time: a measure derived from smartphone data indicating the total amount of time a person spends interacting with their mobile phone each day. This behaviour can indicate a person’s current energy level, interest, or even social withdrawal. Changes in levels of screen time can indicate changes in motivation and emotion. Communication behaviour: a measure derived from smartphone data indicating how often a person communicates and how balanced their patterns of calls and messages are.",
+    "question": "What is a measure derived from smartphone data that indicates how often a person communicates?",
+    "answer": "Communication behaviour",
+    "confidence": 0.9124887585639954
+  },
+  {
+    "context": "These sources collectively capture mobility patterns, physiological signals, and digital interaction behaviour essential for analysing mental health patterns. Component 3: Machine Learning Model & Evaluation In order to discriminate between UD and BD, based on the behavioural features collected from participants, the study applies several models that have been reported in the literature as being successful in the classification task. These algorithms work on the processed behavioural data and find patterns that characterize the two conditions. The main model applied in the proposed study is the Random Forest classifier, which is an ensemble method that aggregates the results of multiple decision trees and is less prone to overfit the training data.",
+    "question": "What is the main model used in the proposed study?",
+    "answer": "Random Forest classifier",
+    "confidence": 0.7016008496284485
+  },
+  {
+    "context": "These sources collectively capture mobility patterns, physiological signals, and digital interaction behaviour essential for analysing mental health patterns. Component 3: Machine Learning Model & Evaluation In order to discriminate between UD and BD, based on the behavioural features collected from participants, the study applies several models that have been reported in the literature as being successful in the classification task. These algorithms work on the processed behavioural data and find patterns that characterize the two conditions. The main model applied in the proposed study is the Random Forest classifier, which is an ensemble method that aggregates the results of multiple decision trees and is less prone to overfit the training data.",
+    "question": "What is the main model applied in the proposed study?",
+    "answer": "Random Forest classifier",
+    "confidence": 0.6954754590988159
+  },
+  {
+    "context": "These sources collectively capture mobility patterns, physiological signals, and digital interaction behaviour essential for analysing mental health patterns. Component 3: Machine Learning Model & Evaluation In order to discriminate between UD and BD, based on the behavioural features collected from participants, the study applies several models that have been reported in the literature as being successful in the classification task. These algorithms work on the processed behavioural data and find patterns that characterize the two conditions. The main model applied in the proposed study is the Random Forest classifier, which is an ensemble method that aggregates the results of multiple decision trees and is less prone to overfit the training data.",
+    "question": "What is the main model used in the study?",
+    "answer": "Random Forest classifier",
+    "confidence": 0.7131032347679138
+  },
+  {
+    "context": "effectiveness of these models, several evaluation metrics are applied. of predictions, while precision and recall provide deeper insights between UD and BD specifically. The confusion matrix gives a classifications, highlighting the strengths and limitations of each components form a structured and systematic approach to understanding can support the differentiation of UD and BD. the core stages of the digital phenotyping workflow. The first behavioural signals such as sleep, activity, heart rate, and mobility.",
+    "question": "What are the core stages of the digital phenotyping workflow?",
+    "answer": "The first behavioural signals such as sleep, activity, heart rate, and mobility",
+    "confidence": 0.46010085940361023
+  },
+  {
+    "context": "effectiveness of these models, several evaluation metrics are applied. of predictions, while precision and recall provide deeper insights between UD and BD specifically. The confusion matrix gives a classifications, highlighting the strengths and limitations of each components form a structured and systematic approach to understanding can support the differentiation of UD and BD. the core stages of the digital phenotyping workflow. The first behavioural signals such as sleep, activity, heart rate, and mobility.",
+    "question": "What are the core stages of digital phenotyping workflow?",
+    "answer": "The first behavioural signals such as sleep, activity, heart rate, and mobility",
+    "confidence": 0.4651387333869934
+  },
+  {
+    "context": "effectiveness of these models, several evaluation metrics are applied. of predictions, while precision and recall provide deeper insights between UD and BD specifically. The confusion matrix gives a classifications, highlighting the strengths and limitations of each components form a structured and systematic approach to understanding can support the differentiation of UD and BD. the core stages of the digital phenotyping workflow. The first behavioural signals such as sleep, activity, heart rate, and mobility.",
+    "question": "What are some of the core stages of the digital phenotyping workflow?",
+    "answer": "sleep, activity, heart rate, and mobility",
+    "confidence": 0.4927850365638733
+  },
+  {
+    "context": "To measure the effectiveness of these models, several evaluation metrics are applied. Accuracy indicates the overall correctness of predictions, while precision and recall provide deeper insights into how well the models distinguish between UD and BD specifically. The confusion matrix gives a detailed breakdown of correct and incorrect classifications, highlighting the strengths and limitations of each model. Together, these components form a structured and systematic approach to understanding how digital behaviour patterns can support the differentiation of UD and BD. Figure 4 illustrates the core stages of the digital phenotyping workflow.",
+    "question": "What is the confusion matrix?",
+    "answer": "gives a detailed breakdown of correct and incorrect classifications",
+    "confidence": 0.3804929554462433
+  },
+  {
+    "context": "To measure the effectiveness of these models, several evaluation metrics are applied. Accuracy indicates the overall correctness of predictions, while precision and recall provide deeper insights into how well the models distinguish between UD and BD specifically. The confusion matrix gives a detailed breakdown of correct and incorrect classifications, highlighting the strengths and limitations of each model. Together, these components form a structured and systematic approach to understanding how digital behaviour patterns can support the differentiation of UD and BD. Figure 4 illustrates the core stages of the digital phenotyping workflow.",
+    "question": "What is the confusion matrix used in the phenotyping workflow?",
+    "answer": "gives a detailed breakdown of correct and incorrect classifications",
+    "confidence": 0.36815834045410156
+  },
+  {
+    "context": "This also correlates with well-known clinical of initiative. manifested by longer periods where the phone screen is turned off, cognitive energy to start something new. also manifested by limited travel behaviour, smaller movement or closed spaces[13]. This can reflect both emotional rejection and behaviour also reflects this form of rejection. UD individuals it is generally low, i.e. fewer calls or messages, but relatively reduced level reflects the uniformly persistent behaviour of depressive behaviour reflects a coherent and distinguishable digital phenotype Behavioural Patterns: Bipolar Disorder phenotype of UD is characterized by relatively few variations, the one and rich.",
+    "question": "What is a phenotype of UD that is characterized by relatively few variations?",
+    "answer": "Bipolar Disorder",
+    "confidence": 0.9463322312803939
+  },
+  {
+    "context": "This also correlates with well-known clinical of initiative. manifested by longer periods where the phone screen is turned off, cognitive energy to start something new. also manifested by limited travel behaviour, smaller movement or closed spaces[13]. This can reflect both emotional rejection and behaviour also reflects this form of rejection. UD individuals it is generally low, i.e. fewer calls or messages, but relatively reduced level reflects the uniformly persistent behaviour of depressive behaviour reflects a coherent and distinguishable digital phenotype Behavioural Patterns: Bipolar Disorder phenotype of UD is characterized by relatively few variations, the one and rich.",
+    "question": "What is a phenotype of UD?",
+    "answer": "Bipolar Disorder",
+    "confidence": 0.693343116203323
+  },
+  {
+    "context": "This also correlates with well-known clinical of initiative. manifested by longer periods where the phone screen is turned off, cognitive energy to start something new. also manifested by limited travel behaviour, smaller movement or closed spaces[13]. This can reflect both emotional rejection and behaviour also reflects this form of rejection. UD individuals it is generally low, i.e. fewer calls or messages, but relatively reduced level reflects the uniformly persistent behaviour of depressive behaviour reflects a coherent and distinguishable digital phenotype Behavioural Patterns: Bipolar Disorder phenotype of UD is characterized by relatively few variations, the one and rich.",
+    "question": "What is a phenotype of UD that is characterized by few variations?",
+    "answer": "Bipolar Disorder",
+    "confidence": 0.8923975715879351
+  },
+  {
+    "context": "After all, BD is an episodic disorder and such variability bed and the time. The most distinctive feature of UD is the persistent low mood manifested by long periods of low activity, low engagement with the environment and low interaction with digital devices. UD individuals typically exhibit lower levels of physical activity, e.g. fewer steps, less movement, overall decrease in activity level throughout the day. This also correlates with well-known clinical symptoms, such as fatigue and lack of initiative. Digital inactivity is manifested by longer periods where the phone screen is turned off, reflecting a lack of interest or lack of cognitive energy to start something new.",
+    "question": "What is the most distinctive feature of UD?",
+    "answer": "persistent low mood",
+    "confidence": 0.547723650932312
+  },
+  {
+    "context": "After all, BD is an episodic disorder and such variability bed and the time. The most distinctive feature of UD is the persistent low mood manifested by long periods of low activity, low engagement with the environment and low interaction with digital devices. UD individuals typically exhibit lower levels of physical activity, e.g. fewer steps, less movement, overall decrease in activity level throughout the day. This also correlates with well-known clinical symptoms, such as fatigue and lack of initiative. Digital inactivity is manifested by longer periods where the phone screen is turned off, reflecting a lack of interest or lack of cognitive energy to start something new.",
+    "question": "What is the most distinctive characteristic of UD?",
+    "answer": "persistent low mood",
+    "confidence": 0.574593186378479
+  },
+  {
+    "context": "Stable behavioural output: posting, calling, writing the same amount every day. Inconsistent sleep patterns: going to bed and waking up at different times. Irregular daily routines: going to work, having meals, doing housework at different times depending on the day. Varied behavioural output: posting, calling, writing different amounts every day. Day by day changes in activity levels, reflecting the switch between motivated ‘manic/high’ behaviour and sleepy ‘depressed/low’ behaviour.",
+    "question": "What is the behavioural output of a person who posts, calls, and writes the same amount every day?",
+    "answer": "Stable",
+    "confidence": 0.6742931487970054
+  },
+  {
+    "context": "Increased phone calls and messages during manic/hypomanic episodes, as excitement and energy rise, making the person more social. Decreased phone and message activity during depressive episodes, similar to withdrawal in UD. Sudden changes in sleep and activity patterns between long periods of sleep and long periods of insomnia, restlessness and activity (long ‘waves’ and ‘squiggles’), as mood switches suddenly and dramatically. Sudden changes in activity levels and sleep patterns between long periods of inactivity and periods of travelling to and from multiple destinations (long ‘flat lines’ and ‘spikes’), as mood switches suddenly and dramatically. A digital phenotype that is dynamic, irregular and sometimes even chaotic.",
+    "question": "What happens to phone calls and messages during manic/hypomanic episodes?",
+    "answer": "Increased",
+    "confidence": 0.33011728525161743
+  },
+  {
+    "context": "It shows episodic mood states that switch between high and low. Machine Learning Interpretation: Precision in Diagnosis The machine learning models applied on the models used in this study further demonstrate the diagnostic relevance of behavioural profiles by showing that the extracted features exhibit interesting differences between UD and BD that are not obvious when looking at clinical observation forms. Image Feature Elicitation Classi iation Structure Fraud Detection * _ a Customer Discovery / \\ Retention Compression UNSUPERVISED SUPERVISED Vay __ / Diagnostics Recommended LEARNING © Ss\" Targeted | Predictions Marketing REINFORCEMENT ‘\\ i Gamer Process Customer Segmentation Optimization New Real-Time Decisions Robot Navigation \"i Insights Learning Tasks Skill Acquisition Vay LEARNING © REINFORCEMENT ‘\\ Gamer Segmentation New Real-Time Decisions Robot Navigation \"i Insights Learning Tasks Skill Acquisition of Machine Learning Paradigms and Their Applications results are that behavioural variability is the most predictive the two conditions: while UD presents a stable but low activity, and that machine learning models are able to discriminate models ability to discriminate subtle behavioural differences provide valuable support for mental health assessment.",
+    "question": "What is the most predictive of the two conditions?",
+    "answer": "behavioural variability",
+    "confidence": 0.8639985918998718
+  },
+  {
+    "context": "As machine learning technologies mature, they will likely become an indispensible supplement to mental health evaluation based on clinical care, helping to reveal more details about mood variation and behavioural rhythm. Figure 5 offers a simplified overview of the three main machine learning paradigms—unsupervised, supervised, and reinforcement learning. It highlights core techniques (clustering, dimensionality reduction, classification, regression) and demonstrates how these methods support real-world applications and underpin digital phenotyping-based behavioural classification. 7 CHAPTER 4 EXPERIMENT AND IMPLEMENTATION OF THE SYSTEM The Experiment: Unpacking Digital Phenotyping for Mental Health",
+    "question": "What is the name of the experiment?",
+    "answer": "The Experiment: Unpacking Digital Phenotyping for Mental Health",
+    "confidence": 0.3714253902435303
+  },
+  {
+    "context": "As machine learning technologies mature, they will likely become an indispensible supplement to mental health evaluation based on clinical care, helping to reveal more details about mood variation and behavioural rhythm. Figure 5 offers a simplified overview of the three main machine learning paradigms—unsupervised, supervised, and reinforcement learning. It highlights core techniques (clustering, dimensionality reduction, classification, regression) and demonstrates how these methods support real-world applications and underpin digital phenotyping-based behavioural classification. 7 CHAPTER 4 EXPERIMENT AND IMPLEMENTATION OF THE SYSTEM The Experiment: Unpacking Digital Phenotyping for Mental Health",
+    "question": "What is the name of the machine learning experiment?",
+    "answer": "The Experiment: Unpacking Digital Phenotyping for Mental Health",
+    "confidence": 0.34246236085891724
+  },
+  {
+    "context": "Data Feature Collection Extraction p Digital Phenotyping Figure 6. Workflow of the Digital Phenotyping Framework Input Features: Diverse Digital Signals To capture a complete picture of daily behaviour, the dataset incorporates a wide range of digital signals. These include: • Sleep-related information such as duration, regularity, and variability. Mobility data, including movement radius and traveling frequency. • Communication frequency, covering the number of calls, messages, and interaction rhythm.",
+    "question": "What is one of the workflows of the Digital Phenotyping Framework Input Features?",
+    "answer": "Diverse Digital Signals",
+    "confidence": 0.7917426959611475
+  },
+  {
+    "context": "Screen time and device engagement, reflecting changes in motivation, interest, and cognitive energy. Those are fundamental characteristics of humans that tend to change when they are in different mood states. Model Selection: Random Forest Classifier For the purpose of classifying UD and BD, a Random Forest classifier was chosen. This algorithm is well-suited for complex behavioural datasets because: It handles non-linear relationships effectively. It identifies subtle interactions between multiple features.",
+    "question": "What is an example of a classifier that can be used to classify UD and BD?",
+    "answer": "Random Forest Classifier",
+    "confidence": 0.3132760497974232
+  },
+  {
+    "context": "Screen time and device engagement, reflecting changes in motivation, interest, and cognitive energy. Those are fundamental characteristics of humans that tend to change when they are in different mood states. Model Selection: Random Forest Classifier For the purpose of classifying UD and BD, a Random Forest classifier was chosen. This algorithm is well-suited for complex behavioural datasets because: It handles non-linear relationships effectively. It identifies subtle interactions between multiple features.",
+    "question": "What is an example of a classifier that could be used to classify UD and BD?",
+    "answer": "Random Forest Classifier",
+    "confidence": 0.3243932294426486
+  },
+  {
+    "context": "It reduces overfitting by combining multiple decision trees. It provides feature importance scores, helping to understand which behaviours influence predictions the most. This makes the Random Forest model an ideal choice for analysing behavioural patterns in mental health studies. Procedure: From Raw Data to Actionable Insights model, the dataset underwent a thorough pre-processing phase. data to remove inconsistencies.",
+    "question": "What did the Random Forest model provide?",
+    "answer": "feature importance scores",
+    "confidence": 0.8101944923400879
+  },
+  {
+    "context": "feature values to ensure uniformity across inputs. values strategically so the model receives high-quality data. that the classifier can learn accurate relationships between behavioural Testing Split test a model’s performance, we split the dataset into a training to train the model on the behaviour, and the testing set was used behaviour to the testing data. This is important to avoid overfitting and the Random Forest classifier was trained on the extracted behavioural Random Forest classifier learned the fine grain differences in and BD groups. Data Pre-processing Procedure: From Raw Data to Actionable Insights Before training the model, the dataset underwent a thorough pre-processing phase.",
+    "question": "What did the Random Forest classifier learn?",
+    "answer": "fine grain differences in and BD groups",
+    "confidence": 0.3924033045768738
+  },
+  {
+    "context": "This included: • Cleaning the data to remove inconsistencies. • Normalising feature values to ensure uniformity across inputs. Handling missing These steps ensure that the classifier can learn accurate relationships between behavioural features. In order to properly test a model’s performance, we split the dataset into a training and testing set. The training set was used to train the model on the behaviour, and the testing set was used to see if the model generalised the behaviour to the testing data.",
+    "question": "How did we clean the data to remove inconsistencies?",
+    "answer": "Cleaning",
+    "confidence": 0.413347196765244
+  },
+  {
+    "context": "This included: • Cleaning the data to remove inconsistencies. • Normalising feature values to ensure uniformity across inputs. Handling missing These steps ensure that the classifier can learn accurate relationships between behavioural features. In order to properly test a model’s performance, we split the dataset into a training and testing set. The training set was used to train the model on the behaviour, and the testing set was used to see if the model generalised the behaviour to the testing data.",
+    "question": "How did we clean the data?",
+    "answer": "to remove inconsistencies",
+    "confidence": 0.5911778211593628
+  },
+  {
+    "context": "This is important to avoid overfitting and proper evaluation. Model Training After pre-processing, the Random Forest classifier was trained on the extracted behavioural features. From this training, the Random Forest classifier learned the fine grain differences in behavioural signatures present in the UD and BD groups. During training, the classifier learns these fine grain differences in behavioural signatures between the UD and BD groups based on the extracted behavioural features and the daily labels provided by the participants .Results: Promising Outcomes for Digital Diagnostics",
+    "question": "How does the Random Forest classifier learn the fine grain differences in behavioural signatures?",
+    "answer": "based on the extracted behavioural features and the daily labels provided by the participants",
+    "confidence": 0.5379546880722046
+  },
+  {
+    "context": "The experiment demonstrated encouraging results, showing that digital phenotyping has strong potential in mental health classification. The model achieved high accuracy in identifying UD and BD from behavioural data. It showed especially strong performance for BD, which naturally presents higher variability in behaviour. 9 • Visual outputs such as the confusion matrix and feature importance ranking highlighted how different digital signals contributed to the classification. Figure 6 illustrates the sequential workflow of digital phenotyping The findings suggest that digital behavioural patterns can be reliably used to support early detection and monitoring of mood disorders.",
+    "question": "How did the model achieve high accuracy in identifying UD and BD?",
+    "answer": "from behavioural data",
+    "confidence": 0.6513380408287048
+  },
+  {
+    "context": "The experiment demonstrated encouraging results, showing that digital phenotyping has strong potential in mental health classification. The model achieved high accuracy in identifying UD and BD from behavioural data. It showed especially strong performance for BD, which naturally presents higher variability in behaviour. 9 • Visual outputs such as the confusion matrix and feature importance ranking highlighted how different digital signals contributed to the classification. Figure 6 illustrates the sequential workflow of digital phenotyping The findings suggest that digital behavioural patterns can be reliably used to support early detection and monitoring of mood disorders.",
+    "question": "How did the model identify UD and BD?",
+    "answer": "from behavioural data",
+    "confidence": 0.5876104831695557
+  },
+  {
+    "context": "As such, this project was conducted on synthetic data that model behaviour. Although synthetic datasets can provide useful approximations of real human behaviour, it is hard to generalise the results to real human behaviour. Although synthetic datasets can provide useful it is hard to generalise the results to real human behaviour. Data Noise Sensor-generated data for smartphones and wearable devices is often interference, limitations of devices and users’ behaviour with them). Such inconsistencies lead to noise in behavioural accuracy [7].",
+    "question": "What kind of data can provide useful approximations of real human behaviour?",
+    "answer": "synthetic datasets",
+    "confidence": 0.5387285751639865
+  },
+  {
+    "context": "As such, data should go through filtering, cleaning which add to the analytical pipeline. Consistency phenotyping requires sustained and long-term data collection in order Consistency in this regard is impacted by several factors, including user compliance, network issues and sensor failures. Interruptions the model’s ability to detect accurate behavioural signatures. This such as BD, where variability is a critical diagnostic feature [11]. Practical Considerations concerns digital monitoring may raise serious concerns about privacy data can reveal intimate information about a person’ slifestyle and adhere to stringent data protectionprocedures and ethical restricted access, and proper data management are importantchallenges phenotyping systems.",
+    "question": "What is a critical diagnostic feature of BD?",
+    "answer": "variability",
+    "confidence": 0.9764760732650757
+  },
+  {
+    "context": "As such, data should go through filtering, cleaning which add to the analytical pipeline. Consistency phenotyping requires sustained and long-term data collection in order Consistency in this regard is impacted by several factors, including user compliance, network issues and sensor failures. Interruptions the model’s ability to detect accurate behavioural signatures. This such as BD, where variability is a critical diagnostic feature [11]. Practical Considerations concerns digital monitoring may raise serious concerns about privacy data can reveal intimate information about a person’ slifestyle and adhere to stringent data protectionprocedures and ethical restricted access, and proper data management are importantchallenges phenotyping systems.",
+    "question": "What is a critical diagnostic feature of consistent phenotyping?",
+    "answer": "variability",
+    "confidence": 0.5691973567008972
+  },
+  {
+    "context": "As such, data should go through filtering, cleaning which add to the analytical pipeline. Consistency phenotyping requires sustained and long-term data collection in order Consistency in this regard is impacted by several factors, including user compliance, network issues and sensor failures. Interruptions the model’s ability to detect accurate behavioural signatures. This such as BD, where variability is a critical diagnostic feature [11]. Practical Considerations concerns digital monitoring may raise serious concerns about privacy data can reveal intimate information about a person’ slifestyle and adhere to stringent data protectionprocedures and ethical restricted access, and proper data management are importantchallenges phenotyping systems.",
+    "question": "What is a critical diagnostic feature in BD?",
+    "answer": "variability",
+    "confidence": 0.9777410626411438
+  },
+  {
+    "context": "Interruptions in data flow can decrease the model’s ability to detect accurate behavioural signatures. This is a major challenge in disorders such as BD, where variability is a critical diagnostic feature [11]. 2. Ethical and Practical Considerations • Privacy concerns Consistent digital monitoring may raise serious concerns about privacy andconfidentiality. Because behavioral data can reveal intimate information about a person’slifestyle and mental condition, it is important to adhere to stringent data protectionprocedures and ethical guidelines.33Securing data storage, restricted access, and proper data management are importantchallenges when scaling up digital phenotyping systems. • Limited data sharing A number of regulations surround health-related data and even more surround datainvolving mental health.",
+    "question": "What is a major challenge in disorders such as BD?",
+    "answer": "Interruptions in data flow",
+    "confidence": 0.3469671607017517
+  },
+  {
+    "context": "Elements such as mobility, communication rhythms, sleep regularity, and screen usage reflect underlying mood conditions more accurately than traditional subjective assessments alone. 3. Distinguishing Digital Behavioural Signatures A major inference from the results is that UD and BD display distinctly different behavioural signatures: • Individuals with UD show consistent low activity, reduced engagement, and stable yet minimal communication. In contrast, individuals with BD exhibit substantial behavioural variability, shifting between high and • low activity, irregular sleep, and fluctuating communication patterns. The machine learning model used in this study successfully recognised these subtle but meaningful differences.",
+    "question": "What does the machine learning model used in this study recognise?",
+    "answer": "subtle but meaningful differences",
+    "confidence": 0.5547789931297302
+  },
+  {
+    "context": "Elements such as mobility, communication rhythms, sleep regularity, and screen usage reflect underlying mood conditions more accurately than traditional subjective assessments alone. 3. Distinguishing Digital Behavioural Signatures A major inference from the results is that UD and BD display distinctly different behavioural signatures: • Individuals with UD show consistent low activity, reduced engagement, and stable yet minimal communication. In contrast, individuals with BD exhibit substantial behavioural variability, shifting between high and • low activity, irregular sleep, and fluctuating communication patterns. The machine learning model used in this study successfully recognised these subtle but meaningful differences.",
+    "question": "What does the machine learning model used in this study recognize?",
+    "answer": "subtle but meaningful differences",
+    "confidence": 0.5623841285705566
+  },
+  {
+    "context": "This indicates that digital phenotyping can support accurate classification of mood disorders by learning from natural behaviour patterns. 4. Reducing Misdiagnosis and Supporting Early Intervention Because UD and BD often appear similar during clinical assessments, misdiagnosis is a common challenge. The use of digital behavioural data offers a promising way to enhance diagnostic accuracy by providing clinicians with continuous, real-world insights into a person’s mood and routine[15]. This data-driven approach has the potential to identify warning signs earlier and support timely interventions, especially in conditions where mood shifts are rapid or unpredictable. The inferences drawn from this study point toward several promising future developments: • Multimodal Data Integration:Future systems can integrate diverse data sources such as speech patterns, facial expression analysis, wearable biosignals, and text sentiment for deeper and more holistic insights into mental health[9].",
+    "question": "What is a possible future development of digital phenotyping?",
+    "answer": "Multimodal Data Integration",
+    "confidence": 0.5638927221298218
+  },
+  {
+    "context": "This indicates that digital phenotyping can support accurate classification of mood disorders by learning from natural behaviour patterns. 4. Reducing Misdiagnosis and Supporting Early Intervention Because UD and BD often appear similar during clinical assessments, misdiagnosis is a common challenge. The use of digital behavioural data offers a promising way to enhance diagnostic accuracy by providing clinicians with continuous, real-world insights into a person’s mood and routine[15]. This data-driven approach has the potential to identify warning signs earlier and support timely interventions, especially in conditions where mood shifts are rapid or unpredictable. The inferences drawn from this study point toward several promising future developments: • Multimodal Data Integration:Future systems can integrate diverse data sources such as speech patterns, facial expression analysis, wearable biosignals, and text sentiment for deeper and more holistic insights into mental health[9].",
+    "question": "What is a possible future development for digital phenotyping?",
+    "answer": "Multimodal Data Integration",
+    "confidence": 0.6180801391601562
+  },
+  {
+    "context": "This indicates that digital phenotyping can support accurate classification of mood disorders by learning from natural behaviour patterns. 4. Reducing Misdiagnosis and Supporting Early Intervention Because UD and BD often appear similar during clinical assessments, misdiagnosis is a common challenge. The use of digital behavioural data offers a promising way to enhance diagnostic accuracy by providing clinicians with continuous, real-world insights into a person’s mood and routine[15]. This data-driven approach has the potential to identify warning signs earlier and support timely interventions, especially in conditions where mood shifts are rapid or unpredictable. The inferences drawn from this study point toward several promising future developments: • Multimodal Data Integration:Future systems can integrate diverse data sources such as speech patterns, facial expression analysis, wearable biosignals, and text sentiment for deeper and more holistic insights into mental health[9].",
+    "question": "What is a possible future development of phenotyping?",
+    "answer": "Multimodal Data Integration",
+    "confidence": 0.5254666805267334
+  },
+  {
+    "context": "• Smartphone App Development:User-friendly mobile applications can be developed to provide individuals with early symptom detection, personalised feedback, and self-monitoring tools that aid in tracking mood changes. • AI-Driven Monitoring Systems:Advanced AI systems can support continuous mental health monitoring. 13 CHAPTER 7 FUTURE SCOPE Digital phenotyping is still an emerging field, and this study highlights several promising directions that can further enhance its role in mental health assessment and early diagnosis. As technology continues to advance, the integration of more sophisticated tools, sensors, and analytical techniques can make digital phenotyping a powerful and widely accessible resource in clinical practice. 1. Integration with Wearable Devices Future systems can draw on data from smartwatches, fitness bands, and Internet of Things (IoT) sensors to gain a more accurate and continuous understanding of behavioural patterns.",
+    "question": "What can be developed to provide early symptom detection and self-monitoring tools?",
+    "answer": "User-friendly mobile applications",
+    "confidence": 0.44475284218788147
+  },
+  {
+    "context": "• Smartphone App Development:User-friendly mobile applications can be developed to provide individuals with early symptom detection, personalised feedback, and self-monitoring tools that aid in tracking mood changes. • AI-Driven Monitoring Systems:Advanced AI systems can support continuous mental health monitoring. 13 CHAPTER 7 FUTURE SCOPE Digital phenotyping is still an emerging field, and this study highlights several promising directions that can further enhance its role in mental health assessment and early diagnosis. As technology continues to advance, the integration of more sophisticated tools, sensors, and analytical techniques can make digital phenotyping a powerful and widely accessible resource in clinical practice. 1. Integration with Wearable Devices Future systems can draw on data from smartwatches, fitness bands, and Internet of Things (IoT) sensors to gain a more accurate and continuous understanding of behavioural patterns.",
+    "question": "What can be developed to provide individuals with early symptom detection and self-monitoring tools?",
+    "answer": "User-friendly mobile applications",
+    "confidence": 0.6034799814224243
+  },
+  {
+    "context": "• Smartphone App Development:User-friendly mobile applications can be developed to provide individuals with early symptom detection, personalised feedback, and self-monitoring tools that aid in tracking mood changes. • AI-Driven Monitoring Systems:Advanced AI systems can support continuous mental health monitoring. 13 CHAPTER 7 FUTURE SCOPE Digital phenotyping is still an emerging field, and this study highlights several promising directions that can further enhance its role in mental health assessment and early diagnosis. As technology continues to advance, the integration of more sophisticated tools, sensors, and analytical techniques can make digital phenotyping a powerful and widely accessible resource in clinical practice. 1. Integration with Wearable Devices Future systems can draw on data from smartwatches, fitness bands, and Internet of Things (IoT) sensors to gain a more accurate and continuous understanding of behavioural patterns.",
+    "question": "What can be developed to provide early symptom detection?",
+    "answer": "User-friendly mobile applications",
+    "confidence": 0.6427158117294312
+  },
+  {
+    "context": "3. Cloud-Based Mental Health Platforms Integrating digital phenotyping systems with cloud technology can support remote mental health care. Cloud-based platforms allow clinicians to monitor patient progress in real time and access behavioural data from anywhere. Such systems could also offer secure data sharing between psychiatrists, psychologists, and caregivers, improving coordinated care while maintaining confidentiality through strong encryption and access controls. 4. Multi-Modal Data Fusion Future research can combine various data streams—such as voice tone, facial expression analysis, text- based emotion detection, and wearable sensor outputs—to generate a more comprehensive understanding of mental states. By merging these multi-modal signals with behavioural data, detection accuracy can improve significantly.",
+    "question": "What kind of data can be combined with behavioural data to improve detection accuracy?",
+    "answer": "multi-modal signals",
+    "confidence": 0.6653672456741333
+  },
+  {
+    "context": "3. Cloud-Based Mental Health Platforms Integrating digital phenotyping systems with cloud technology can support remote mental health care. Cloud-based platforms allow clinicians to monitor patient progress in real time and access behavioural data from anywhere. Such systems could also offer secure data sharing between psychiatrists, psychologists, and caregivers, improving coordinated care while maintaining confidentiality through strong encryption and access controls. 4. Multi-Modal Data Fusion Future research can combine various data streams—such as voice tone, facial expression analysis, text- based emotion detection, and wearable sensor outputs—to generate a more comprehensive understanding of mental states. By merging these multi-modal signals with behavioural data, detection accuracy can improve significantly.",
+    "question": "What kind of data can be combined with behavioural data to improve diagnosis accuracy?",
+    "answer": "multi-modal signals",
+    "confidence": 0.6722022891044617
+  },
+  {
+    "context": "3. Cloud-Based Mental Health Platforms Integrating digital phenotyping systems with cloud technology can support remote mental health care. Cloud-based platforms allow clinicians to monitor patient progress in real time and access behavioural data from anywhere. Such systems could also offer secure data sharing between psychiatrists, psychologists, and caregivers, improving coordinated care while maintaining confidentiality through strong encryption and access controls. 4. Multi-Modal Data Fusion Future research can combine various data streams—such as voice tone, facial expression analysis, text- based emotion detection, and wearable sensor outputs—to generate a more comprehensive understanding of mental states. By merging these multi-modal signals with behavioural data, detection accuracy can improve significantly.",
+    "question": "What kind of data can be combined with behavioural data?",
+    "answer": "multi-modal signals",
+    "confidence": 0.5841520428657532
+  },
+  {
+    "context": "Perceptions and impact of bipolar disorder: how far have we really come? Results of the National Depressive and Manic-Depressive Association 2000 Survey of individuals with bipolar disorder. National Depressive and Manic Depeessive Association 2000 J Clin Psychiatry. Schettler PJ, Endicott J, Maser J, Solomon DA, et al. The long status of bipolar I disorder.",
+    "question": "What did the National Depressive and Manic-Depressive Association 2000 Survey of individuals with bipolar disorder ask?",
+    "answer": "Perceptions and impact",
+    "confidence": 0.4405649588443339
+  },
+  {
+    "context": "Jun 01, GL, Offidani E, Vazquez GH, Marangoni C, Serra G, et al. transition from unipolar major depression to bipolar disorder: a X, Hang B, Zhou W, Zhu T. Exploring the ability of vocal biomarkers bipolar disorder, schizophrenia, and healthy controls. Front GS, Kue RW, Keck PE, McElroy SL, Altshuler LL, et al. Early-onset are risk factors for poor outcome in adulthood. Diagnosis of unipolar depression following common and costly misdiagnosis.",
+    "question": "What is the name of the psychiatric disorder that can be attributed to bipolar disorder?",
+    "answer": "unipolar major depression",
+    "confidence": 0.7081163186812773
+  },
+  {
+    "context": "Jun 01, GL, Offidani E, Vazquez GH, Marangoni C, Serra G, et al. transition from unipolar major depression to bipolar disorder: a X, Hang B, Zhou W, Zhu T. Exploring the ability of vocal biomarkers bipolar disorder, schizophrenia, and healthy controls. Front GS, Kue RW, Keck PE, McElroy SL, Altshuler LL, et al. Early-onset are risk factors for poor outcome in adulthood. Diagnosis of unipolar depression following common and costly misdiagnosis.",
+    "question": "What is the name of the psychiatric disorder that can be attributed to unipolar major depression?",
+    "answer": "bipolar",
+    "confidence": 0.5209951386132161
+  },
+  {
+    "context": "Jun 01, GL, Offidani E, Vazquez GH, Marangoni C, Serra G, et al. transition from unipolar major depression to bipolar disorder: a X, Hang B, Zhou W, Zhu T. Exploring the ability of vocal biomarkers bipolar disorder, schizophrenia, and healthy controls. Front GS, Kue RW, Keck PE, McElroy SL, Altshuler LL, et al. Early-onset are risk factors for poor outcome in adulthood. Diagnosis of unipolar depression following common and costly misdiagnosis.",
+    "question": "What is the name of the psychiatric disorder that affects bipolar disorder?",
+    "answer": "unipolar major depression",
+    "confidence": 0.5041841875645332
+  },
+  {
+    "context": "May 15, 2013;148(1):129-135. 8. Pan W, Deng F, Wang X, Hang B, Zhou W, Zhu T. Exploring the ability of vocal biomarkers in distinguishing depression from bipolar disorder, schizophrenia, and healthy controls. Post RM, Leverich GS, Kupka RW, Keck PE, McElroy SL, Altshuler LL, et al. Early-onset bipolar disorder and treatment delay are risk factors for poor outcome in adulthood. Stensland MD, Schultz JF, Frytak JR.",
+    "question": "What is the earliest onset of bipolar disorder and treatment delay risk factor for poor outcome in adulthood?",
+    "answer": "Early-onset",
+    "confidence": 0.6467444635927677
+  },
+  {
+    "context": "May 15, 2013;148(1):129-135. 8. Pan W, Deng F, Wang X, Hang B, Zhou W, Zhu T. Exploring the ability of vocal biomarkers in distinguishing depression from bipolar disorder, schizophrenia, and healthy controls. Post RM, Leverich GS, Kupka RW, Keck PE, McElroy SL, Altshuler LL, et al. Early-onset bipolar disorder and treatment delay are risk factors for poor outcome in adulthood. Stensland MD, Schultz JF, Frytak JR.",
+    "question": "What is the earliest onset of bipolar disorder and treatment delay risk factors for poor outcome in adulthood?",
+    "answer": "Early-onset",
+    "confidence": 0.6306246207095683
+  }
+]
