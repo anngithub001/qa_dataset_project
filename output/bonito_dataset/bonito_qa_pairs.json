@@ -1,0 +1,1146 @@
+{
+  "metadata": {
+    "model_used": "google/flan-t5-base",
+    "is_bonito_model": false,
+    "total_pairs": 142,
+    "task_type": "extractive_qa"
+  },
+  "data": [
+    {
+      "id": 0,
+      "source_pdf": "sample.pdf",
+      "input": "Using Digital Phenotyping to Discriminate Unipolar Depression and Bipolar Disorder: Systematic Review",
+      "instruction": "What is the purpose of using digital phenotyping to discriminate unpolar depression and bipolar disorder?",
+      "response": "systematic review",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 1,
+      "source_pdf": "sample.pdf",
+      "input": "Background: Differentiating bipolar disorder (BD) from unipolar depression (UD) is essential, as these conditions differ greatly in their progression and treatment approaches. Digital phenotyping, which involves using data from smartphones or other digital devices to assess mental health, has emerged as a promising tool for distinguishing between these two disorders.",
+      "instruction": "What is the difference between bipolar disorder and unipolar depression?",
+      "response": "Digital phenotyping, which involves using data from smartphones or other digital devices to assess mental health, has emerged as a promising tool for distinguishing between these two disorders.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 2,
+      "source_pdf": "sample.pdf",
+      "input": "Objective: This systematic review aimed to achieve two goals: (1) to summarize the existing literature on the use of digital phenotyping to directly distinguish between UD and BD and (2) to review studies that use digital phenotyping to classify UD, BD, and healthy control (HC) individuals. Furthermore, the review sought to identify gaps in the current research and propose directions for future studies.",
+      "instruction": "What is the purpose of this systematic review?",
+      "response": "to achieve two goals: (1) to summarize the existing literature on the use of digital phenotyping to directly distinguish between UD and BD and (2) to review studies that use digital phenotyping to classify UD, BD, and healthy control (HC) individuals",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 3,
+      "source_pdf": "sample.pdf",
+      "input": "Methods: We systematically searched the Scopus, IEEE Xplore, PubMed, Embase, Web of Science, and PsycINFO databases up to March 20, 2025. Studies were included if they used portable or wearable digital tools to directly distinguish between UD and BD, or to classify UD, BD, and HC. Original studies published in English, including both journal and conference papers, were included, while reviews, narrative reviews, systematic reviews, and meta-analyses were excluded. Articles were excluded if the diagnosis was not made through a professional medical evaluation or if they relied on electronic health records or clinical data. For each included study, the following information was extracted: demographic characteristics, diagnostic criteria or psychiatric assessments, details of the technological tools and data types, duration of data collection, data preprocessing methods, selected variables or features, machine learning algorithms or statistical tests, validation, and main findings.",
+      "instruction": "How long did it take to search the Scopus, IEEE Xplore, PubMed, Embase, Web of Science, and PsycINFO databases?",
+      "response": "up to March 20, 2025",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 4,
+      "source_pdf": "sample.pdf",
+      "input": "Results: We included 21 studies, of which 11 (52%) focused on directly distinguishing between UD and BD, while 10 (48%) classified UD, BD, and HC. The studies were categorized into 4 groups based on the type of digital tool used: 6 (29%) used smartphone apps, 3 (14%) used wearable devices, 11 (52%) analyzed audiovisual recordings, and 1 (5%) used multimodal technologies. Features such as activity levels from smartphone apps or wearable devices emerged as potential markers for directly distinguishing UD and BD. Patients with BD generally exhibited lower activity levels than those with UD. They also tended to show higher activity in the morning and lower in the evening, while patients with UD showed the opposite pattern. Moreover, speech modalities or the integration of multiple modalities achieved better classification performance across UD, BD, and HC groups, although the specific contributing features remained unclear.",
+      "instruction": "Which study focused on directly distinguishing between UD and BD?",
+      "response": "11 (52%) focused on directly distinguishing between UD and BD, while 10 (48%) classified UD, BD, and HC.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 5,
+      "source_pdf": "sample.pdf",
+      "input": "Conclusions: Digital phenotyping shows potential in distinguishing BD from UD, but challenges like data privacy, security concerns, and equitable access must be addressed. Further research should focus on overcoming these challenges and refining digital phenotyping methodologies to ensure broader applicability in clinical settings.",
+      "instruction": "What are the challenges that digital phenotyping shows potential in distinguishing BD from UD?",
+      "response": "data privacy, security concerns, and equitable access",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 6,
+      "source_pdf": "sample.pdf",
+      "input": "Mood disorders are a highly prevalent and recurrent group of mental disorders associated with a substantial risk of suicide , primarily encompassing unipolar depression (UD) and bipolar disorder (BD) . Approximately 1 in 4 individuals is estimated to experience an affective disorder at least once in their lifetime, often leading to substantial and lasting disability for those affected . UD is primarily characterized by substantial and persistent low mood. In contrast, BD involves manic or hypomanic episodes (elevated mood, racing thoughts, and increased activity) and depressive episodes (low mood, slowed thinking, and reduced activity). Both disorders are marked by enduring mood changes impacting emotional, cognitive, and behavioral domains . However, the course of BD often begins with depressive episodes, leading to a substantial risk of misdiagnosis, as approximately 40% to 69% of patients with BD are initially diagnosed with UD . This misdiagnosis can have serious consequences, including inappropriate medication prescriptions, triggering manic episodes, prolonged illness duration, increased risk of recurrence, heightened suicide risk, and an overall poorer response to treatment .",
+      "instruction": "Which mental disorder is associated with a substantial risk of suicide?",
+      "response": "unipolar depression (UD) and bipolar disorder (BD)",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 7,
+      "source_pdf": "sample.pdf",
+      "input": "Currently, psychiatrists typically diagnose based on established criteria (such as the Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition and the International Classification of Diseases, Eleventh Revision), relying on one-time self-reports from patients and their families. This approach heavily depends on the clinician’s experience and often lacks continuity and objectivity. In contrast, digital phenotyping offers a promising solution, with this concept being a groundbreaking advancement in the field, first introduced in 2015 . Digital phenotyping includes long-term active data (eg, participants completing daily self-assessment questionnaires via smartphone apps) , providing clinicians with a more comprehensive and continuous flow of information. It also offers objective data based on digital devices, such as physiological measurements (eg, skin temperature, heart rate, blood volume pulse, and electrodermal activity) and behavioral indicators (eg, acoustic features, gestures, and facial expressions) .",
+      "instruction": "How does digital phenotyping differ from established criteria?",
+      "response": "digital phenotyping offers a promising solution, with this concept being a groundbreaking advancement in the field, first introduced in 2015 .",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 8,
+      "source_pdf": "sample.pdf",
+      "input": "the neurobiological mechanisms underlying psychiatric disorders . It may also facilitate the development of new transdiagnostic models for understanding symptoms . This aligns with the “research domain criteria” perspective proposed in recent years . In addition to classification tasks, machine learning algorithms may also have the capability to predict episodes or even suicidal risk, enabling clinicians to make more accurate and timely clinical decisions. Consequently, digital phenotyping, supported by machine learning, has carved out an important role in psychiatry , helping clinicians access individualized behavioral, emotional, and other data from patients with mental disorders. This approach not only enhances psychiatrists’ understanding of symptoms and the disorders themselves , but may also compensate for the current lack of reliable biomarkers.",
+      "instruction": "What is the purpose of digital phenotyping in psychiatry?",
+      "response": "helping clinicians access individualized behavioral, emotional, and other data from patients with mental disorders",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 9,
+      "source_pdf": "sample.pdf",
+      "input": "In this study, we conducted a systematic review of original articles from both journals and conference proceedings, exploring the use of portable or wearable digital tools for distinguishing UD and BD, as well as classifying UD, BD, and healthy control (HC) individuals. We examined the studies by considering factors such as demographic characteristics and the diagnostic criteria or psychiatric assessments used. In addition, we analyzed the technological tools and data types used, the duration of data collection, data preprocessing methods, selected variables or features, computational techniques applied, validation approaches, and the results achieved.",
+      "instruction": "What was the purpose of the systematic review of original articles from both journals and conference proceedings?",
+      "response": "exploring the use of portable or wearable digital tools for distinguishing UD and BD, as well as classifying UD, BD, and healthy control (HC) individuals.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 10,
+      "source_pdf": "sample.pdf",
+      "input": "This review is essential because many previous studies in this field have either focused on specific tools or were limited by small sample sizes, which restricts their applicability to broader populations. Furthermore, the lack of consistency in methodologies and the absence of comprehensive validation across different groups have hindered the generalizability of the findings. This review aimed to address these limitations and provide valuable insights into the potential of digital phenotyping for more accurate and reliable differentiation between these groups.",
+      "instruction": "Which limitation hinders the generalizability of the findings?",
+      "response": "lack of consistency in methodologies and the absence of comprehensive validation across different groups",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 11,
+      "source_pdf": "sample.pdf",
+      "input": "Compared to traditional diagnostic methods, digital phenotyping has great potential to improve diagnostic accuracy and timeliness. However, it generates vast amounts of data that require more robust processing and analysis. To address this, leveraging artificial intelligence, such as machine learning, in mental health is essential. Currently, machine learning has gradually emerged as a powerful tool for exploring high-dimensional and real-time data associated with digital phenotyping. It provides an opportunity to “make sense” of these digital phenotypes and the realities they attempt to represent in the context of mental health . Some believe this technology has the potential to offer deeper insights into",
+      "instruction": "What are the benefits of digital phenotyping?",
+      "response": "digital phenotyping has great potential to improve diagnostic accuracy and timeliness.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 12,
+      "source_pdf": "sample.pdf",
+      "input": "This systematic review was conducted in agreement with the PRISMA (Preferred Reporting Items for Systematic reviews and Meta-Analyses) guidelines (Multimedia Appendix 1)  and is listed in the PROSPERO register (CRD42024624202). While the review was generally conducted according to the registered protocol, some minor deviations occurred during the study. These adjustments primarily involved refining and clarifying the study objectives and title to better reflect the focus of the review. In addition, we expanded the scope to include studies that classified UD, BD, and HC, which was not initially specified in the protocol. Finally, we excluded studies based on nonclinically diagnosed data, such as those relying on social",
+      "instruction": "What is the name of the systematic review that was conducted in accordance with the PRISMA guidelines?",
+      "response": "This systematic review was conducted in accordance with the PRISMA (Preferred Reporting Items for Systematic reviews and Meta-Analyses) guidelines (Multimedia Appendix 1)",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 13,
+      "source_pdf": "sample.pdf",
+      "input": "media samples, to ensure that only studies adhering to professional diagnostic standards were included.",
+      "instruction": "What is the purpose of media samples?",
+      "response": "to ensure that only studies adhering to professional diagnostic standards were included",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 14,
+      "source_pdf": "sample.pdf",
+      "input": "We conducted a comprehensive search across 6 major databases, including Scopus, IEEE Xplore, PubMed, Embase, Web of Science, and PsycINFO, for articles published up to March 20, 2025. The search terms used in each database are provided in Multimedia Appendix 2. We included original studies, both journal articles and conference papers, published in English, with no restrictions on publication date.",
+      "instruction": "Which databases were searched for articles published up to March 20, 2025?",
+      "response": "Scopus, IEEE Xplore, PubMed, Embase, Web of Science, and PsycINFO",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 15,
+      "source_pdf": "sample.pdf",
+      "input": "Eligible studies involved participants diagnosed with UD, BD, or HC and used portable or wearable digital devices such as smartphone apps, wearable sensors, or audio or visual recordings. The studies were required to either compare digital phenotyping results with diagnostic outcomes from professional medical evaluations, compare UD with BD, or perform a classification task involving UD, BD, and HC. The primary outcome of interest was classification performance metrics such as sensitivity, specificity, area under the curve (AUC), accuracy, recall, and precision, but studies reporting t tests, ANOVA, nonparametric tests, or correlation analyses were also considered.",
+      "instruction": "What was the primary outcome of the studies comparing digital phenotyping results with diagnostic outcomes from professional medical evaluations?",
+      "response": "classification performance metrics such as sensitivity, specificity, area under the curve (AUC), accuracy, recall, and precision",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 16,
+      "source_pdf": "sample.pdf",
+      "input": "Following the PICOS (population, intervention, comparison, outcome, and study design) criteria, we excluded studies that were reviews, meta-analyses, or written in languages other than English. In addition, studies were excluded if they used technologies unsuitable for daily monitoring, were based on electronic health records or clinical data, or had diagnoses not made through professional medical evaluations (eg, studies based on social media data).",
+      "instruction": "Which criteria were used to exclude studies that were reviews, meta-analyses, or written in languages other than English?",
+      "response": "PICOS (population, intervention, comparison, outcome, and study design)",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 17,
+      "source_pdf": "sample.pdf",
+      "input": "The titles and abstracts of all articles that matched the search criteria were double-screened. After reviewing them, we excluded studies that did not address the research question.",
+      "instruction": "What were the results of the double-screening?",
+      "response": "We excluded studies that did not address the research question.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 18,
+      "source_pdf": "sample.pdf",
+      "input": "We included in the systematic review only papers that aimed to differentiate between UD and BD, either directly or by classifying UD, BD, and HC, using digital phenotyping, according to the previously defined PICOS criteria. The included papers were read thoroughly to extract the relevant data.",
+      "instruction": "Which criteria were used to classify UD and BD?",
+      "response": "PICOS criteria",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 19,
+      "source_pdf": "sample.pdf",
+      "input": "All articles that met the search criteria were independently screened by 2 reviewers (RZ and XW) during both the title and abstract selection and the full-text selection stages. In cases of disagreement, a third reviewer (YF) was consulted to achieve consensus.",
+      "instruction": "Which reviewers were consulted to achieve consensus?",
+      "response": "RZ and XW",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 20,
+      "source_pdf": "sample.pdf",
+      "input": "For each study, the following information was extracted: geographic region; population; epidemiological data of the sample (number and percentage of females and mean age); diagnostic criteria or psychiatric assessments; type of technology and data collected; duration of data collection; data preprocessing methods; specific variables or features selected; machine learning algorithms or statistical tests used; validation;",
+      "instruction": "Which type of technology was used to collect the epidemiological data of the sample?",
+      "response": "machine learning algorithms or statistical tests",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 21,
+      "source_pdf": "sample.pdf",
+      "input": "and main findings. Data extraction was independently conducted by 2 authors (RZ and XW). Discrepancies were resolved through discussion or with the involvement of a third author (YF).",
+      "instruction": "How many authors did RZ and XW work with?",
+      "response": "2 authors",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 22,
+      "source_pdf": "sample.pdf",
+      "input": "The included papers were grouped based on the type of digital tool used (smartphone apps, wearable devices, audiovisual recordings, or multimodal technologies) and the comparison type (UD vs BD or UD vs BD vs HC). A narrative synthesis approach was used to summarize and compare study characteristics, data modalities, analytical methods, and classification performance. Quantitative pooling was not performed due to the heterogeneity in study designs and feature selection.",
+      "instruction": "Which type of digital tool was used to compare study characteristics, data modalities, analytical methods, and classification performance?",
+      "response": "UD vs BD or UD vs BD vs HC",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 23,
+      "source_pdf": "sample.pdf",
+      "input": "The quality of the selected studies was independently evaluated by 2 reviewers (RZ and XW) using the Quality Assessment of Diagnostic Accuracy Studies-2 (QUADAS-2)  tool. Discrepancies were resolved through discussion or with the involvement of a third author (YF). QUADAS-2 comprises 4 key domains: patient selection, index test, reference standard, and flow and timing. For each domain, the risk of bias and concerns regarding applicability were assessed and categorized as low, high, or unclear risk.",
+      "instruction": "Which tool was used to evaluate the quality of the studies?",
+      "response": "Quality Assessment of Diagnostic Accuracy Studies-2 (QUADAS-2) tool",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 25,
+      "source_pdf": "sample.pdf",
+      "input": "The remaining 11 studies were either protocols, introductions to machine learning methods, or reviews. These exclusions ensured that the final selection aligned precisely with the study’s specific objectives. The final sample comprised 21 articles, with the earliest study dating back to 2016, emphasizing the novelty of this research topic. Of the 21 studies, 11 (52%) studies directly distinguished between UD and BD (Table 1 and Multimedia Appendix 3 ), while 10 (48%) studies classified UD, BD, and HC (Table 2 and Multimedia Appendix 3). It is important to note that studies based on the RADMIS trials or those using the CHI-MEI mood disorder database may have partly overlapping populations. However, they were not excluded due to their very different methods and results. In addition, although studies using the CHI-MEI database did not explicitly report the diagnostic criteria or psychiatric assessments, data collection was carried",
+      "instruction": "Which of the following was not included in the final sample: RADMIS trials or CHI-MEI mood disorder database?",
+      "response": "RADMIS trials",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 26,
+      "source_pdf": "sample.pdf",
+      "input": "In addition, although studies using the CHI-MEI database did not explicitly report the diagnostic criteria or psychiatric assessments, data collection was carried",
+      "instruction": "What did the CHI-MEI database not explicitly report?",
+      "response": "diagnostic criteria or psychiatric assessments",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 27,
+      "source_pdf": "sample.pdf",
+      "input": "out in collaboration with clinicians at Chi Mei Medical Centre. Consequently, these studies were not excluded.",
+      "instruction": "What is the name of the hospital where the study was conducted?",
+      "response": "Chi Mei Medical Centre",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 28,
+      "source_pdf": "sample.pdf",
+      "input": "1013 duplicates 1453 abstracts excluded after initial screening of titles and abstracts 68 full text studies excluded: 35 studies used digital phenotypes but did not distinguish between UD and BD or classify UD, BD, and HC 11 studies did not apply digital phenotypes for classification 11 studies used digital phenotypes for tracking emotional states or prediction 11 studies were protocols, introductions to machine learning methods, or reviews Database searches (n=2555): 2555 abstracts 5 e PsycINFO (n=90) ° e PubMed (n=114) s e IEEE Xplore (n=231) 2 e Embase (n=356) = e Web of Science (n=782) § e Scopus (n=982) cs = v e Studies screened 1542 abstracts independently by 2 on authors (RZ and XW) & based on titles and 5 abstracts oO e Election supervised by > 5 the last author (YF) n v e Manuscripts reviewed 89 full texts independently by 2 authors (RZ and XW) = studies according to “Sh eligibility criteria and = decision discussed with e fa the last author (YF) + >| e e v Study included in the final collection (n=21): s s e Smartphone apps (n=6) a e Wearable devices (n=3) & e Audiovisual recordings (n=11) _ e Multimodal technology (n=1)",
+      "instruction": "Which technology was excluded after initial screening?",
+      "response": "Multimodal technology",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 29,
+      "source_pdf": "sample.pdf",
+      "input": "= studies according to “Sh eligibility criteria and = decision discussed with e fa the last author (YF) + >| e e v Study included in the final collection (n=21): s s e Smartphone apps (n=6) a e Wearable devices (n=3) & e Audiovisual recordings (n=11) _ e Multimodal technology (n=1)",
+      "instruction": "Which technology was included in the final collection?",
+      "response": "Multimodal technology",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 30,
+      "source_pdf": "sample.pdf",
+      "input": "Data Data used Data prepro- Specific vari- Machine learn- recording cessing able or feature ing models or selection statistic test Faurholt- Faurholt‐ Jepsen et al 1-972 d Naturalistic phone calls, Removal of voice data Acoustic fea- tures such as RFe , 2022 voice collect- without a cor- pitch, loudness, ed from a responding pa- and energy smartphone tient-reported app (Monsen- smartphone- so system) based data en- try of either mood, activi- ty, or sleep Langholm et al , 2023 12 wk Active data (self-reported survey) and Exclusion of bins with data quality <0.8 Home time, en- tropy, sleep du- ration, screen SVMg, LRh, and DTi passive data and imputa- duration, and (user activity, tion of miss- survey scores geolocation, ing values us- motion, exer- ing mean fea- cise, and de- ture values vice rotation) with a smart- phone app (mindLAMP) Faurholt- 6 mo Active data Missing at Patient-reported Mixed-effects Jepsen et al (self-assess- random for daily evalua- regression mod- , 2023 ments; Mon- missing data tions about irri- els senso system) tability, mood, activity, sleep, stress, and anxi-",
+      "instruction": "Which of the following is not a feature of Faurholt- Faurholt Jepsen et al?",
+      "response": "Naturalistic phone calls, Removal of voice data Acoustic fea- tures such as RFe , 2022 voice collect- without a cor- pitch, loudness, ed from a responding pa- and energy smartphone tient-reported app (Monsen- smartphone- so system) based data en- try of either mood, activi- ty, or sleep Langholm et al , 2023 12 wk Active data (self-reported survey) and Exclusion of bins with data quality 0.8 Home time, en- tropy, sleep du- ration, screen SVMg, LRh, and DTi passive data and imputa- duration, and (user activity, tion of miss- survey scores geolocation, ing values us- motion, exer- ing mean fea- cise, and de- ture values vice rotation) with a smart- phone app (mindLAMP) Faurholt- 6 mo Active data Missing at Patient-reported Mixed-effects Jepsen et al (self-assess- random for",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 31,
+      "source_pdf": "sample.pdf",
+      "input": "Faurholt‐ Jepsen et al 1-972 d Naturalistic phone calls, Removal of voice data Acoustic fea- tures such as RFe , 2022 voice collect- without a cor- pitch, loudness, ed from a responding pa- and energy smartphone tient-reported app (Monsen- smartphone- so system) based data en- try of either mood, activi- ty, or sleep Langholm et al , 2023 12 wk Active data (self-reported survey) and Exclusion of bins with data quality <0.8 Home time, en- tropy, sleep du- ration, screen SVMg, LRh, and DTi passive data and imputa- duration, and (user activity, tion of miss- survey scores geolocation, ing values us- motion, exer- ing mean fea- cise, and de- ture values vice rotation) with a smart- phone app (mindLAMP) Faurholt- 6 mo Active data Missing at Patient-reported Mixed-effects Jepsen et al (self-assess- random for daily evalua- regression mod- , 2023 ments; Mon- missing data tions about irri- els senso system) tability, mood, activity, sleep, stress, and anxi-",
+      "instruction": "How long did it take Faurholt Jepsen et al to remove voice data?",
+      "response": "1-972 d Naturalistic phone calls, Removal of voice data Acoustic fea- tures such as RFe , 2022 voice collect- without a cor- pitch, loudness, ed from a responding pa- and energy smartphone tient-reported app (Monsen- smartphone- so system) based data en- try of either mood, activi- ty, or sleep Langholm et al , 2023 12 wk Active data (self-reported survey) and Exclusion of bins with data quality 0.8 Home time, en- tropy, sleep du- ration, screen SVMg, LRh, and DTi passive data and imputa- duration, and (user activity, tion of miss- survey scores geolocation, ing values us- motion, exer- ing mean fea- cise, and de- ture values vice rotation) with a smart- phone app (mindLAMP) Faurholt- 6 mo Active data Missing at Patient- reported Mixed-effects Jepsen et al (self-asses",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 33,
+      "source_pdf": "sample.pdf",
+      "input": "AUC=0.79; UD vs BD, depressive state: AUC=0.79 5-fold Discrimination between patients cross-vali- with UD and patients with BD: dation UD vs BD: ACCf=0.73; AUC=0.58; sensitivity=0.27; specificity=0.84; UD vs BD, eu- thymia: ACC=0.76; AUC=0.43; sensitivity=0.18; specifici- ty=0.79; UD vs BD, depression: ACC=0.66; AUC=0.48; sensitiv- ity=0.16; specificity=0.81 Repeated Binary classification results of (n=3); UD vs BD: all features: stratified ACC=57.1%; AUC=0.61; active K-fold features: ACC=64.3%; (k=5) AUC=0.62; passive features: cross-vali- ACC=50%; AUC=0.52 dation N/Aj Patients with UD spent a higher proportion of time with the pres- ence of irritability compared with patients with BD (depressive state) Leave-one- Discrimination between patients patient-out with UD and patients with BD cross-vali- (based on passive data): UD vs dation BD, overall: AUC=0.48; sensitiv-",
+      "instruction": "Which of the following is not a feature of UD: sensitivity, specificity, or specificity?",
+      "response": "specificity",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 34,
+      "source_pdf": "sample.pdf",
+      "input": "Table 1. Methodological details of included studies that directly distinguish between UDa and BDb.",
+      "instruction": "What are the methodological details of included studies that directly distinguish between UDa and BDb?",
+      "response": "included studies that directly distinguish between UDa and BDb",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 35,
+      "source_pdf": "sample.pdf",
+      "input": "Discrimination between patients with UD and patients with BD (based on passive data): UD vs BD, overall: AUC=0.48; sensitiv- ity=0.54; specificity=0.44; UD vs BD, euthymia: AUC=0.46; sensitivity=0.69; specifici- ty=0.21; UD vs BD, depressive state: AUC=0.42; sensitivi- ty=0.30; specificity=0.60",
+      "instruction": "What is the difference between UD and BD?",
+      "response": "UD vs BD, overall: AUC=0.48; sensitiv- ity=0.54; specificity=0.44; UD vs BD, euthymia: AUC=0.46; sensitivity=0.69; specifici- ty=0.21; UD vs BD, depressive state: AUC=0.42; sensitivi- ty=0.30; specificity=0.60",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 36,
+      "source_pdf": "sample.pdf",
+      "input": "Patients with BD presented with a lower level of activity as com- pared with patients with UD (overall, euthymic state and de- pressive state); there were no differences in mood and activity instability between the 2 groups",
+      "instruction": "Which patients had a lower level of activity as com- pared with patients with UD?",
+      "response": "Patients with BD",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 38,
+      "source_pdf": "sample.pdf",
+      "input": "Application of , 2016 sions and a domain speech re- adaptation sponses from method called interviews hierarchical with a clini- spectral clus- cian after par- tering–based ticipants denoising au- watched 6 toencoder videos Horigome et al , 2020 —n Body motion with a red- Nonlinear fit- ting with green-blue- smoothing depth sensor spline; split- ting data into smaller seg- ments for missing data >5 seconds Yamamoto et 10 min Nonstructured Exclusion of al , 2020 interviews overlapping (nonspecific voice frames topics) with a and outlier da- research psy- ta using IQR chiatrist or Specific vari- able or feature selection 5 principal components such as the total amount of activ- ity and the activ- ity ratio Emotion pro- files, action units, 384-di- mensional acoustic fea- tures and 98-di- mensional fa- cial feature vec- A Several temporal patterns of intra- day activities were associated with the differences between UD and BD: BD showed a high activ- ity pattern in the morning and a low activity pattern in the evening; UD showed a low activ- ity pattern in the morning and a high activity pattern in the evening 13-fold Classification of patients with cross-vali- UD vs patients with BD: optimal dation ACC=65.38% N/A No significant difference in any head motion features between the UD and BD groups N/A Patients with UD showed longer response time than patients with BD, but there were no significant differences in speech rate and pause time",
+      "instruction": "Which type of activities were associated with the differences between UD and BD?",
+      "response": "intra- day activities",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 39,
+      "source_pdf": "sample.pdf",
+      "input": "A Several temporal patterns of intra- day activities were associated with the differences between UD and BD: BD showed a high activ- ity pattern in the morning and a low activity pattern in the evening; UD showed a low activ- ity pattern in the morning and a high activity pattern in the evening 13-fold Classification of patients with cross-vali- UD vs patients with BD: optimal dation ACC=65.38% N/A No significant difference in any head motion features between the UD and BD groups N/A Patients with UD showed longer response time than patients with BD, but there were no significant differences in speech rate and pause time",
+      "instruction": "Which type of activity was associated with the differences between UD and BD?",
+      "response": "Several temporal patterns of intra- day activities were associated with the differences between UD and BD: BD showed a high activ- ity pattern in the morning and a low activity pattern in the evening; UD showed a low activ- ity pattern in the morning and a high activity pattern in the evening 13-fold Classification of patients with cross-vali- UD vs patients with BD: optimal dation ACC=65.38% N/A No significant difference in any head motion features between the UD and BD groups N/A Patients with UD showed longer response time than patients with BD, but there were no significant differences in speech rate and pause time.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 40,
+      "source_pdf": "sample.pdf",
+      "input": "Study Data Data used Data prepro- recording cessing Pan et al , — Vocal features Exact gender 2023 collected from matching us- 4 vocal tasks: ing random video watch- sampling; ing, text read- case-control ing, question matching answering, within classifi- and picture de- cation tasks scription Specific vari- able or feature selection Mel-frequency cepstral coeffi- cients Machine learn- ing models or statistic test LR Validation Findings 5-fold Classification of patients with cross-vali- UD vs patients with BD: dation ACC=0.50; AUC=0.50",
+      "instruction": "What are the vocal features of Pan et al?",
+      "response": "Pan et al , — Vocal features Exact gender 2023 collected from matching us- 4 vocal tasks: ing random video watch- sampling; ing, text read- case-control ing, question matching answering, within classifi- and picture de- cation tasks scription Specific vari- able or feature selection Mel- frequency cepstral coeffi- cients Machine learn- ing models or statistic test LR Validation Findings 5-fold Classification of patients with cross-vali- UD vs patients with BD: dation ACC=0.50; AUC=0.50",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 42,
+      "source_pdf": "sample.pdf",
+      "input": "Table 2. Methodological details of included studies that classify UDa, BDb, and HCc.",
+      "instruction": "What are the methodological details of included studies that classify UDa, BDb, and HCc?",
+      "response": "included studies that classify UDa, BDb, and HCc",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 43,
+      "source_pdf": "sample.pdf",
+      "input": "Data used Data preprocessing Specific variable ing or feature selec- tion Wearable devices Anmella et 2 Physiological da- Rules-based filter X, Y, or Z-axis al , ta with wearable for invalid physio- acceleration, 2023 devices (Empati- logical data and blood volume ca E4) time unit set to 1 pulse, electroder- second mal activity, heart rate, and skin temperature Zakariah 5-20 d General levels of Imputation tech- Motor activity and activity with a niques (mean impu- measurement Alotaibi wearable Acti- tation, median im- from the Acti- , 2023 watch putation, or regres- watch sion-based imputa- tion) for missing values; trans- formed categorical variables into nu- merical representa- tions Audiovisual recordings Yang et al 1 d Speech responses Silence removal Emotion profiles, , 2016 from 5 questions and speech segmen- 39 dimensions of after participants tation based on en- Mel-frequency watched 6 videos ergy and spectral cepstral coeffi- centroid as features cients and acous- for threshold defini- Select a time inter- 8 basic orienta- , 2017 sions elicited by val and segment tions of motion 6 emotional each facial image vector in micro- video clips into 12 mutually scopic facial ex- independent facial pression regions Select time interval 12 action units , 2018 sions elicited by and facial points 6 emotional were aligned to a video clips",
+      "instruction": "What are the characteristics of the devices used for invalid physio- acceleration?",
+      "response": "Wearable devices Anmella et 2 Physiological da- Rules-based filter X, Y, or Z-axis al , ta with wearable for invalid physio- acceleration, 2023 devices (Empati- logical data and blood volume ca E4) time unit set to 1 pulse, electroder- second mal activity, heart rate, and skin temperature Zakariah 5-20 d General levels of Imputation tech- Motor activity and activity with a niques (mean impu- measurement Alotaibi wearable Acti- tation, median im- from the Acti- , 2023 watch putation, or regres- watch sion-based imputa- tion) for missing values; trans- formed categorical variables into nu- merical representa- tions Audiovisual recordings Yang et al 1 d Speech responses Silence removal Emotion profiles, 2016 from 5 questions and speech segmen- 39 dimensions of after participants tation based on en- Mel-frequency watched 6 videos ergy and spectral cepstral coeffi- centroid as features cients and",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 45,
+      "source_pdf": "sample.pdf",
+      "input": "new coordinate Huang et al 1 d Speech responses Use of hierarchical Emotion profiles , 2019 from interviews spectral clustering and 32-dimension- with a clinician algorithm for al acoustic fea- after participants database adapta- tures watched 6 videos Hierarchical spec- Emotion profiles, , 2020 sions and speech tral clustering and action units, 384 responses from denoising autoen- acoustic features interviews with a coder method for and 49 facial ex- clinician after database adapta- pression feature Machine learn- ing models or statistic test BiLSTMd UMAPh and NNi SVMj, MLPk, LSTMl, and BiLSTM HMMm and LSTM MLP, SVM, GMMn, and LSTM SVM, CNNo, and LSTM SVM, HMM, MLP, GRUp, CNN, RNNq, and LSTM Validation Findings —e 7-class classification task: ACCf=0.7; AU- ROCg=0.69; F1-score=0.6927 Leave-one- 4-class classification out valida- task: ACC=0.991; tion F1-score=0.9887 13-fold 3-class classification cross-valida- task: optimal tion ACC=76.92% 12-fold 3-class classification cross-valida- task: optimal tion ACC=67.7% 12-fold 3-class classification cross-valida- task: optimal tion ACC=61.1% Leave-one 3-class classification cross-valida- task: optimal tion ACC=75.56% 13-fold 3-class classification cross-valida- task: optimal tion",
+      "instruction": "Which of the following is not a characteristic of hierarchical Emotion profiles: Denoising Autoen- acoustic features, or Denoising Autoen- acoustic features?",
+      "response": "Denoising Autoen- acoustic features",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 46,
+      "source_pdf": "sample.pdf",
+      "input": "Hierarchical spec- Emotion profiles, , 2020 sions and speech tral clustering and action units, 384 responses from denoising autoen- acoustic features interviews with a coder method for and 49 facial ex- clinician after database adapta- pression feature Machine learn- ing models or statistic test BiLSTMd UMAPh and NNi SVMj, MLPk, LSTMl, and BiLSTM HMMm and LSTM MLP, SVM, GMMn, and LSTM SVM, CNNo, and LSTM SVM, HMM, MLP, GRUp, CNN, RNNq, and LSTM Validation Findings —e 7-class classification task: ACCf=0.7; AU- ROCg=0.69; F1-score=0.6927 Leave-one- 4-class classification out valida- task: ACC=0.991; tion F1-score=0.9887 13-fold 3-class classification cross-valida- task: optimal tion ACC=76.92% 12-fold 3-class classification cross-valida- task: optimal tion ACC=67.7% 12-fold 3-class classification cross-valida- task: optimal tion ACC=61.1% Leave-one 3-class classification cross-valida- task: optimal tion ACC=75.56% 13-fold 3-class classification cross-valida- task: optimal tion",
+      "instruction": "Which of the following is not a feature of BiLSTMd: MLPk, LSTMl, and BiLSTM HMMm and LSTM MLP, SVM, GMMn, and LSTM SVM, CNNo, and LSTM SVM, HMM, MLP, GRUp, CNN, RNNq, and LSTM Validation Findings?",
+      "response": "MLPk, LSTMl, and BiLSTM HMMm and LSTM MLP, SVM, GMMn, and LSTM SVM, CNNo, and LSTM SVM, HMM, MLP, GRUp, CNN, RNNq, and LSTM Validation Findings",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 49,
+      "source_pdf": "sample.pdf",
+      "input": "In this subsection, we present the key findings relevant to this systematic review for each study. The studies are categorized according to the type of digital devices used, with some also detailing the clinical staging of UD or BD. Audio and visual recordings were the most commonly used tools in this area, used in 11 (52%) out of 21 studies. In addition, 3 (14%) out of 21 studies used wearable devices, while 6 (29%) used smartphone apps to collect digital phenotyping data for distinguishing between UD and BD. Only 1 (5%) out of 21 studies used a multimodal approach, collecting diverse information including text, audio, facial expressions, heart rate, and eye movement during participant interactions with a virtual",
+      "instruction": "What are the most commonly used tools in this area?",
+      "response": "Audio and visual recordings",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 51,
+      "source_pdf": "sample.pdf",
+      "input": "Of the 21 studies, 6 (29%) based on smartphone apps directly distinguish between UD and BD. Among these, 5 (83%) studies  predominantly used the Monsenso system—a",
+      "instruction": "Which of the 21 studies based on smartphone apps directly distinguish between UD and BD?",
+      "response": "6 (29%)",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 52,
+      "source_pdf": "sample.pdf",
+      "input": "The system gathered data through daily patient-reported entries, including subjective information such as mood, sleep, and activity levels. In addition, it automatically collected objective data from smartphone sensors, such as phone use patterns, mobility metrics, and voice features. These 5 studies were part of the RADMIS trials , a pragmatic, investigator-blinded, randomized controlled trial. In the intervention group, patients received the Monsenso system enabled patients to self-monitor their symptoms, access psychoeducational resources, and engage with cognitive modules. In contrast, the control group received standard treatment alone. The trial spanned 6 months, with outcome assessments conducted at baseline (0 months) and at 3 and 6 months. Another study  used the mindLAMP app, which collected real-time data, including geolocation, accelerometer readings, and screen-state (on or off) information. Participants received notifications 3 times per week, prompting them to complete in-app surveys measuring self-reported depression (Patient Health questionnaire-2) and anxiety (Generalized Anxiety Disorder 2-item).",
+      "instruction": "How long did it take the Monsenso system to collect data from smartphone sensors?",
+      "response": "daily patient-reported entries, including subjective information such as mood, sleep, and activity levels. In addition, it automatically collected objective data from smartphone sensors, such as phone use patterns, mobility metrics, and voice features.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 54,
+      "source_pdf": "sample.pdf",
+      "input": "Another study  found that voice features could differentiate BD from UD with low sensitivity but relatively high specificity. A third study  used logistic regression to classify UD and BD, reporting a best test accuracy of 64.3% and a test AUC of 0.62. The final study  applied a random forest model using combined sensor-based smartphone data, where leave-one-out cross-validation yielded a sensitivity of 0.54, specificity of 0.44, and an AUC of 0.48.",
+      "instruction": "Which study found that voice features could differentiate BD from UD with low sensitivity but relatively high specificity?",
+      "response": "Another study",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 56,
+      "source_pdf": "sample.pdf",
+      "input": "Wearable devices or sensors are tools that monitor physiological and behavioral data, such as heart rate, movement, and temperature, enabling continuous, noninvasive tracking of health and activity patterns. Such tools were used in 3 (14%) out of 21 studies, with 2 (67%) studies classifying UD, BD, and HC, and 1 (33%) study directly distinguishing between UD and BD. In total, 2 (67%) studies used the Actiwatch, a lightweight wrist-worn accelerometer, to differentiate between UD and BD  or classify UD, BD, and HC . The device recorded participants’ activity in 2-minute epochs over several weeks, capturing data on sleep or activity patterns. Another study",
+      "instruction": "Which study classified UD, BD, and HC?",
+      "response": "2 (67%) studies classified UD, BD, and HC.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 57,
+      "source_pdf": "sample.pdf",
+      "input": "used the research-grade wearable device Empatica E4 to collect physiological data across multiple channels, including acceleration, skin temperature, blood volume pulse, heart rate, and electrodermal activity. Of the 3 studies, 1 (33%) study  used principal component analysis to identify distinct temporal patterns of intraday activities differentiating BD from UD, including significant (p<0.05) differences in activity patterns (eg, morning hyperactivity in BD vs morning hypoactivity in UD). Another small-sample study  achieved an accuracy of 0.991 and an F1-score of 0.9887 in a 4-class classification task (UD, BD type 1, BD type 2, and HC) using machine learning. The final study  used physiological data collected by the wearable device Empatica E4 to classify 7 groups, including different episodes of UD and BD, remission phases of both disorders, and HC, achieving an accuracy of 0.7 and an F1-score of 0.6927.",
+      "instruction": "Which study used principal component analysis to identify distinct temporal patterns of intraday activities differentiating BD from UD?",
+      "response": "1 (33%)",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 59,
+      "source_pdf": "sample.pdf",
+      "input": "A total of 2 (40%) studies examined motion vectors , which were used to capture subtle changes in facial expressions at a microscopic level. Among the 4 (36%) studies that directly distinguished between UD and BD, a single study  explored the correlation between body motion and mood disorders, finding no significant differences in any head motion features between the UD and BD groups. The remaining 3 (75%) studies used machine learning methods or analyses of covariance to differentiate between the 2 groups. In the binary classification task, 1 (33%) study  reported both AUC and accuracy of 0.50, after extracting i-vectors from Mel-frequency cepstral coefficients. Another study, which combined facial expressions and speech for fusion analysis, achieved an optimal accuracy of 65.38% using the coupled hidden Markov model . Furthermore, 1 (33%) study found that patients with UD exhibited longer response times compared to those with BD, although no significant differences were observed in speech rate or pause time . For the remaining 7 (64%) studies, all used machine",
+      "instruction": "Which two studies examined motion vectors at a microscopic level?",
+      "response": "A total of 2 (40%) studies examined motion vectors , which were used to capture subtle changes in facial expressions at a microscopic level.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 60,
+      "source_pdf": "sample.pdf",
+      "input": "For the remaining 7 (64%) studies, all used machine",
+      "instruction": "Which type of machine was used most in the remaining 7 (64%) studies?",
+      "response": "all used machine",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 61,
+      "source_pdf": "sample.pdf",
+      "input": "learning methods (eg, long short-term memory, random forest, and support vector machines) to classify UD, BD, and HC. The model accuracies ranged from 61.1% to 95.6%.",
+      "instruction": "How many model accuracies were there for UD, BD, and HC?",
+      "response": "61.1% to 95.6%.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 62,
+      "source_pdf": "sample.pdf",
+      "input": "Of 21 studies, only 1 (5%) study was categorized as “multimodal technology.” Although this study also collected digital phenotyping data via smartphones, its approach differed from the previously mentioned “Smartphone Apps” section (as it did not involve long-term data collection over weeks or even months). Therefore, it was categorized separately. This study developed a virtual assistant for automatic depression-level stratification on mobile devices . The assistant actively engages users through voice-based dialogues and dynamically adjusts conversation content based on emotion perception. During the interaction, multimodal features, including text, audio, facial expressions, heart rate, and eye movement, are extracted to facilitate precise depression-level stratification. The study used a feature-level fusion framework to integrate 5 modalities with a deep neural network for classifying 5 groups, including UD (with mild, moderate, and severe levels), BD, and HC. Using outcome data from 168 participants, the experimental results demonstrated that the feature-level fusion of all 5 modalities achieved the highest overall accuracy of 90.26%.",
+      "instruction": "What is the name of the study that developed a virtual assistant for automatic depression-level stratification on mobile devices?",
+      "response": "This study developed a virtual assistant for automatic depression-level stratification on mobile devices",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 63,
+      "source_pdf": "sample.pdf",
+      "input": "The results of the methodological quality assessment using the QUADAS-2 tool were presented in Multimedia Appendix 4. The risk of bias in the included studies is considerable and cannot be overlooked. A detailed table summarizing the QUADAS-2 scores for each study is provided in Multimedia Appendix 5 .",
+      "instruction": "What is the risk of bias in the included studies?",
+      "response": "The results of the methodological quality assessment using the QUADAS-2 tool were presented in Multimedia Appendix 4. The risk of bias in the included studies is considerable and cannot be overlooked.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 64,
+      "source_pdf": "sample.pdf",
+      "input": "We conducted a systematic review of original articles from both journals and conference proceedings, investigating the use of portable or wearable digital tools for distinguishing between UD and BD, as well as for classifying UD, BD, and HC. A total of 21 articles were included, categorized into 4 main groups based on the type of digital tool assessed: (1) smartphone apps for collecting active data such as mood self-assessments or passive data, location, naturalistic phone calls, device rotation, and more; (2) wearable sensors, including the Actiwatch and the research-grade wearable device Empatica E4; (3) audiovisual recordings for analyzing speech characteristics, expressions, and upper body movements; and (4) multimodal technology, which combine text, audio, facial expressions, heart rate, and eye movement data. Overall, digital phenotyping data offer substantial opportunities for advancing the differential diagnosis of mood disorders. Despite certain methodological limitations, our findings highlight the potential of these digital technologies to provide more precise and objective support in diagnosing mood disorders. Certain features, such as activity levels captured through smartphone apps or wearable devices, emerged as potential markers for directly distinguishing between UD and BD. Individuals with BD typically exhibited lower facial",
+      "instruction": "Which type of digital tools are used to distinguish between UD and BD?",
+      "response": "smartphone apps for collecting active data such as mood self-assessments or passive data, location, naturalistic phone calls, device rotation, and more; (2) wearable sensors, including the Actiwatch and the research-grade wearable device Empatica E4; (3) audiovisual recordings for analyzing speech characteristics, expressions, and upper body movements; and (4) multimodal technology, which combine text, audio, facial expressions, heart rate, and eye movement data.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 65,
+      "source_pdf": "sample.pdf",
+      "input": "activity levels compared to those with UD. Moreover, patients with BD tended to show higher activity levels in the morning and lower activity in the evening, whereas patients with UD displayed the opposite pattern. In addition, approaches leveraging speech modalities or integrating multiple modalities achieved better classification performance across the UD, BD, and HC groups, although the specific contributing features remain unclear. This uncertainty could be attributed to the complex and diverse nature of voice features, including strictly acoustic features (eg, speech rate, pause duration, and response time) , prosodic features (eg, pitch, energy, and formants) , and spectral features (eg, gamma-tone frequency Cepstral coefficients and Mel-frequency cepstral coefficients) .",
+      "instruction": "Which of the following is not a characteristic of BD: speech rate, pause duration, or response time?",
+      "response": "response time",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 66,
+      "source_pdf": "sample.pdf",
+      "input": "patients are in a remitted or depressive state, as patients and their families may fail to recall previous manic or hypomanic episodes, making it challenging for clinicians to make an accurate diagnosis . Of the 21 included studies, 6 (29%) included studies that used smartphone apps to directly distinguish between UD and BD. Of these, 5 (83%) studies using the Monsenso system considered the clinical staging of both groups and used different types of digital phenotyping data to differentiate between UD and BD. Among them, 3 (60%) studies used machine learning algorithms, with the best AUC of 0.79 achieved in both euthymic and depressive states (based on location data) . However, results from 2 (40%) other studies  showed lower AUC values (0.42-0.58), which may indicate that variations in smartphone-based digital phenotyping are highly individualized . In total, 4 (67%)  out of 6 studies used participants’ active data to distinguish between UD and BD, including daily self-assessments of irritability, mood, activity, sleep, stress, anxiety, and naturalistic phone calls voice. Half of these studies (2/4, 50%) used mixed-effects models, revealing differences in the level of activity  and presence of irritability  between UD and BD in a depressive state.",
+      "instruction": "Which of the 21 studies included smartphone apps to distinguish between UD and BD?",
+      "response": "6 (29%) included studies that used smartphone apps to directly distinguish between UD and BD.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 68,
+      "source_pdf": "sample.pdf",
+      "input": "Among the studies using audiovisual recordings and multimodal technologies to classify UD, BD, and HC, nearly all involved one-time data collection from participants in a standardized environment. Overall, approaches based on speech modalities or the integration of multiple modalities demonstrated better classification performance across these 3 groups, with accuracy",
+      "instruction": "Which study used audiovisual recordings and multimodal technologies to classify UD, BD, and HC?",
+      "response": "UD, BD, and HC",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 69,
+      "source_pdf": "sample.pdf",
+      "input": "ranging from 75.56% to 95.6% . However, the specific features contributing to the classification performance remained unclear.",
+      "instruction": "Which of the following is not a feature that contributes to the classification performance: specific features or lack of specific features?",
+      "response": "lack of specific features",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 70,
+      "source_pdf": "sample.pdf",
+      "input": "Accordingly, it can be concluded that smartphone apps and wearable devices, when combined with machine learning or other advanced analytical methods, demonstrate moderate diagnostic potential for differentiating UD and BD. However, their effectiveness is often limited by substantial individual variability in digital phenotyping data. Similarly, studies using audiovisual recordings and multimodal technology with machine learning have shown mixed outcomes, while they exhibit promising results in multiclass classification tasks, they have had limited success in directly distinguishing between UD and BD. These findings suggest that, although digital phenotyping holds potential for supporting the differential diagnosis of mood disorders, it should complement, rather than replace, comprehensive clinical evaluations conducted by trained professionals.",
+      "instruction": "What are the results of studies using audiovisual recordings and multimodal technology with machine learning?",
+      "response": "mixed outcomes, while they exhibit promising results in multiclass classification tasks, they have had limited success in directly distinguishing between UD and BD",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 71,
+      "source_pdf": "sample.pdf",
+      "input": "In particular, digital phenotyping data collected via smartphones",
+      "instruction": "What is the purpose of digital phenotyping data collected via smartphones?",
+      "response": "digital phenotyping data collected via smartphones",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 72,
+      "source_pdf": "sample.pdf",
+      "input": "or wearable devices or sensors may be more suitable for long-term dynamic monitoring and even intervention in the real world. This advantage lies in its ability to continuously gather active or passive data, offering a more comprehensive understanding of an individual’s mental and physical state. By capturing data in real time, these approaches help mitigate recall biases commonly associated with other symptom-reporting methods . Moreover, they address the issue of “back-filling,” a frequent problem with paper-based diaries , thereby improving the reliability and accuracy of symptom tracking. However, factors such as patients’ proficiency in using electronic devices, the need for continuous and uninterrupted use, and potential limitations in monitoring continuity due to lack of feedback must be considered , as these could impact its medical value. In contrast, multimodal data collected through fixed paradigms in controlled settings offer advantages, such as capturing explicit behaviors (eg, speech, facial expressions, gestures) and implicit physiological signals (eg, eye movements, heart rate). Standardized protocols ensure reliable and reproducible data, making this structured approach particularly effective for mood disorder detection and classification. For instance, in the studies by Valstar et al  and Ringeval et al , audiovisual signals have been proven to play a substantial",
+      "instruction": "Which of the following is not a benefit of capturing data in real time: recall biases or back-filling?",
+      "response": "back-filling.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 73,
+      "source_pdf": "sample.pdf",
+      "input": "Our systematic review primarily focused on criterion validity and content validity. Criterion validity, defined as the extent to which the results of a specific test align with those of a reference standard , was demonstrated in the included studies by comparing classifications or distinctions based on digital phenotyping with diagnostic outcomes from professional medical evaluations. Content validity, on the other hand, refers to the degree to which an assessment tool is relevant to and representative of the targeted construct it aims to measure . The included studies primarily focused on capturing one or a few dimensions of emotions (eg, daily mood, social interactions, or activity levels), falling short of comprehensively reflecting all core features of mood disorders. Furthermore, the complexity and vastness of digital phenotyping data led most studies to use machine learning algorithms for classification tasks, which",
+      "instruction": "What was the focus of our systematic review?",
+      "response": "criterion validity and content validity.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 74,
+      "source_pdf": "sample.pdf",
+      "input": "posed substantial challenges for the evaluation of discriminant validity and structural validity.",
+      "instruction": "What was the challenge for the evaluation of discriminant validity and structural validity?",
+      "response": "substantial challenges",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 75,
+      "source_pdf": "sample.pdf",
+      "input": "phenotyping stated that data collected through social media, forums, online communities, wearable technologies, and mobile devices offers substantial value that goes beyond traditional methods such as laboratory tests and clinical imaging . This is particularly substantial given the unclear pathogenesis, the unknown etiologies, and the lack of objective biomarkers of mood disorders. As a result, digital phenotyping stands out as a promising tool in supporting mood disorder diagnosis. We should also recognize that as medical technology advances, the types of digital phenotyping data are likely to expand. Beyond the digital devices discussed in our review, smart speakers may also play a role in future applications . Besides, traditional laboratory tests and imaging methods are becoming more portable, including smartwatch-based 9-lead electrocardiograms , wearable electroencephalography , and even devices for long-term monitoring of metabolic indicators, such as continuous glucose monitors . This evolution suggests that, in the future, more complex and extensive multimodal data may be used for the auxiliary diagnosis of mood disorders. However, the growing diversity of data types increases the demand for more sophisticated data analysis and processing techniques. To meet these challenges, integrating multimodal data from various sources could provide a more comprehensive understanding of mood disorders and expand the potential applications of digital phenotyping in mental health.",
+      "instruction": "What is the purpose of phenotyping?",
+      "response": "data collected through social media, forums, online communities, wearable technologies, and mobile devices offers substantial value that goes beyond traditional methods such as laboratory tests and clinical imaging",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 76,
+      "source_pdf": "sample.pdf",
+      "input": "Despite the promise of digital phenotyping, we observed that this field is still relatively new, with a limited number of studies conducted thus far. Most of the research in this area involves small sample sizes and lacks consistency in evaluation standards and procedures. This makes it difficult to draw generalizable conclusions and underscores the need for further research to refine methodologies, improve data quality, and establish robust analytical frameworks. Therefore, it is crucial to develop standardized methodologies, guidelines, and protocols in the field of digital phenotyping to ensure consistency and reliability in data collection, analysis, and interpretation. Establishing these standards will enable better comparisons across studies, improve reproducibility, and ultimately enhance the clinical applicability of digital phenotyping for the diagnosis and monitoring of mood disorders.",
+      "instruction": "How many studies have been conducted in the field of digital phenotyping?",
+      "response": "limited number of studies",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 77,
+      "source_pdf": "sample.pdf",
+      "input": "Undoubtedly, digital phenotyping plays a substantial role in the prevention, diagnosis, treatment, and management of mood disorders and even mental disorders in general. However, several key requirements must be met to transform the way mental health care is delivered . First, given the unique nature of mental disorders, patient privacy and data security require greater attention than for the general population. Patients must be fully informed and consent to how their data are collected, managed, and used, as this is crucial to maintaining trust between patients and clinicians . Moreover, the “black box” nature of machine learning models continues to raise long-term concerns among health care professionals , as these models obscure their decision-making processes . Such opacity",
+      "instruction": "What are the key requirements that must be met to transform the way mental health care is delivered?",
+      "response": "digital phenotyping plays a substantial role in the prevention, diagnosis, treatment, and management of mood disorders and even mental disorders in general. However, several key requirements must be met to transform the way mental health care is delivered",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 78,
+      "source_pdf": "sample.pdf",
+      "input": "limits the clinical actionability of machine learning models, particularly for classification tasks, as clinicians often require clear explanations to trust and act upon this prediction. This underscores the importance of explainable artificial intelligence , which aims to make the reasoning behind machine learning conclusions transparent, thus enhancing trust among health care professionals and ensuring that patients maintain greater control over their health data. However, the integration of digital tools into mental health care also faces broader social challenges. For example, these technological advances may exacerbate existing inequalities in access to psychiatric care, particularly disadvantaging underprivileged populations who lack access to the necessary technology or infrastructure . Furthermore, the stigma surrounding mental illness , which already acts as a substantial barrier to seeking help, may be compounded by the perceived invasiveness of digital health tools, discouraging their adoption by those most in need.",
+      "instruction": "Which of the following is not a disadvantage of the integration of digital tools into mental health care: stigma or access to psychiatric care?",
+      "response": "access to psychiatric care",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 79,
+      "source_pdf": "sample.pdf",
+      "input": "diagnosis of mood disorders. However, our systematic review has several limitations. First, many of the included studies had small sample sizes, which increases the risk of overfitting and limits the generalizability of the findings. Future research should involve larger and more diverse samples to improve model robustness and applicability. Second, none of the studies validated their findings using external datasets, raising concerns about the reliability and reproducibility of the results. Incorporating independent datasets for external validation is essential to ensure consistent performance across different populations. Third, there was substantial heterogeneity in study designs, including variations in data sources, analytical methods, and outcome measures. This heterogeneity complicates direct comparisons and weakens the strength of synthesized conclusions. To address this, future studies should adopt standardized methodologies and outcome definitions to enhance comparability.",
+      "instruction": "Which of the following is not a limitation of the systematic review?",
+      "response": "Future research should involve larger and more diverse samples to improve model robustness and applicability.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 80,
+      "source_pdf": "sample.pdf",
+      "input": "To the best of our knowledge, this is the first systematic review to comprehensively synthesize existing evidence on distinguishing BD from UD based on digital phenotyping. By systematically evaluating studies using smartphone apps, wearable devices, audiovisual recordings, and multimodal technologies, this review highlighted the emerging potential of digital phenotyping as a supportive tool for the differential",
+      "instruction": "What was the purpose of the systematic review?",
+      "response": "to synthesize existing evidence on distinguishing BD from UD based on digital phenotyping",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 81,
+      "source_pdf": "sample.pdf",
+      "input": "In conclusion, our review shows that digital phenotyping for distinguishing UD and BD is progressing rapidly. However, challenges such as privacy, data security, and equitable access must be addressed for digital health care to effectively transform mental health care. Only by overcoming these challenges can digital innovations fulfill their potential to improve mental health care inclusivity.",
+      "instruction": "What challenges must be addressed for digital health care to effectively transform mental health care?",
+      "response": "privacy, data security, and equitable access",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 82,
+      "source_pdf": "sample.pdf",
+      "input": "The authors would like to thank all participants who took part in this study. This work was financially supported by the Funding Project of Clinical Research Center of Shanghai Mental Health Center Key Project (CRC2021DX01).",
+      "instruction": "What was the purpose of the study?",
+      "response": "This work was financially supported by the Funding Project of Clinical Research Center of Shanghai Mental Health Center Key Project (CRC2021DX01).",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 83,
+      "source_pdf": "sample.pdf",
+      "input": "Demographic characteristics and diagnostic criteria of included studies. [DOCX File , 27 KB-Multimedia Appendix 3]",
+      "instruction": "What are the demographic characteristics and diagnostic criteria of included studies?",
+      "response": "included studies. [DOCX File , 27 KB-Multimedia Appendix 3]",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 84,
+      "source_pdf": "sample.pdf",
+      "input": "Methodological quality assessment of the studies included in the systematic review through the Quality Assessment of Diagnostic Accuracy Studies-2.",
+      "instruction": "What is the purpose of the quality assessment of the studies included in the systematic review through the Quality Assessment of Diagnostic Accuracy Studies-2?",
+      "response": "quality assessment of the studies included in the systematic review through the Quality Assessment of Diagnostic Accuracy Studies-2.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 85,
+      "source_pdf": "sample.pdf",
+      "input": "Risk of bias in studies included in the systematic review: Quality Assessment of Diagnostic Accuracy Studies-2. [DOCX File , 23 KB-Multimedia Appendix 5]",
+      "instruction": "What is the name of the study included in the systematic review: Quality Assessment of Diagnostic Accuracy Studies-2?",
+      "response": "Quality Assessment of Diagnostic Accuracy Studies-2",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 86,
+      "source_pdf": "sample2.pdf",
+      "input": "published by the press syndicate of the university of cambridge",
+      "instruction": "What publication was published by the press syndicate of the university of cambridge?",
+      "response": "University of Cambridge Press",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 87,
+      "source_pdf": "sample2.pdf",
+      "input": "This book is in copyright. Subject to statutory exception and to the provisions of relevant collective licensing agreements, no reproduction of any part may take place without",
+      "instruction": "What is the purpose of this book being in copyright?",
+      "response": "no reproduction of any part may take place without",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 88,
+      "source_pdf": "sample2.pdf",
+      "input": "Printed in the United Kingdom at the University Press, Cambridge",
+      "instruction": "What is the name of the place where the book was printed?",
+      "response": "University Press, Cambridge",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 90,
+      "source_pdf": "sample2.pdf",
+      "input": "Problems 1.2 Probability Theory 1.2.1 Random Variables 1.2.2 Distributions 1.2.3 Mean and Variance 1.2.4 Marginalization, Independence, Conditioning, and Bayes Rule 1.3 Basic Algorithms 1.3.1 Naive Bayes 1.3.2 An Example 2.2 Parzen Windows 2.2.1 Discrete Density Estimation 2.2.2 Smoothing Kernel 2.2.3 Parameter Estimation 2.2.4 Silverman’s Rule 2.2.5 Watson-Nadaraya Estimator 2.3 Exponential Families 3 3 3 7 9 12 12 13 15 16 20 22 24 27 29 32 37 37 38 42 45 48 51 51 52 54 57 59 60",
+      "instruction": "What are the basic Algorithms that Naive Bayes uses?",
+      "response": "Basic Algorithms 1.3.1 Naive Bayes 1.3.2 An example 2.2 Parzen Windows 2.2.1 Discrete Density Estimation 2.2.2 Smoothing Kernel 2.2.3 Parameter Estimation 2.2.4 Silverman’s Rule 2.2.5 Watson-Nadaraya Estimator 2.3 Exponential Families 3 3 3 7 9 12 12 13 15 16 20 22 24 27 29 32 37 37 38 42 45 48 51 51 52 54 57 59 60",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 91,
+      "source_pdf": "sample2.pdf",
+      "input": "An Example 2.2 Parzen Windows 2.2.1 Discrete Density Estimation 2.2.2 Smoothing Kernel 2.2.3 Parameter Estimation 2.2.4 Silverman’s Rule 2.2.5 Watson-Nadaraya Estimator 2.3 Exponential Families 3 3 3 7 9 12 12 13 15 16 20 22 24 27 29 32 37 37 38 42 45 48 51 51 52 54 57 59 60",
+      "instruction": "What is the name of the software that Parzen used to calculate density?",
+      "response": "Parzen Windows 2.2.1 Discrete Density Estimation 2.2.2 Smoothing Kernel 2.2.3 Parameter Estimation 2.2.4 Silverman’s Rule 2.2.5 Watson-Nadaraya Estimator 2.3 Exponential Families 3 3 3 7 9 12 12 13 15 16 20 22 24 27 29 32 37 37 38 42 45 48 51 51 52 54 57 59 60",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 92,
+      "source_pdf": "sample2.pdf",
+      "input": "A Bayesian Approach 71 2.4.4 An Example 75 Sampling 77 2.5.1 Inverse Transformation 78 2.5.2 Rejection Sampler 82 91 91 3.1.1 Convex Sets 92 3.1.2 Convex Functions 92 3.1.3 Subgradients 96 3.1.4 Strongly Convex Functions 97 3.1.5 Convex Functions with Lipschitz Continous Gradient 98 3.1.6 Fenchel Duality 98 3.1.7 Bregman Divergence 100 102 3.2.1 Minimizing a One-Dimensional Convex Function 102 3.2.2 Coordinate Descent 104 3.2.3 Gradient Descent 104 3.2.4 Mirror Descent 108 3.2.5 Conjugate Gradient 111 3.2.6 Higher Order Methods 115 3.2.7 Bundle Methods 121 125 3.3.1 Projection Based Methods 125 3.3.2 Lagrange Duality 127 3.3.3 Linear and Quadratic Programs 131 Stochastic Optimization 135 3.4.1 Stochastic Gradient Descent 136 137 3.5.1",
+      "instruction": "What is the difference between a convex set and a convex function?",
+      "response": "Convex Sets 92 3.1.2 Convex Functions 92 3.1.3 Subgradients 96 3.1.4 Strongly Convex Functions 97 3.1.5 Convex Functions with Lipschitz Continous Gradient 98 3.1.6 Fenchel Duality 98 3.1.7 Bregman Divergence 100 102 3.2.1 Minimizing a One-Dimensional Convex Function 102 3.2.2 Coordinate Descent 104 3.2.3 Gradient Descent 104 3.2.4 Mirror Descent 108 3.2.5 Conjugate Gradient 111 3.2.6 Higher Order Methods 115 3.2.7 Bundle Methods 121 125 3.3.1 Projection Based Methods 125 3.3.2 Lagrange Duality 127 3.3.3 Linear and Quadratic Programs 131 Stochastic Optimization 135 3.4.1 Stochastic Gradient Descent 136 137 3.5.1",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 93,
+      "source_pdf": "sample2.pdf",
+      "input": "5.4.1 Linear Chain CRFs 5.4.2 Higher Order CRFs 5.4.3 Kernelized CRFs 5.5 Optimization Strategies 5.5.1 Getting Started 5.5.2 Optimization Algorithms 5.5.3 Handling Higher order CRFs 5.6 Hidden Markov Models 5.7 Further Reading 5.7.1 Optimization Kernels and Function Spaces 6.1 The Basics 6.1.1 Examples 6.2 Kernels 6.2.1 Feature Maps 6.2.2 The Kernel Trick 6.2.3 Examples of Kernels 6.3 Algorithms 6.3.1 Kernel Perceptron 6.3.2 Trivial Classiﬁer 6.3.3 Kernel Principal Component Analysis 6.4 Reproducing Kernel Hilbert Spaces 6.4.1 Hilbert Spaces 6.4.2 Theoretical Properties 6.4.3 Regularization 6.5 Banach Spaces 6.5.1 Properties 6.5.2 Norms and Convex Sets Linear Models vii 149 150 151 151 151 151 151 151 152 152 152 152 152 152 152 152 153 153 153 155 155 156 161 161 161 161 161 161 161 161 161 163 163 163 164 164 164 165",
+      "instruction": "Which CRFs have higher order CRFs?",
+      "response": "Linear Chain CRFs",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 94,
+      "source_pdf": "sample2.pdf",
+      "input": "Handling Higher order CRFs 5.6 Hidden Markov Models 5.7 Further Reading 5.7.1 Optimization Kernels and Function Spaces 6.1 The Basics 6.1.1 Examples 6.2 Kernels 6.2.1 Feature Maps 6.2.2 The Kernel Trick 6.2.3 Examples of Kernels 6.3 Algorithms 6.3.1 Kernel Perceptron 6.3.2 Trivial Classiﬁer 6.3.3 Kernel Principal Component Analysis 6.4 Reproducing Kernel Hilbert Spaces 6.4.1 Hilbert Spaces 6.4.2 Theoretical Properties 6.4.3 Regularization 6.5 Banach Spaces 6.5.1 Properties 6.5.2 Norms and Convex Sets Linear Models vii 149 150 151 151 151 151 151 151 152 152 152 152 152 152 152 152 153 153 153 155 155 156 161 161 161 161 161 161 161 161 161 163 163 163 164 164 164 165",
+      "instruction": "Which of the following is not a feature map: Kernels, Hilbert Spaces, or Hilbert Spaces?",
+      "response": "Hilbert Spaces",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 95,
+      "source_pdf": "sample2.pdf",
+      "input": "Kernel Principal Component Analysis 6.4 Reproducing Kernel Hilbert Spaces 6.4.1 Hilbert Spaces 6.4.2 Theoretical Properties 6.4.3 Regularization 6.5 Banach Spaces 6.5.1 Properties 6.5.2 Norms and Convex Sets Linear Models vii 149 150 151 151 151 151 151 151 152 152 152 152 152 152 152 152 153 153 153 155 155 156 161 161 161 161 161 161 161 161 161 163 163 163 164 164 164 165",
+      "instruction": "How many years did it take for Kernel Principal Component Analysis to produce Kernel Hilbert Spaces?",
+      "response": "vii 149 150 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151 151",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 96,
+      "source_pdf": "sample2.pdf",
+      "input": "The ν trick 7.2.2 Squared Hinge Loss 7.2.3 Ramp Loss 7.3 Support Vector Regression 7.3.1 Incorporating General Loss Functions 7.3.2 Incorporating the ν Trick 7.4 Novelty Detection 7.5 Margins and Probability 7.6 Beyond Binary Classiﬁcation 7.6.1 Multiclass Classiﬁcation 7.6.2 Multilabel Classiﬁcation 7.6.3 Ordinal Regression and Ranking 7.7 Large Margin Classiﬁers with Structure 7.7.1 Margin 7.7.2 Penalized Margin 7.7.3 Nonconvex Losses 7.8 Applications 7.8.1 Sequence Annotation 7.8.2 Matching 7.8.3 Ranking 7.8.4 Shortest Path Planning 7.8.5 Image Annotation 7.8.6 Contingency Table Loss 7.9 Optimization 7.9.1",
+      "instruction": "What is the difference between the squared Hinge Loss and the Ramp Loss?",
+      "response": "The  trick 7.2.2 Squared Hinge Loss 7.2.3 Ramp Loss 7.3 Support Vector Regression 7.3.1 Incorporating General Loss Functions 7.3.2 Incorporating the  Trick 7.4 Novelty Detection 7.5 Margins and Probability 7.6 Beyond Binary Classification 7.6.1 Multiclass Classification 7.6.2 Multilabel Classification 7.6.3 Ordinal Regression and Ranking 7.7 Large Margin Classifiers with Structure 7.7.1 Margin 7.7.2 Penalized Margin 7.7.3 Nonconvex Losses 7.8 Applications 7.8.1 Sequence Annotation 7.8.2 Matching 7.8.3 Ranking 7.8.4 Shortest Path Planning 7.8.5 Image Annotation 7.8.6 Contingency Table Loss 7.9 Optimization",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 97,
+      "source_pdf": "sample2.pdf",
+      "input": "Ranking 7.8.4 Shortest Path Planning 7.8.5 Image Annotation 7.8.6 Contingency Table Loss 7.9 Optimization 7.9.1",
+      "instruction": "Which of the following is not a result of shortest path planning: image annotation or contingency table loss?",
+      "response": "image annotation",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 98,
+      "source_pdf": "sample3.pdf",
+      "input": "Brief history of Artificial Intelligence (AI) What is Artificial Intelligence & Why There is Global Interest Now Algorithms : The Brains of AI Data : The Fuel That Drives AI Computing Power : The Machines Behind AI Types of Artificial Intelligence Generative AI Global Digital Divide & AI Skills Gap",
+      "instruction": "What are the brains of AI now?",
+      "response": "Algorithms : The Brains of AI Data : The Fuel That Drives AI Computing Power : The Machines Behind AI Types of Artificial Intelligence Generative AI Global Digital Divide & AI Skills Gap",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 99,
+      "source_pdf": "sample3.pdf",
+      "input": "In 1950, codebreaker and now celebrated computer scientist, Alan Turing, posed one of the most interesting questions ever faced by humankind - can machines think?",
+      "instruction": "What did Alan Turing do in 1950?",
+      "response": "posed one of the most interesting questions ever faced by humankind.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 101,
+      "source_pdf": "sample3.pdf",
+      "input": "As business leaders in Travel & Tourism it is vital that we understand the opportunities and challenges of this transformative technology. I am therefore delighted that the World Travel & Tourism Council (WTTC) has partnered with Microsoft, one of our members and a leading technology company, to bring you the very latest insights into AI and what it could mean for our sector.",
+      "instruction": "What company is the World Travel & Tourism Council partnered with?",
+      "response": "Microsoft.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 102,
+      "source_pdf": "sample3.pdf",
+      "input": "What follows is the first report in a four-part initial series on artificial intelligence. We begin with an introduction to AI: how it works, where it came from and the different types of AI available today. Three further publications will explore how AI is currently being used in Travel & Tourism, and the fast- moving world of AI governance, safety and regulation.",
+      "instruction": "What is the first report in a four-part initial series on artificial intelligence?",
+      "response": "What follows is the first report in a four-part initial series on artificial intelligence",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 103,
+      "source_pdf": "sample3.pdf",
+      "input": "By understanding these trends, we aim to help Travel & Tourism business leaders to prepare for the future and navigate the complexities of AI. But this report isn’t just technical facts and figures. We also examine how AI can help tourism grow and do good over the years to come, opening up new and exciting possibilities for personalised, seamless and sustainable travel experiences.",
+      "instruction": "What is the purpose of this report?",
+      "response": "to help Travel & Tourism business leaders to prepare for the future and navigate the complexities of AI",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 104,
+      "source_pdf": "sample3.pdf",
+      "input": "Ultimately, AI is just an engine. The task now is to ensure that it fuels us towards a destination of our choosing – a sector that is greener, safer, more prosperous and more free. After all, as Alan Turing said back in 1949, we may be experiencing “only a foretaste of what is to come, and only the shadow of what is going to be”. If we get it right with AI, that destination could be very bright indeed.",
+      "instruction": "What did Alan Turing say back in 1949?",
+      "response": "we may be experiencing “only a foretaste of what is to come, and only the shadow of what is going to be”.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 105,
+      "source_pdf": "sample3.pdf",
+      "input": "INTRODUCTION  “…It happened gradually, then suddenly…”  This famous quote from Ernest Hemingway’s 1926 novel, The Sun Also Rises could be used to describe some of   the world’s most profound technological changes. Small advancements accumulate and then all of a sudden,   the world is a different place.   That could describe the world before and after the birth of the internet and could now be applied to Artificial",
+      "instruction": "Which of the following is not a famous quote from Ernest Hemingway's novel: The Sun Also Rises or The Sun Also Rises?",
+      "response": "The Sun Also Rises",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 106,
+      "source_pdf": "sample3.pdf",
+      "input": "This famous quote from Ernest Hemingway’s 1926 novel, The Sun Also Rises could be used to describe some of the world’s most profound technological changes. Small advancements accumulate and then all of a sudden, the world is a different place.",
+      "instruction": "Which of the following is not a quote from Ernest Hemingway's novel: The Sun Also Rises or The Sun Also Rises?",
+      "response": "The Sun Also Rises",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 107,
+      "source_pdf": "sample3.pdf",
+      "input": "That could describe the world before and after the birth of the internet and could now be applied to Artificial Intelligence (AI), which has ‘gradually, then suddenly’ burst onto the scene after nearly a century of research. It is almost impossible to browse the news or social media today, without seeing mention of Artificial Intelligence and the magazines Time, Science, Cosmopolitan and The Economist (to name only a few) have all dedicated cover stories to AI in 2023.",
+      "instruction": "What is the name of the magazine that dedicated cover stories to AI in 2023?",
+      "response": "Time, Science, Cosmopolitan and The Economist",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 108,
+      "source_pdf": "sample3.pdf",
+      "input": "But where has AI come from and why is it suddenly such big news?",
+      "instruction": "What is the origin of AI?",
+      "response": "AI is a computer programming language.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 109,
+      "source_pdf": "sample3.pdf",
+      "input": "This report aims to answer those questions, by providing a general introduction to Artificial Intelligence technology, its business applications and its relevance to Travel & Tourism.",
+      "instruction": "What is the purpose of this report?",
+      "response": "To provide a general introduction to Artificial Intelligence technology, its business applications and its relevance to Travel & Tourism.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 112,
+      "source_pdf": "sample3.pdf",
+      "input": "being trained on a huge data set. These events showed the world for the very first time that computers powered with large amounts of data and artificial intelligence software – albeit very powerful computers out of reach of the general public - were capable of outperforming humans at very complex tasks.",
+      "instruction": "What was the result of computers being trained on a huge data set?",
+      "response": "These events showed the world for the very first time that computers powered with large amounts of data and artificial intelligence software – albeit very powerful computers out of reach of the general public - were capable of outperforming humans at very complex tasks.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 113,
+      "source_pdf": "sample3.pdf",
+      "input": "Over the past decade several companies have taken this a step further and developed AI systems that have achieved incredible results and performed tasks not possible by humans, due to the huge scale and complexity of the challenge. AlphaFold from Google Deepmind is one example. The programme uses AI to predict the 3D structure of nearly every protein in the human body. This improves our understanding of diseases like Alzheimer’s and can massively accelerate research into medicines, vaccines and drugs. Healthcare is therefore one of the most important and useful applications of AI.",
+      "instruction": "What is one example of AI systems that have achieved incredible results and performed tasks not possible by humans?",
+      "response": "AlphaFold from Google Deepmind",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 115,
+      "source_pdf": "sample3.pdf",
+      "input": "But this was only the start of a ‘boom’ in AI generated creative content. In 2023, a museum in The Hague (Netherlands) loaned the world famous, Girl with Pearl Earring (c. 1665) by Johannes Vermeer to an international exhibition and temporarily replaced it in their gallery with an AI inspired version entitled Girl with Glowing Earrings, with many visitors to the gallery believing it was a real painting. In April 2023 the German artist Boris Eldagsen won the 2023 Sony World Photography Award with an image entitled Pseudomnesia: The Electrician, before refusing the prize after revealing it was created by AI. (Pseudomnesia is Latin for fake memory!)",
+      "instruction": "What was the name of the artist who loaned the Girl with Pearl Earring to an international exhibition?",
+      "response": "Johannes Vermeer",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 116,
+      "source_pdf": "sample3.pdf",
+      "input": "These images show how far AI creative technology has advanced in only a few short years, from an ability to generate low quality AI portraits in 2018, to high quality AI paintings and photorealistic AI images today. Both the Girl with Pearl Earring and Pseudomnesia images were created with AI software that is now available to everyone online and is partly why AI has taken off with the public in 2023, enabling any of us to become potential artists.",
+      "instruction": "Which images were created with AI software that is now available to everyone online?",
+      "response": "Girl with Pearl Earring and Pseudomnesia",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 118,
+      "source_pdf": "sample3.pdf",
+      "input": "Going a step further, an area of AI that is still in development is AI generated video. Imagine being able to produce a corporate marketing video easily and in only a few moments on your office laptop, or even turning your favourite book into a movie using AI. Whilst AI generated video does not currently exist at this advanced level yet, it is clear that AI is rapidly moving forward and has huge potential for both businesses and society.",
+      "instruction": "What is the potential of AI generated video?",
+      "response": "AI generated video does not currently exist at this advanced level yet, it is clear that AI is rapidly moving forward and has huge potential for both businesses and society.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 119,
+      "source_pdf": "sample3.pdf",
+      "input": "But there are also risks and concerns about the widescale adoption of AI, which are covered later in this report. The use of AI has led to some highly publicised events, such as a strike by Hollywood actors and writers in 2023, partly due to concerns about AI’s impact on the movie industry. Their concerns include the ability of AI to write scripts and the potential to create an AI digital replica of an actor (or extra), which could be included in films, without the physical actor present and potentially long after they have died. The full impact of AI on jobs of the future is yet to be determined, but it is possible that labour strikes will be experienced in other industries as AI rolls out further into society and other areas of work.",
+      "instruction": "What are the risks and concerns about the widescale adoption of AI?",
+      "response": "the ability of AI to write scripts and the potential to create an AI digital replica of an actor (or extra), which could be included in films, without the physical actor present and potentially long after they have died",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 120,
+      "source_pdf": "sample3.pdf",
+      "input": "There is also a concern that AI could be used for disinformation (the deliberate sharing of false information), especially to interfere with political elections. High quality, photorealistic – but fake – images have already gone viral on the internet, such as an AI generated image of the Pope wearing a puffer jacket and an image purporting to show the arrest of former US President Donald Trump. Both images were generated by AI and both are fake, but they are photorealistic, very convincing, generated on a home computer in only a few minutes and were shared very widely across the internet and social media. It is therefore clear that the wide scale implementation of AI across society needs ‘guardrails’ for its appropriate use, which could range from formal regulations to codes of conduct and best practice guidance. These options are discussed further in an accompanying WTTC report on ‘AI Risks & Governance’.",
+      "instruction": "Which images have gone viral on the internet?",
+      "response": "an AI generated image of the Pope wearing a puffer jacket and an image purporting to show the arrest of former US President Donald Trump.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 121,
+      "source_pdf": "sample3.pdf",
+      "input": "Viral AI-generated (fake) images of the Pope and former US President Donald Trump",
+      "instruction": "What are the images of the Pope and former US President Donald Trump made up of?",
+      "response": "AI-generated (fake) images",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 122,
+      "source_pdf": "sample3.pdf",
+      "input": "But not all celebrities are against AI and digital replicas – often known as ‘deepfakes’. For example World Cup winning Argentinian footballer Lionel Messi has allowed a deepfake version of himself to advertise snacks, as part of his sponsorship deal with PepsiCo. At the website www.messimessages.com anyone can generate and download to their phone a short personalised deepfake video message from Messi who invites your friends by name, to bring food and watch the big game with him – and it can even get Messi to provide the message in his voice in English, Spanish, Portuguese or Turkish!",
+      "instruction": "Who allowed a deepfake version of himself to advertise snacks, as part of his sponsorship deal with PepsiCo?",
+      "response": "Lionel Messi.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 125,
+      "source_pdf": "sample3.pdf",
+      "input": "These sophisticated AI chatbots are not the only way to use AI, but they have exposed the power of AI to the general public, which everyone can now access on their desktop computers and smartphones (and through digital connections to the ‘cloud’), unlike the 1990’s when the use of AI was limited to a very small number of owners of supercomputers (such as IBM Deep Blue). The future of AI is exciting and evolving very fast. It is impossible to accurately predict how AI will shape our lives over the next 5 to 50 years, but the following section explains why now is a crucial moment for the future of AI and society.",
+      "instruction": "What is the difference between the use of AI chatbots and the use of supercomputers?",
+      "response": "These sophisticated AI chatbots are not the only way to use AI, but they have exposed the power of AI to the general public, which everyone can now access on their desktop computers and smartphones (and through digital connections to the ‘cloud’), unlike the 1990’s when the use of AI was limited to a very small number of owners of supercomputers (such as IBM Deep Blue).",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 126,
+      "source_pdf": "sample3.pdf",
+      "input": "WHAT IS ARTIFICIAL INTELLIGENCE & WHY THERE IS GLOBAL INTEREST NOW",
+      "instruction": "What is artistic intelligence and why the there is global interest now?",
+      "response": "ARTIFICIAL INTELLIGENCE & WHY THERE IS GLOBAL INTEREST NOW",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 127,
+      "source_pdf": "sample3.pdf",
+      "input": "One of the most important aspects of AI is that it is a multi-use technology. Like electricity it can be applied in lots of different ways, to lots of different scenarios.",
+      "instruction": "What is one of the most important aspects of AI?",
+      "response": "it is a multi-use technology",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 128,
+      "source_pdf": "sample3.pdf",
+      "input": "There is no single, universally accepted definition for Artificial Intelligence, but the Oxford English Dictionary defines AI as “the capacity of computers, or other machines, to exhibit intelligent behaviour”. This means AI systems appear to think, learn and act like humans and in some cases exceed the capabilities of humans. AI systems can analyse vast amounts of data, solve complex problems, make decisions and perform creative tasks.",
+      "instruction": "What does the Oxford English Dictionary define AI as?",
+      "response": "the capacity of computers, or other machines, to exhibit intelligent behaviour",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 129,
+      "source_pdf": "sample3.pdf",
+      "input": "Some AI technologies have been around for more than 50 years, but advances in computing power, the availability of enormous quantities of data and new developments in software algorithms have led to major AI breakthroughs in recent years. It is these three components of advanced algorithms, data and computing power, that explain how machines can exhibit intelligent behaviour and why AI has suddenly exploded into our everyday lives.",
+      "instruction": "What are the three components of advanced algorithms?",
+      "response": "data and computing power",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 130,
+      "source_pdf": "sample3.pdf",
+      "input": "Algorithms tell computers what to do. Data tells computers what to learn. Computing power gives machines the power to learn and make decisions",
+      "instruction": "What do algorithms tell computers what to do?",
+      "response": "Data tells computers what to learn.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 131,
+      "source_pdf": "sample3.pdf",
+      "input": "‘Traditional programming’ involves encoding human knowledge and experience into a set of precise rules that a computer can follow, step-by-step, which make the computer appear to respond intelligently.",
+      "instruction": "What does traditional programming involve?",
+      "response": "encoding human knowledge and experience into a set of precise rules that a computer can follow, step-by-step, which make the computer appear to respond intelligently.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 132,
+      "source_pdf": "sample3.pdf",
+      "input": "These rules, called algorithms, tell computers how to perform tasks and in traditional programming are often expressed in an ‘IF-THEN-ELSE’ format, which resembles a decision tree. For example to create a ‘digital doctor’, an algorithm might look like:",
+      "instruction": "What is an example of an algorithm?",
+      "response": "to create a ‘digital doctor’",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 133,
+      "source_pdf": "sample3.pdf",
+      "input": "The intelligence in traditional computer systems comes directly from human knowledge and expertise being recorded into a format that a computer can process. Humans can read this ‘computer code’ and understand how these digital systems make specific decisions and can therefore identify mistakes and improve the system. For example, in the ‘digital doctor’ scenario, new clauses could be added to deal with special cases, or to reflect new medical knowledge. For example:",
+      "instruction": "How does the intelligence in traditional computer systems come from human knowledge and expertise being recorded into a format that a computer can process?",
+      "response": "Humans can read this ‘computer code’ and understand how these digital systems make specific decisions and can therefore identify mistakes and improve the system.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 134,
+      "source_pdf": "sample3.pdf",
+      "input": "This example now starts to illustrate a key limitation of traditionally programmed systems. To develop a useful and reliable ‘digital doctor’, a huge number of rules and exceptions would be required that the system would very quickly become very large and very complicated. Thousands of IF-THEN-ELSE rules would still be unlikely to capture all of a real doctor’s expertise and experience gained over time. Therefore traditional programming of ‘intelligent systems’ is best suited to constrained environments which do not change much over time and where the rules can be strictly defined. A good example of this could be an intelligent ‘tax calculator’ which when presented with an individual’s financial income and other relevant circumstances could efficiently review a series of ‘IF-THEN-ELSE’ rules to calculate their tax liability.",
+      "instruction": "How many rules and exceptions would be required to develop a useful and reliable ‘digital doctor’?",
+      "response": "a huge number of rules and exceptions would be required that the system would very quickly become very large and very complicated.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 135,
+      "source_pdf": "sample3.pdf",
+      "input": "Unlike traditional programming, AI systems are not explicitly coded in a series of precise steps, but instead ‘learn’ how to solve a problem by examining training data. In the example above, a traditional programme (in red on the left) goes through a series of defined steps and pre-programmed decision points at A, B and C to reach an outcome D (in green), whereas in the AI example (in blue on the right) the system calculates the best route to the outcome (the snake to point 2) based on the data it has been trained on (at point 1), not on explicitly defined and pre-programmed decision points. AI systems can also continuously ‘learn from experience’ and therefore the route taken to the outcome might be different each time the AI system is run (like a car driver taking different routes through a city based on experience of traffic conditions at different times of day).",
+      "instruction": "What is the difference between a traditional programme and an AI system?",
+      "response": "Unlike traditional programming, AI systems are not explicitly coded in a series of precise steps, but instead ‘learn’ how to solve a problem by examining training data.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 136,
+      "source_pdf": "sample3.pdf",
+      "input": "Returning to a ‘digital doctor’ example, an ‘AI digital doctor’ could be trained on thousands (or millions!) of medical scans from sick and well patients to learn how to detect tumours, without following pre-defined rules which are otherwise very difficult to codify and write. Many human doctors may say that experience plays a significant role in clinical diagnosis, but an AI system can be trained on far more x-ray images than a doctor could ever experience, leading to AI systems having remarkable capabilities in areas such as breast cancer detection. For example a Swedish AI study in 2023 found that AI-supported breast cancer screening (the analysis of mammogram images) was as good as two radiologists working together 2. It also reduced their workload by 50% and led to 20% more cancers being detected early for treatment 3. This illustrates some of the incredible capabilities of AI and its benefit to society.",
+      "instruction": "What was the Swedish study that found AI-supported breast cancer screening was as good as two radiologists working together?",
+      "response": "Swedish AI study in 2023",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 137,
+      "source_pdf": "sample3.pdf",
+      "input": "But this also leads to an important concept in AI called ‘Explainable AI’. It is possible to verify the output of an AI system as correct (for example did a patient really have cancer or not), but it may not be possible to know exactly how the AI system got to a decision or outcome, as the AI has calculated the ‘interim steps’ (e.g. the blue snake in the diagram above) by itself, without human programming of the specific steps to be taken. AI systems are therefore sometimes referred to as ‘black boxes’ with details of exactly how they work and operate - in some cases - not fully known, or understood. This can even include their developers, as they too can often only verify the output and not the steps taken by the AI.",
+      "instruction": "How is it possible to verify the output of an AI system as correct?",
+      "response": "it may not be possible to know exactly how the AI system got to a decision or outcome, as the AI has calculated the ‘interim steps’ (e.g. the blue snake in the diagram above) by itself, without human programming of the specific steps to be taken.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 138,
+      "source_pdf": "sample3.pdf",
+      "input": "‘Explainable AI’ is therefore an active and ongoing field in which researchers are trying to understand and articulate how AI systems reach an output. This is crucial to improve trust in artificial intelligence systems (i.e. to understand the magic inside the black box and to turn a ‘black box’ into a ‘glass box’).",
+      "instruction": "What is the purpose of explaining AI?",
+      "response": "to improve trust in artificial intelligence systems (i.e. to understand the magic inside the black box and to turn a ‘black box’ into a ‘glass box’).",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 139,
+      "source_pdf": "sample3.pdf",
+      "input": "The ‘digital doctor’ example nicely illustrates why ‘explainable AI’ is so important (in this case for both the patient and the doctor) to understand why an AI system has made a decision and believes a patient has breast cancer before sending them for intrusive cancer treatment.",
+      "instruction": "What does the digital doctor example illustrate?",
+      "response": "why ‘explainable AI’ is so important (in this case for both the patient and the doctor) to understand why an AI system has made a decision and believes a patient has breast cancer before sending them for intrusive cancer treatment.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 140,
+      "source_pdf": "sample3.pdf",
+      "input": "When considering how an AI system is constructed, there are two primary methods for how an AI system ‘learns’ to perform a task, which are machine learning and deep learning.",
+      "instruction": "What are the two primary methods for how an AI system learns to perform a task?",
+      "response": "machine learning and deep learning",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 141,
+      "source_pdf": "sample3.pdf",
+      "input": "• Machine Learning : Machine Learning (ML) systems can learn from huge amounts of data and continuously improve their performance over time when provided with more and/or better quality training data. With this ‘knowledge’ gained from training data, machine learning powered AI systems can then make predictions (such as for weather forecasting), or recognise patterns in data (such as for image and speech recognition).",
+      "instruction": "What can machine learning systems learn from training data?",
+      "response": "make predictions (such as for weather forecasting), or recognise patterns in data (such as for image and speech recognition).",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 142,
+      "source_pdf": "sample3.pdf",
+      "input": "• Deep Learning : Deep Learning (DL) is a more sophisticated subset of Machine Learning and uses complex processes inspired by the human brain called Artificial Neural Networks (ANN). How neutral networks function is beyond the scope of this ‘Introduction to AI’ report, but deep learning systems can excel at very complex tasks such as generating new works of art and medical drug discovery.",
+      "instruction": "What is the name of the subset of machine learning that uses complex processes inspired by the human brain called Artificial Neural Networks?",
+      "response": "Deep Learning (DL) is a more sophisticated subset of Machine Learning and uses complex processes inspired by the human brain called Artificial Neural Networks (ANN).",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 143,
+      "source_pdf": "sample3.pdf",
+      "input": "Researchers Yann LeCun, Geoffrey Hinton and Yoshua Bengio are credited with laying the foundations for how AI systems can ‘learn’. Their pioneering research on deep learning in the 1990’s and early 2000’s led to major breakthroughs and their work is now used in a variety of AI powered applications, from self-driving cars to medical diagnosis. In 2018 the three researchers – nicknamed the ‘Godfathers of AI’ - were awarded the Turing Award, which is considered the highest honour in computer science (equivalent to a Nobel Prize) for their fundamental contributions to artificial intelligence.",
+      "instruction": "What are the names of the three researchers who are nicknamed the ‘Godfathers of AI’?",
+      "response": "Yann LeCun, Geoffrey Hinton and Yoshua Bengio",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 144,
+      "source_pdf": "sample3.pdf",
+      "input": "The Turing Award is named after Alan Turing who was a brilliant British mathematician. He decoded the German Enigma machines during the Second World War (which were considered impossible to crack) by building one of the world’s first computers and was one of the main architects of modern computer science following the war. He is often considered one of the ‘founding fathers’ of modern computing.",
+      "instruction": "What is the name of the person who decoded the German Enigma machines during the Second World War?",
+      "response": "Alan Turing",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 146,
+      "source_pdf": "sample3.pdf",
+      "input": "Whether an AI system uses machine learning, or deep learning techniques to ‘learn’, there are different ways that AI algorithms can be ‘trained’, but the most common approaches are:",
+      "instruction": "What are the most common ways that AI algorithms can be trained?",
+      "response": "Whether an AI system uses machine learning, or deep learning techniques to ‘learn’, there are different ways that AI algorithms can be ‘trained’, but the most common approaches are:",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 147,
+      "source_pdf": "sample3.pdf",
+      "input": "• Comparing AI-generated outcomes or predictions to the correct answer: this is known as ‘Supervised Learning’ in which Al models are trained on data that has been correctly labelled (for example an AI animal recognition system could be trained on images of animals correctly labelled as cats or dogs).",
+      "instruction": "What is the term for the training of Al models?",
+      "response": "Supervised Learning",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 148,
+      "source_pdf": "sample3.pdf",
+      "input": "• Finding patterns in data: this is known as ‘Unsupervised Learning’ in which AI models are trained on data that has not been labelled. In this case the AI system learns by finding patterns in the data (for example edges, shapes, features, or colours in images of animals that are common to cats or dogs).",
+      "instruction": "What is the term for finding patterns in data that AI models are trained on?",
+      "response": "Unsupervised Learning",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 149,
+      "source_pdf": "sample3.pdf",
+      "input": "• Trial & Error: this is known as ‘Reinforcement Learning’ in which AI models ‘learn by doing’. Each outcome of the AI training is either mathematically rewarded or punished, in a ‘trial and error’ feedback loop (for example an AI animal recognition system that identified a certain breed of dog as a cat would be ‘punished’, but ‘rewarded’ it if correctly identified it as a dog, even though it had not seen that breed before)",
+      "instruction": "Which of the following is not a type of reinforcement learning: Trial & Error, Animal Recognition, or Trial & Error?",
+      "response": "Animal Recognition.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 150,
+      "source_pdf": "sample3.pdf",
+      "input": "At the core of every AI system is a set of algorithms (often using machine, or deep learning) and AI training techniques (such as supervised, unsupervised or reinforcement learning) which determine how the system processes information, learns patterns and makes decisions. As new algorithms are developed artificial intelligence is becoming increasingly capable. But AI requires two other important components to be successful – data and computing power.",
+      "instruction": "What is the core of every AI system?",
+      "response": "a set of algorithms (often using machine, or deep learning) and AI training techniques (such as supervised, unsupervised or reinforcement learning) which determine how the system processes information, learns patterns and makes decisions.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 151,
+      "source_pdf": "sample3.pdf",
+      "input": "“Data is the new oil” is a phrase often associated with the digital age. Data is the fuel behind modern computing and AI algorithms, allowing them to learn, find relationships in data and make informed predictions and decisions.",
+      "instruction": "What does the phrase \"data is the new oil\" refer to?",
+      "response": "data is the fuel behind modern computing and AI algorithms",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 152,
+      "source_pdf": "sample3.pdf",
+      "input": "In today’s world, huge volumes of data are created as we go about our everyday lives. From text messages, emails, documents and social media posts, to photographs and videos on our smart phones. Humanity is generating massive amounts of information every day and even more data is created by millions of sensors around the world and in our homes, cars, cities, public transport infrastructure and factories.",
+      "instruction": "How are humans generating massive amounts of data every day?",
+      "response": "millions of sensors around the world and in our homes, cars, cities, public transport infrastructure and factories.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 154,
+      "source_pdf": "sample3.pdf",
+      "input": "The volume of digital data in the world is rising so fast, and getting so large, that in 2022 scientists formally agreed two new units of measurement for the first time in 31 years. These are the Ronnabyte (RB) and the Quettabyte (QB). A Ronnabyte is a billion, billion, billion bytes (!) and a Quettabyte is a thousand Ronnabytes…or 1 followed by 30 zeros! Scientists believe this will be sufficient for at least the next 25 years, but the relentless pace of digital innovation means we may all be using Quettabytes quicker than anyone expected!",
+      "instruction": "What are the two new units of measurement for the first time in 31 years?",
+      "response": "Ronnabyte (RB) and the Quettabyte (QB).",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 155,
+      "source_pdf": "sample3.pdf",
+      "input": "1. Increasing numbers of smartphones and internet devices: the number of devices connected to the internet grows every year. There are several estimates for the total number of networked devices in the world, but all agree that it is many billions of devices. The CISCO Annual Internet Report 2023 7 estimates there are 29.3 billion networked devices in the world, which is more than 3 x the global population of 8 billion people (in 2023).",
+      "instruction": "How many billion networked devices are there in the world according to the CISCO Annual Internet Report 2023?",
+      "response": "29.3 billion",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 156,
+      "source_pdf": "sample3.pdf",
+      "input": "2. Growth of social media: social media platforms generate many terabytes of text, video and audio data every day (1 terabyte = approximately 1500 CD’s) with billions of messages and posts made every minute. In 2020, during the height of the COVID-19 pandemic, the Head of WhatsApp (Will Catchcart) issued a tweet stating that approximately 100 billion messages were being exchanged every day on WhatsApp alone and it is estimated that videos shared on platforms such as TikTok and YouTube account for over half of all internet traffic. Social data is rising at an incredible pace, but is also very useful for AI systems to understand human behaviour.",
+      "instruction": "How many billion messages were being exchanged every day on WhatsApp alone?",
+      "response": "100 billion messages were being exchanged every day on WhatsApp alone and it is estimated that videos shared on platforms such as TikTok and YouTube account for over half of all internet traffic.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 157,
+      "source_pdf": "sample3.pdf",
+      "input": "3. New data collection and storage technologies: new technologies, such as sensors placed throughout our cities, energy grids and transport infrastructure, are generating huge amounts of data on human usage patterns. Similarly the ‘Internet of Things (IoT)’, which are the networked everyday items (such as fitness trackers and Smart TV’s) are growing in popularity and producing new streams of data. The CISCO Annual Internet Report 2023 estimates that of the 29.3 billion connected devices, 14.7 billion are IoT devices. Nearly 50% of these are connected home appliances (such as home security systems) and 30% are connected car applications (such as networked vehicle diagnostics tools, emergency calling systems and in car entertainment platforms).",
+      "instruction": "How many billion connected devices are there in the CISCO Annual Internet Report 2023?",
+      "response": "29.3 billion",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 159,
+      "source_pdf": "sample3.pdf",
+      "input": "These extremely large and very complex datasets are often called ‘Big Data’ and are characterised by their volume, velocity, variety and veracity, commonly referred to as the 4 V’s.",
+      "instruction": "What are the 4 V's?",
+      "response": "These extremely large and very complex datasets are often called ‘Big Data’ and are characterised by their volume, velocity, variety and veracity",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 160,
+      "source_pdf": "sample3.pdf",
+      "input": "Volume Velocity Big Data involves massive quantities of The speed at which new data is bring information produced is incredibly fast Variety Veracity Big Data comes from a diverse variety of Big Data is sometimes inaccurate. Ensuring sources and in many formats, such as text, the quality, accuracy and reliability of big images, video and audio data can be challenging, due to the many diverse data sources and formats",
+      "instruction": "Which of the following is true of Big Data?",
+      "response": "The speed at which new data is bring information produced is incredibly fast Variety Veracity Big Data comes from a diverse variety of Big Data is sometimes inaccurate.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 161,
+      "source_pdf": "sample3.pdf",
+      "input": "This exponential rise in the quantity, availability, quality and diversity of data around the globe is powering the current wave of AI technology. Data provides the information required for AI models to learn and improve, and is the fuel for AI systems to undertake very complex tasks at scale.",
+      "instruction": "What is the fuel for AI systems to undertake very complex tasks at scale?",
+      "response": "Data provides the information required for AI models to learn and improve, and is the fuel for AI systems to undertake very complex tasks at scale.",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 163,
+      "source_pdf": "sample3.pdf",
+      "input": "1. Training Data: AI systems require substantial amounts of training data to learn patterns. This makes their predictions and decisions more accurate, which is especially important in areas such as self-driving cars where massive datasets of images and videos, from many different road scenarios, are captured and used to train AI algorithms, which can then perceive and navigate complex environments by themselves.",
+      "instruction": "What makes AI systems more accurate in self-driving cars?",
+      "response": "training data",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 164,
+      "source_pdf": "sample3.pdf",
+      "input": "2. Feature Extraction: large and diverse datasets help AI algorithms to accurately identify and extract features from within data. This enables more accurate insights from AI systems, such as AI powered image recognition tools.",
+      "instruction": "What does feature extraction help AI algorithms do?",
+      "response": "to accurately identify and extract features from within data",
+      "task_type": "extractive_qa"
+    },
+    {
+      "id": 166,
+      "source_pdf": "sample3.pdf",
+      "input": "4. Predictive Analytics: large datasets and AI can be used by businesses to forecast trends, customer behaviour and market shifts. This provides companies with actionable insights and helps with corporate decision making.",
+      "instruction": "What is predictive analytics?",
+      "response": "large datasets and AI can be used by businesses to forecast trends, customer behaviour and market shifts.",
+      "task_type": "extractive_qa"
+    }
+  ]
+}

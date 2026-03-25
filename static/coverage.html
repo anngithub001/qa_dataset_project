@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic Coverage - QA Dataset Generator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .main-header {
+            background: #ffffff;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        .back-btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #0056b3;
+        }
+
+        main {
+            max-width: 1400px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        .page-header {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .coverage-dashboard {
+            margin: 30px 0;
+            padding: 30px;
+            background: white;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+        }
+
+        .coverage-dashboard h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #e1e8ed;
+            padding-bottom: 15px;
+        }
+
+        .coverage-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .coverage-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .coverage-badge.excellent {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .coverage-badge.good {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .coverage-badge.fair {
+            background: #ffeaa7;
+            color: #856404;
+        }
+
+        .coverage-badge.poor {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .coverage-bar-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .coverage-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .coverage-bar {
+            display: flex;
+            height: 30px;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #e1e8ed;
+        }
+
+        .coverage-bar-filled {
+            background: #28a745;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: width 0.3s;
+        }
+
+        .coverage-bar-empty {
+            background: #dc3545;
+        }
+
+        .coverage-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e1e8ed;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .coverage-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .chart-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .chart-container h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .topic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .topic-table th,
+        .topic-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .topic-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .topic-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        .error {
+            text-align: center;
+            padding: 50px;
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="/" class="logo">
+                <span class="logo-text">QA Dataset Generator</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/results.html">Back to Results</a>
+                <a href="/" class="back-btn">Back to Generator</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h1>Topic Coverage Analysis</h1>
+            <p>Detailed analysis of topic coverage in your generated dataset</p>
+        </div>
+
+        <div id="loadingState" class="loading">
+            <p>Loading coverage data...</p>
+        </div>
+
+        <div id="errorState" class="error" style="display: none;">
+            <p>No coverage data found. Please generate a dataset first.</p>
+            <a href="/" class="back-btn" style="display: inline-block; margin-top: 20px;">Go to Generator</a>
+        </div>
+
+        <div id="coverageDashboard" class="coverage-dashboard" style="display: none;">
+            <h2>Coverage Analysis</h2>
+            
+            <div class="coverage-header">
+                <div id="coverageBadge" class="coverage-badge"></div>
+                <div class="coverage-bar-container">
+                    <div class="coverage-bar-label">
+                        <span>Coverage</span>
+                        <span id="coveragePercentage">0%</span>
+                    </div>
+                    <div class="coverage-bar">
+                        <div id="coverageBarFilled" class="coverage-bar-filled" style="width: 0%;"></div>
+                        <div id="coverageBarEmpty" class="coverage-bar-empty"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coverage-stats">
+                <div class="stat-card">
+                    <h3>Topics Identified</h3>
+                    <div class="value" id="topicsIdentified">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Topics Covered</h3>
+                    <div class="value" id="topicsCovered">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Missing Topics</h3>
+                    <div class="value" id="missingTopics">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Questions</h3>
+                    <div class="value" id="totalQuestions">0</div>
+                </div>
+            </div>
+
+            <div class="coverage-charts">
+                <div class="chart-container">
+                    <h3>Topic Coverage Distribution</h3>
+                    <canvas id="coveragePieChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Topic Status</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="topic-table">
+                            <thead>
+                                <tr>
+                                    <th>Topic</th>
+                                    <th>Questions</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topicTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let coverageChart = null;
+
+        function loadCoverageData() {
+            const resultsData = sessionStorage.getItem('qaGenerationResults');
+            
+            if (!resultsData) {
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+                return;
+            }
+
+            try {
+                const data = JSON.parse(resultsData);
+                
+                if (!data.metadata || !data.metadata.coverage) {
+                    document.getElementById('loadingState').style.display = 'none';
+                    document.getElementById('errorState').style.display = 'block';
+                    return;
+                }
+
+                document.getElementById('loadingState').style.display = 'none';
+                displayCoverageDashboard(data.metadata.coverage, data.metadata.evaluation);
+
+            } catch (error) {
+                console.error('Error loading coverage data:', error);
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+            }
+        }
+
+        function displayCoverageDashboard(coverage, evaluation) {
+            const dashboard = document.getElementById('coverageDashboard');
+            if (!coverage || !dashboard) return;
+
+            dashboard.style.display = 'block';
+            
+            const coveragePercent = coverage.coverage_percentage || 0;
+            const topicsIdentified = coverage.topics_identified || 0;
+            const topicsCovered = coverage.topics_covered || 0;
+            const missingTopicsCount = coverage.missing_topics ? coverage.missing_topics.length : 0;
+            const totalQuestions = coverage.total_questions || 0;
+            const topicDistribution = coverage.topic_distribution || {};
+            const missingTopics = coverage.missing_topics || [];
+            
+            // Update coverage badge
+            const badge = document.getElementById('coverageBadge');
+            let badgeClass = 'poor';
+            let badgeLabel = 'Poor';
+            
+            if (coveragePercent >= 90) {
+                badgeClass = 'excellent';
+                badgeLabel = 'Excellent';
+            } else if (coveragePercent >= 80) {
+                badgeClass = 'good';
+                badgeLabel = 'Good';
+            } else if (coveragePercent >= 60) {
+                badgeClass = 'fair';
+                badgeLabel = 'Fair';
+            }
+            
+            badge.className = `coverage-badge ${badgeClass}`;
+            badge.textContent = `${badgeLabel} Coverage (${coveragePercent.toFixed(2)}%)`;
+            
+            // Update coverage bar
+            document.getElementById('coveragePercentage').textContent = `${coveragePercent.toFixed(2)}% Covered`;
+            const filledBar = document.getElementById('coverageBarFilled');
+            const emptyBar = document.getElementById('coverageBarEmpty');
+            filledBar.style.width = `${coveragePercent}%`;
+            filledBar.textContent = coveragePercent >= 5 ? `${coveragePercent.toFixed(1)}%` : '';
+            emptyBar.style.width = `${100 - coveragePercent}%`;
+            
+            // Update stats
+            document.getElementById('topicsIdentified').textContent = topicsIdentified;
+            document.getElementById('topicsCovered').textContent = topicsCovered;
+            document.getElementById('missingTopics').textContent = missingTopicsCount;
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+            
+            // Update topic table
+            const tableBody = document.getElementById('topicTableBody');
+            tableBody.innerHTML = '';
+            
+            // Add covered topics
+            Object.entries(topicDistribution).forEach(([topic, count]) => {
+                if (count > 0) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${topic}</td>
+                        <td>${count}</td>
+                        <td>Good</td>
+                    `;
+                    tableBody.appendChild(row);
+                }
+            });
+            
+            // Add missing topics
+            missingTopics.forEach(topic => {
+                const row = document.createElement('tr');
+                row.style.background = '#fff5f5';
+                row.innerHTML = `
+                    <td>${topic}</td>
+                    <td>0</td>
+                    <td>Missing</td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            // Create pie chart
+            const ctx = document.getElementById('coveragePieChart');
+            if (ctx && typeof Chart !== 'undefined') {
+                if (coverageChart) coverageChart.destroy();
+                
+                const covered = topicsCovered;
+                const missing = missingTopicsCount;
+                
+                coverageChart = new Chart(ctx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['Covered Topics', 'Missing Topics'],
+                        datasets: [{
+                            data: [covered, missing],
+                            backgroundColor: ['#28a745', '#dc3545'],
+                            borderWidth: 2,
+                            borderColor: '#fff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 15,
+                                    font: { size: 14 }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const label = context.label || '';
+                                        const value = context.parsed || 0;
+                                        const total = covered + missing;
+                                        const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                        return `${label}: ${value} (${percentage}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadCoverageData);
+    </script>
+</body>
+</html>

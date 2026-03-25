@@ -1,0 +1,392 @@
+[
+  {
+    "context": "Blockchain is a shared, immutable digital ledger, enabling the recording of transactions and the tracking of assets within a business network and providing a single source of truth.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 0
+  },
+  {
+    "context": "Anything of value can be tracked and traded on the Blockchain network.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 1
+  },
+  {
+    "context": "A Blockchain is a distributed database, which is shared over a computer network. Blockchain stores information electronically in a digital format to make transactions secure.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 2
+  },
+  {
+    "context": "Blockchain stores information electronically in a digital format to make transactions secure.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 3
+  },
+  {
+    "context": "Blockchain is a new technology, which is known as Distributed Ledger Technology (DLT).",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 4
+  },
+  {
+    "context": "With the help of Blockchain technology, currency as well as anything can be converted into digital format and stored.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 5
+  },
+  {
+    "context": "Actually it is an exchange process, which works on data blocks. In this, one block is connected to another block. These blocks cannot be hacked.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 6
+  },
+  {
+    "context": "These blocks cannot be hacked.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 7
+  },
+  {
+    "context": "Blockchain technology aims to keep documents digitally secure. Blockchain is known as Distributed Ledger Technology, which makes any digital asset immutable and transparent through the use of decentralization.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 8
+  },
+  {
+    "context": "Blockchain is known as Distributed Ledger Technology, which makes any digital asset immutable and transparent through the use of decentralization.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 9
+  },
+  {
+    "context": "Blockchain allows digital information to be recorded and distributed. Blockchain is an irreversible record of transactions, which cannot be changed, deleted or destroyed.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 10
+  },
+  {
+    "context": "Blockchain is an irreversible record of transactions, which cannot be changed, deleted or destroyed.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 11
+  },
+  {
+    "context": "Blockchain was first proposed in 1991 as a research project, but in the year 2009, Blockchain was used in bitcoin. Bitcoin is a cryptocurrency which is built on the basis of Block technology. Blockchain has since been used in the creation of various cryptocurrencies, decentralized finance applications, non-fungible tokens and smart contracts.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 12
+  },
+  {
+    "context": "Blockchain has since been used in the creation of various cryptocurrencies, decentralized finance applications, non-fungible tokens and smart contracts.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 13
+  },
+  {
+    "context": "(Non-Fungible Tokens (NFTs) are unique digital assets stored on a blockchain that represent ownership or proof of authenticity of a specific item or piece of content)",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 14
+  },
+  {
+    "context": "Blockchain operates as a decentralized distributed database, with data stored across multiple computers, making it resistant to tampering.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 15
+  },
+  {
+    "context": "Transactions are validated through a consensus mechanism, ensuring agreement across the network.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 16
+  },
+  {
+    "context": "In blockchain technology, each transaction is grouped into blocks, which are then linked together, forming a secure and transparent chain. This structure guarantees data integrity and provides a tamper-proof record, making blockchain ideal for applications like cryptocurrencies and supply chain management.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 17
+  },
+  {
+    "context": "This structure guarantees data integrity and provides a tamper-proof record, making blockchain ideal for applications like cryptocurrencies and supply chain management.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 18
+  },
+  {
+    "context": "The key benefit of blockchain lies in its ability to provide security, transparency and trust without relying on traditional intermediaries, such as banks or other third parties. Its design reduces the risk of fraud and errors, making it especially valuable in industries where secure transactions are critical, including finance and healthcare. In addition, blockchain helps businesses improve efficiency and reduce costs by streamlining processes and enhancing accountability.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 19
+  },
+  {
+    "context": "In addition, blockchain helps businesses improve efficiency and reduce costs by streamlining processes and enhancing accountability.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 20
+  },
+  {
+    "context": "Blockchain technology began with the introduction of Bitcoin in 2008, created by an anonymous figure or group known as Satoshi Nakamoto. Bitcoin’s underlying technology was designed as a decentralized digital currency to enable peer-to-peer transactions without the need for a trusted intermediary like a bank. The blockchain served as a public ledger, securely recording all transactions and preventing double-spending, a key issue for digital currencies at the time.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 21
+  },
+  {
+    "context": "The blockchain served as a public ledger, securely recording all transactions and preventing double-spending, a key issue for digital currencies at the time.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 22
+  },
+  {
+    "context": "With the development of platforms like Ethereum in 2015, blockchain began to support smart contracts—digital contracts stored on a blockchain that are automatically executed when predetermined terms and conditions are met.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 23
+  },
+  {
+    "context": "This development broadened blockchain’s real-world applications, extending into areas such as real estate, finance, supply chain management, healthcare and even voting systems. Over time, blockchain has grown well beyond its cryptocurrency roots, becoming a key player in decentralized finance (DeFi) and non-fungible tokens (NFTs).",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 24
+  },
+  {
+    "context": "Over time, blockchain has grown well beyond its cryptocurrency roots, becoming a key player in decentralized finance (DeFi) and non-fungible tokens (NFTs).",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 25
+  },
+  {
+    "context": "Today, blockchain continues to evolve, with ongoing advancements aimed at improving scalability, privacy and its integration with emerging technologies like artificial intelligence (AI) and the Internet of Things (IoT).",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 26
+  },
+  {
+    "context": "Blockchain technology offers various benefits that transform businesses’ operations, enhancing trust, security, traceability and efficiency across multiple industries.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 27
+  },
+  {
+    "context": "Blockchain creates a secure, members-only network, ensuring accurate and timely data access. Confidential records are shared only with authorized network members, fostering trust and creating end-to-end visibility across the system. Enhanced security",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 28
+  },
+  {
+    "context": "Enhanced security",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 29
+  },
+  {
+    "context": "Consensus among network members is required to validate data accuracy, and all validated transactions are immutable and permanently recorded. This capability guarantees that no transaction can be deleted, even by a system administrator.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 30
+  },
+  {
+    "context": "This capability guarantees that no transaction can be deleted, even by a system administrator.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 31
+  },
+  {
+    "context": "Blockchain offers instant traceability with a transparent audit trail of an asset’s journey. In industries prioritizing sustainability, it enables direct sharing of provenance data, verifying ethical practices. It can also reveal supply chain inefficiencies, such as delays, driving greater accountability.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 32
+  },
+  {
+    "context": "It can also reveal supply chain inefficiencies, such as delays, driving greater accountability.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 33
+  },
+  {
+    "context": "With a distributed ledger shared among network members, the need for time- consuming record reconciliations is eliminated. Smart contracts, which are stored on the blockchain, can automate processes and speed up transactions.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 34
+  },
+  {
+    "context": "Smart contracts, which are stored on the blockchain, can automate processes and speed up transactions.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 35
+  },
+  {
+    "context": "Smart contracts facilitate the seamless automation of transactions, enhancing efficiency and accelerating real-time processes. When predefined conditions are met, they automatically trigger the next step, reducing the need for manual intervention.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 36
+  },
+  {
+    "context": "When predefined conditions are met, they automatically trigger the next step, reducing the need for manual intervention.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 37
+  },
+  {
+    "context": "Blockchain technology contains several key features that enhance security, transparency and efficiency in transactions and data management:",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 38
+  },
+  {
+    "context": "Properties of Block Chain Smart Contracts Distributed Aut ti te rtici its digital contracts ed a copy'ot the ledger ‘or complete transparency Secured Immutable All records are Any validated seconde ope u versibie an individually encrypted pester canno Trusted ps is roe | a Cc ee bert Fi pa Ser onsensus tam ; multiple participants All network participants At transaction riestam is to the validity of “each of the records.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 39
+  },
+  {
+    "context": "ope u versibie an individually encrypted pester canno Trusted ps is roe | a Cc ee bert Fi pa Ser onsensus tam ; multiple participants All network participants At transaction riestam is to the validity of “each of the records.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 40
+  },
+  {
+    "context": "All network participants have access to the distributed ledger and its immutable record of transactions. This shared ledger records transactions only once, eliminating the duplication of effort typical of traditional business networks.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 41
+  },
+  {
+    "context": "This shared ledger records transactions only once, eliminating the duplication of effort typical of traditional business networks.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 42
+  },
+  {
+    "context": "No participant can change or tamper with a transaction after it’s been recorded in the shared ledger. If a transaction record includes an error, a new transaction must be added to reverse the error, and both transactions are then visible.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 43
+  },
+  {
+    "context": "If a transaction record includes an error, a new transaction must be added to reverse the error, and both transactions are then visible.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 44
+  },
+  {
+    "context": "Smart contracts are self-executing agreements stored on the blockchain, where the terms are written in code and automatically executed when predefined conditions are met. They can be used for various purposes, such as transferring corporate bonds or triggering travel insurance payouts. By automating these processes, smart contracts speed up transactions, reduce the need for intermediaries and ensure transparency and security.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 45
+  },
+  {
+    "context": "By automating these processes, smart contracts speed up transactions, reduce the need for intermediaries and ensure transparency and security.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 46
+  },
+  {
+    "context": "Public key cryptography is a method used to secure transactions and data on the blockchain by leveraging two cryptographic keys: a public key and a private key. The public key serves as an address for receiving cryptocurrency or data, while the private key is a confidential key that grants control over the associated digital assets. The private key holder can authorize transactions, providing security and",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 47
+  },
+  {
+    "context": "The private key holder can authorize transactions, providing security and",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 48
+  },
+  {
+    "context": "verifying ownership, while the public key allows others to send funds or data to the correct address.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 49
+  },
+  {
+    "context": "Blockchain technology records transactions securely by linking data blocks together. Each block contains important details about asset movements and ensures the integrity of the entire process. Here’s how it works.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 50
+  },
+  {
+    "context": "Here’s how it works.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 51
+  },
+  {
+    "context": "Each transaction is recorded as a “block” of data on the blockchain. These blocks capture key details about the movement of assets, whether tangible (such as a product) or intangible (such as intellectual property). The data within each block includes critical information, such as who, what, when, where, the transaction amount, and specific conditions like the temperature of a food shipment.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 52
+  },
+  {
+    "context": "The data within each block includes critical information, such as who, what, when, where, the transaction amount, and specific conditions like the temperature of a food shipment.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 53
+  },
+  {
+    "context": "In addition, each block contains a timestamp, which records the exact moment the transaction is added to the blockchain. This timestamp ensures the chronological order of transactions and adds an additional layer of verifiability to the data, preventing any retrospective alterations to the recorded information. Connects blocks together",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 54
+  },
+  {
+    "context": "Connects blocks together",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 55
+  },
+  {
+    "context": "Each block is linked to the previous block and the one after it, creating a secure chain of data. This chain is done through cryptographic hashes, unique identifiers for each block. The hash of a block includes data from the previous block, ensuring the exact sequence and timing of each transaction. The cryptographic hash makes it nearly impossible to alter any block without changing all subsequent blocks, ensuring the integrity of the entire process.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 56
+  },
+  {
+    "context": "The cryptographic hash makes it nearly impossible to alter any block without changing all subsequent blocks, ensuring the integrity of the entire process.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 57
+  },
+  {
+    "context": "Builds an irreversible blockchain",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 58
+  },
+  {
+    "context": "The blocks are grouped in an irreversible chain known as a blockchain. Each new block reinforces the security and validation of the previous one, strengthening the entire chain. This Bitcoin-based architecture is what makes decentralized systems so secure and reliable.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 59
+  },
+  {
+    "context": "This Bitcoin-based architecture is what makes decentralized systems so secure and reliable.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 60
+  },
+  {
+    "context": "Nodes in the blockchain network validate and maintain the blockchain by confirming each transaction’s validity through consensus algorithms, ensuring the system remains secure and immutable. Proof of work (PoW) and proof of stake (PoS) are some of the most commonly used consensus algorithms in blockchain networks, each helping to secure the system while validating transactions.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 61
+  },
+  {
+    "context": "Proof of work (PoW) and proof of stake (PoS) are some of the most commonly used consensus algorithms in blockchain networks, each helping to secure the system while validating transactions.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 62
+  },
+  {
+    "context": "With each new block, the blockchain becomes more secure, making it nearly impossible to change past transactions. This immutability provides a trusted, transparent ledger that all network members can rely on, preventing fraud and ensuring that all transaction records are accurate and unchangeable.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 63
+  },
+  {
+    "context": "This immutability provides a trusted, transparent ledger that all network members can rely on, preventing fraud and ensuring that all transaction records are accurate and unchangeable.",
+    "source_pdf": "Module_2_-_Introduction-_Advantage_over_conventional_distributed_database.pdf",
+    "related_chunks": [],
+    "id": 64
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "database_name": "database",
+    "training_format": "conversation",
+    "num_questions": 10,
+    "valid_queries": 10,
+    "invalid_queries": 0,
+    "generated_at": "2026-03-05T16:55:26.716759"
+  },
+  "data": [
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\ncategories(category_id(smallint), category_name(character), description(text), picture(bytea))\ncustomer_demographics(customer_type_id(bpchar), customer_desc(text))\ncustomers(customer_id(bpchar), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character))\ncustomer_customer_demo(customer_id(bpchar), customer_type_id(bpchar))\nemployees(employee_id(smallint), last_name(character), first_name(character), title(character), title_of_courtesy(character), birth_date(date), hire_date(date), address(character), city(character), region(character), postal_code(character), country(character), home_phone(character), extension(character), photo(bytea), notes(text), reports_to(smallint), photo_path(character))\nsuppliers(supplier_id(smallint), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character), homepage(text))\nproducts(product_id(smallint), product_name(character), supplier_id(smallint), category_id(smallint), quantity_per_unit(character), unit_price(real), units_in_stock(smallint), units_on_order(smallint), reorder_level(smallint), discontinued(integer))\nregion(region_id(smallint), region_description(bpchar))\nshippers(shipper_id(smallint), company_name(character), phone(character))\norders(order_id(smallint), customer_id(bpchar), employee_id(smallint), order_date(date), required_date(date), shipped_date(date), ship_via(smallint), freight(real), ship_name(character), ship_address(character), ship_city(character), ship_region(character), ship_postal_code(character), ship_country(character))\nterritories(territory_id(character), territory_description(bpchar), region_id(smallint))\nemployee_territories(employee_id(smallint), territory_id(character))\norder_details(order_id(smallint), product_id(smallint), unit_price(real), quantity(smallint), discount(real))\nus_states(state_id(smallint), state_name(character), state_abbr(character), state_region(character))\n\nQuestion:\nWhat are the names of all employees in the 'Sales' title"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT first_name, last_name \nFROM employees \nWHERE title = 'Sales'"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\ncategories(category_id(smallint), category_name(character), description(text), picture(bytea))\ncustomer_demographics(customer_type_id(bpchar), customer_desc(text))\ncustomers(customer_id(bpchar), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character))\ncustomer_customer_demo(customer_id(bpchar), customer_type_id(bpchar))\nemployees(employee_id(smallint), last_name(character), first_name(character), title(character), title_of_courtesy(character), birth_date(date), hire_date(date), address(character), city(character), region(character), postal_code(character), country(character), home_phone(character), extension(character), photo(bytea), notes(text), reports_to(smallint), photo_path(character))\nsuppliers(supplier_id(smallint), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character), homepage(text))\nproducts(product_id(smallint), product_name(character), supplier_id(smallint), category_id(smallint), quantity_per_unit(character), unit_price(real), units_in_stock(smallint), units_on_order(smallint), reorder_level(smallint), discontinued(integer))\nregion(region_id(smallint), region_description(bpchar))\nshippers(shipper_id(smallint), company_name(character), phone(character))\norders(order_id(smallint), customer_id(bpchar), employee_id(smallint), order_date(date), required_date(date), shipped_date(date), ship_via(smallint), freight(real), ship_name(character), ship_address(character), ship_city(character), ship_region(character), ship_postal_code(character), ship_country(character))\nterritories(territory_id(character), territory_description(bpchar), region_id(smallint))\nemployee_territories(employee_id(smallint), territory_id(character))\norder_details(order_id(smallint), product_id(smallint), unit_price(real), quantity(smallint), discount(real))\nus_states(state_id(smallint), state_name(character), state_abbr(character), state_region(character))\n\nQuestion:\nHow many customers are there in the 'Residential' type"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT COUNT(customer_id) \nFROM customer_customer_demo \nJOIN customer_demographics ON customer_customer_demo.customer_type_id = customer_demographics.customer_type_id \nWHERE customer_demographics.customer_desc = 'Residential'"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\ncategories(category_id(smallint), category_name(character), description(text), picture(bytea))\ncustomer_demographics(customer_type_id(bpchar), customer_desc(text))\ncustomers(customer_id(bpchar), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character))\ncustomer_customer_demo(customer_id(bpchar), customer_type_id(bpchar))\nemployees(employee_id(smallint), last_name(character), first_name(character), title(character), title_of_courtesy(character), birth_date(date), hire_date(date), address(character), city(character), region(character), postal_code(character), country(character), home_phone(character), extension(character), photo(bytea), notes(text), reports_to(smallint), photo_path(character))\nsuppliers(supplier_id(smallint), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character), homepage(text))\nproducts(product_id(smallint), product_name(character), supplier_id(smallint), category_id(smallint), quantity_per_unit(character), unit_price(real), units_in_stock(smallint), units_on_order(smallint), reorder_level(smallint), discontinued(integer))\nregion(region_id(smallint), region_description(bpchar))\nshippers(shipper_id(smallint), company_name(character), phone(character))\norders(order_id(smallint), customer_id(bpchar), employee_id(smallint), order_date(date), required_date(date), shipped_date(date), ship_via(smallint), freight(real), ship_name(character), ship_address(character), ship_city(character), ship_region(character), ship_postal_code(character), ship_country(character))\nterritories(territory_id(character), territory_description(bpchar), region_id(smallint))\nemployee_territories(employee_id(smallint), territory_id(character))\norder_details(order_id(smallint), product_id(smallint), unit_price(real), quantity(smallint), discount(real))\nus_states(state_id(smallint), state_name(character), state_abbr(character), state_region(character))\n\nQuestion:\nWhat is the average order value for each region"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT \n  r.region_description, \n  AVG(od.unit_price * od.quantity) AS average_order_value\nFROM \n  orders o\n  JOIN order_details od ON o.order_id = od.order_id\n  JOIN customers c ON o.customer_id = c.customer_id\n  JOIN region r ON c.region = r.region_id\nGROUP BY \n  r.region_description\nORDER BY \n  average_order_value DESC"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\ncategories(category_id(smallint), category_name(character), description(text), picture(bytea))\ncustomer_demographics(customer_type_id(bpchar), customer_desc(text))\ncustomers(customer_id(bpchar), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character))\ncustomer_customer_demo(customer_id(bpchar), customer_type_id(bpchar))\nemployees(employee_id(smallint), last_name(character), first_name(character), title(character), title_of_courtesy(character), birth_date(date), hire_date(date), address(character), city(character), region(character), postal_code(character), country(character), home_phone(character), extension(character), photo(bytea), notes(text), reports_to(smallint), photo_path(character))\nsuppliers(supplier_id(smallint), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character), homepage(text))\nproducts(product_id(smallint), product_name(character), supplier_id(smallint), category_id(smallint), quantity_per_unit(character), unit_price(real), units_in_stock(smallint), units_on_order(smallint), reorder_level(smallint), discontinued(integer))\nregion(region_id(smallint), region_description(bpchar))\nshippers(shipper_id(smallint), company_name(character), phone(character))\norders(order_id(smallint), customer_id(bpchar), employee_id(smallint), order_date(date), required_date(date), shipped_date(date), ship_via(smallint), freight(real), ship_name(character), ship_address(character), ship_city(character), ship_region(character), ship_postal_code(character), ship_country(character))\nterritories(territory_id(character), territory_description(bpchar), region_id(smallint))\nemployee_territories(employee_id(smallint), territory_id(character))\norder_details(order_id(smallint), product_id(smallint), unit_price(real), quantity(smallint), discount(real))\nus_states(state_id(smallint), state_name(character), state_abbr(character), state_region(character))\n\nQuestion:\nList all customers from the UK, sorted by city."
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT c.customer_id, c.city \nFROM customers c \nJOIN region r ON c.region = r.region_id \nJOIN us_states us ON r.region_description = us.state_region \nWHERE us.state_name = 'United Kingdom' \nORDER BY c.city"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\ncategories(category_id(smallint), category_name(character), description(text), picture(bytea))\ncustomer_demographics(customer_type_id(bpchar), customer_desc(text))\ncustomers(customer_id(bpchar), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character))\ncustomer_customer_demo(customer_id(bpchar), customer_type_id(bpchar))\nemployees(employee_id(smallint), last_name(character), first_name(character), title(character), title_of_courtesy(character), birth_date(date), hire_date(date), address(character), city(character), region(character), postal_code(character), country(character), home_phone(character), extension(character), photo(bytea), notes(text), reports_to(smallint), photo_path(character))\nsuppliers(supplier_id(smallint), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character), homepage(text))\nproducts(product_id(smallint), product_name(character), supplier_id(smallint), category_id(smallint), quantity_per_unit(character), unit_price(real), units_in_stock(smallint), units_on_order(smallint), reorder_level(smallint), discontinued(integer))\nregion(region_id(smallint), region_description(bpchar))\nshippers(shipper_id(smallint), company_name(character), phone(character))\norders(order_id(smallint), customer_id(bpchar), employee_id(smallint), order_date(date), required_date(date), shipped_date(date), ship_via(smallint), freight(real), ship_name(character), ship_address(character), ship_city(character), ship_region(character), ship_postal_code(character), ship_country(character))\nterritories(territory_id(character), territory_description(bpchar), region_id(smallint))\nemployee_territories(employee_id(smallint), territory_id(character))\norder_details(order_id(smallint), product_id(smallint), unit_price(real), quantity(smallint), discount(real))\nus_states(state_id(smallint), state_name(character), state_abbr(character), state_region(character))\n\nQuestion:\nWhich employees have the most territories assigned to them"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT e.first_name, e.last_name, COUNT(et.territory_id) \nFROM employees e\nJOIN employee_territories et ON e.employee_id = et.employee_id\nGROUP BY e.employee_id, e.first_name, e.last_name\nORDER BY COUNT(et.territory_id) DESC"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\ncategories(category_id(smallint), category_name(character), description(text), picture(bytea))\ncustomer_demographics(customer_type_id(bpchar), customer_desc(text))\ncustomers(customer_id(bpchar), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character))\ncustomer_customer_demo(customer_id(bpchar), customer_type_id(bpchar))\nemployees(employee_id(smallint), last_name(character), first_name(character), title(character), title_of_courtesy(character), birth_date(date), hire_date(date), address(character), city(character), region(character), postal_code(character), country(character), home_phone(character), extension(character), photo(bytea), notes(text), reports_to(smallint), photo_path(character))\nsuppliers(supplier_id(smallint), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character), homepage(text))\nproducts(product_id(smallint), product_name(character), supplier_id(smallint), category_id(smallint), quantity_per_unit(character), unit_price(real), units_in_stock(smallint), units_on_order(smallint), reorder_level(smallint), discontinued(integer))\nregion(region_id(smallint), region_description(bpchar))\nshippers(shipper_id(smallint), company_name(character), phone(character))\norders(order_id(smallint), customer_id(bpchar), employee_id(smallint), order_date(date), required_date(date), shipped_date(date), ship_via(smallint), freight(real), ship_name(character), ship_address(character), ship_city(character), ship_region(character), ship_postal_code(character), ship_country(character))\nterritories(territory_id(character), territory_description(bpchar), region_id(smallint))\nemployee_territories(employee_id(smallint), territory_id(character))\norder_details(order_id(smallint), product_id(smallint), unit_price(real), quantity(smallint), discount(real))\nus_states(state_id(smallint), state_name(character), state_abbr(character), state_region(character))\n\nQuestion:\nWhat is the total number of products sold to customers in the 'France' region"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT COUNT(DISTINCT od.order_id) \nFROM orders o \nJOIN customers c ON o.customer_id = c.customer_id \nJOIN order_details od ON o.order_id = od.order_id \nJOIN products p ON od.product_id = p.product_id \nJOIN categories cat ON p.category_id = cat.category_id \nJOIN region r ON c.region = r.region_description \nWHERE r.region_description = 'France'"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\ncategories(category_id(smallint), category_name(character), description(text), picture(bytea))\ncustomer_demographics(customer_type_id(bpchar), customer_desc(text))\ncustomers(customer_id(bpchar), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character))\ncustomer_customer_demo(customer_id(bpchar), customer_type_id(bpchar))\nemployees(employee_id(smallint), last_name(character), first_name(character), title(character), title_of_courtesy(character), birth_date(date), hire_date(date), address(character), city(character), region(character), postal_code(character), country(character), home_phone(character), extension(character), photo(bytea), notes(text), reports_to(smallint), photo_path(character))\nsuppliers(supplier_id(smallint), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character), homepage(text))\nproducts(product_id(smallint), product_name(character), supplier_id(smallint), category_id(smallint), quantity_per_unit(character), unit_price(real), units_in_stock(smallint), units_on_order(smallint), reorder_level(smallint), discontinued(integer))\nregion(region_id(smallint), region_description(bpchar))\nshippers(shipper_id(smallint), company_name(character), phone(character))\norders(order_id(smallint), customer_id(bpchar), employee_id(smallint), order_date(date), required_date(date), shipped_date(date), ship_via(smallint), freight(real), ship_name(character), ship_address(character), ship_city(character), ship_region(character), ship_postal_code(character), ship_country(character))\nterritories(territory_id(character), territory_description(bpchar), region_id(smallint))\nemployee_territories(employee_id(smallint), territory_id(character))\norder_details(order_id(smallint), product_id(smallint), unit_price(real), quantity(smallint), discount(real))\nus_states(state_id(smallint), state_name(character), state_abbr(character), state_region(character))\n\nQuestion:\nWho are the top 5 suppliers by the number of products they supply"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT supplier_id \nFROM products \nGROUP BY supplier_id \nORDER BY COUNT(supplier_id) DESC \nLIMIT 5"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\ncategories(category_id(smallint), category_name(character), description(text), picture(bytea))\ncustomer_demographics(customer_type_id(bpchar), customer_desc(text))\ncustomers(customer_id(bpchar), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character))\ncustomer_customer_demo(customer_id(bpchar), customer_type_id(bpchar))\nemployees(employee_id(smallint), last_name(character), first_name(character), title(character), title_of_courtesy(character), birth_date(date), hire_date(date), address(character), city(character), region(character), postal_code(character), country(character), home_phone(character), extension(character), photo(bytea), notes(text), reports_to(smallint), photo_path(character))\nsuppliers(supplier_id(smallint), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character), homepage(text))\nproducts(product_id(smallint), product_name(character), supplier_id(smallint), category_id(smallint), quantity_per_unit(character), unit_price(real), units_in_stock(smallint), units_on_order(smallint), reorder_level(smallint), discontinued(integer))\nregion(region_id(smallint), region_description(bpchar))\nshippers(shipper_id(smallint), company_name(character), phone(character))\norders(order_id(smallint), customer_id(bpchar), employee_id(smallint), order_date(date), required_date(date), shipped_date(date), ship_via(smallint), freight(real), ship_name(character), ship_address(character), ship_city(character), ship_region(character), ship_postal_code(character), ship_country(character))\nterritories(territory_id(character), territory_description(bpchar), region_id(smallint))\nemployee_territories(employee_id(smallint), territory_id(character))\norder_details(order_id(smallint), product_id(smallint), unit_price(real), quantity(smallint), discount(real))\nus_states(state_id(smallint), state_name(character), state_abbr(character), state_region(character))\n\nQuestion:\nWhat are the names of all regions where there are no employees"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT DISTINCT T1.region_description \nFROM region AS T1 \nLEFT JOIN employee_territories AS T2 ON T1.region_id = T2.region_id \nWHERE T2.territory_id IS NULL"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\ncategories(category_id(smallint), category_name(character), description(text), picture(bytea))\ncustomer_demographics(customer_type_id(bpchar), customer_desc(text))\ncustomers(customer_id(bpchar), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character))\ncustomer_customer_demo(customer_id(bpchar), customer_type_id(bpchar))\nemployees(employee_id(smallint), last_name(character), first_name(character), title(character), title_of_courtesy(character), birth_date(date), hire_date(date), address(character), city(character), region(character), postal_code(character), country(character), home_phone(character), extension(character), photo(bytea), notes(text), reports_to(smallint), photo_path(character))\nsuppliers(supplier_id(smallint), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character), homepage(text))\nproducts(product_id(smallint), product_name(character), supplier_id(smallint), category_id(smallint), quantity_per_unit(character), unit_price(real), units_in_stock(smallint), units_on_order(smallint), reorder_level(smallint), discontinued(integer))\nregion(region_id(smallint), region_description(bpchar))\nshippers(shipper_id(smallint), company_name(character), phone(character))\norders(order_id(smallint), customer_id(bpchar), employee_id(smallint), order_date(date), required_date(date), shipped_date(date), ship_via(smallint), freight(real), ship_name(character), ship_address(character), ship_city(character), ship_region(character), ship_postal_code(character), ship_country(character))\nterritories(territory_id(character), territory_description(bpchar), region_id(smallint))\nemployee_territories(employee_id(smallint), territory_id(character))\norder_details(order_id(smallint), product_id(smallint), unit_price(real), quantity(smallint), discount(real))\nus_states(state_id(smallint), state_name(character), state_abbr(character), state_region(character))\n\nQuestion:\nHow many employees are there in the 'North America' region"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT COUNT(employee_id) \nFROM employees \nJOIN employee_territories ON employees.employee_id = employee_territories.employee_id \nJOIN territories ON employee_territories.territory_id = territories.territory_id \nJOIN region ON territories.region_id = region.region_id \nWHERE region.region_description = 'North America'"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\ncategories(category_id(smallint), category_name(character), description(text), picture(bytea))\ncustomer_demographics(customer_type_id(bpchar), customer_desc(text))\ncustomers(customer_id(bpchar), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character))\ncustomer_customer_demo(customer_id(bpchar), customer_type_id(bpchar))\nemployees(employee_id(smallint), last_name(character), first_name(character), title(character), title_of_courtesy(character), birth_date(date), hire_date(date), address(character), city(character), region(character), postal_code(character), country(character), home_phone(character), extension(character), photo(bytea), notes(text), reports_to(smallint), photo_path(character))\nsuppliers(supplier_id(smallint), company_name(character), contact_name(character), contact_title(character), address(character), city(character), region(character), postal_code(character), country(character), phone(character), fax(character), homepage(text))\nproducts(product_id(smallint), product_name(character), supplier_id(smallint), category_id(smallint), quantity_per_unit(character), unit_price(real), units_in_stock(smallint), units_on_order(smallint), reorder_level(smallint), discontinued(integer))\nregion(region_id(smallint), region_description(bpchar))\nshippers(shipper_id(smallint), company_name(character), phone(character))\norders(order_id(smallint), customer_id(bpchar), employee_id(smallint), order_date(date), required_date(date), shipped_date(date), ship_via(smallint), freight(real), ship_name(character), ship_address(character), ship_city(character), ship_region(character), ship_postal_code(character), ship_country(character))\nterritories(territory_id(character), territory_description(bpchar), region_id(smallint))\nemployee_territories(employee_id(smallint), territory_id(character))\norder_details(order_id(smallint), product_id(smallint), unit_price(real), quantity(smallint), discount(real))\nus_states(state_id(smallint), state_name(character), state_abbr(character), state_region(character))\n\nQuestion:\nWhat are the product names and prices of products from suppliers in the 'USA' that have a unit price greater than $100"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT T1.product_name, T1.unit_price \nFROM products AS T1 \nINNER JOIN suppliers AS T2 \nON T1.supplier_id = T2.supplier_id \nINNER JOIN region AS T3 \nON T2.region = T3.region_description \nWHERE T3.region_description = 'USA' AND T1.unit_price > 100"
+        }
+      ]
+    }
+  ]
+}

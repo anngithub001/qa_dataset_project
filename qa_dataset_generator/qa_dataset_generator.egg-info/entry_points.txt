@@ -1,0 +1,2 @@
+[console_scripts]
+qa-generate = qa_dataset_generator.cli:main

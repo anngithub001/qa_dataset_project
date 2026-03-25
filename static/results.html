@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Dataset Results - QA Dataset Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background: #ffffff;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        .back-btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #0056b3;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        .page-header {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e1e8ed;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-card h3 {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-card .value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .summary-card .description {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .summary-card .action-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .summary-card .action-btn:hover {
+            background: #0056b3;
+        }
+
+        .summary-card .action-btn.secondary {
+            background: #28a745;
+        }
+
+        .summary-card .action-btn.secondary:hover {
+            background: #218838;
+        }
+
+        /* Download Section */
+        .download-section {
+            margin: 30px 0;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .download-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .download-section p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .download-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .download-btn:hover {
+            background: #218838;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        .error {
+            text-align: center;
+            padding: 50px;
+            color: #dc3545;
+        }
+
+        .error a {
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="/" class="logo">
+                <span class="logo-text">QA Dataset Generator</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/">Generate New Dataset</a>
+                <a href="/" class="back-btn">Back to Generator</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="page-header">
+            <h1>QA Dataset Results</h1>
+            <p>Review your generated dataset metrics and download the results</p>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading">
+            <p>Loading results...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="error" style="display: none;">
+            <p>No results found. Please generate a dataset first.</p>
+            <a href="/" class="back-btn">Go to Generator</a>
+        </div>
+
+        <!-- Summary Cards -->
+        <div id="summarySection" style="display: none;">
+            <div class="summary-grid">
+                <!-- Total Questions Card -->
+                <div class="summary-card">
+                    <h3>Total Questions</h3>
+                    <div class="value" id="totalQuestionsSummary">0</div>
+                    <div class="description">QA pairs generated successfully</div>
+                </div>
+
+                <!-- Topic Coverage Card -->
+                <div class="summary-card">
+                    <h3>Topic Coverage</h3>
+                    <div class="value" id="coveragePercentageSummary">0%</div>
+                    <div class="description" id="coverageDescription">Topics covered in dataset</div>
+                    <a href="/coverage.html" class="action-btn">View Topic Coverage</a>
+                </div>
+
+                <!-- Evaluation Metrics Card -->
+                <div class="summary-card">
+                    <h3>Evaluation Metrics</h3>
+                    <div class="value" id="avgQualityScore">-</div>
+                    <div class="description">Average quality score</div>
+                    <a href="/metrics.html" class="action-btn secondary">View Evaluation Metrics</a>
+                </div>
+
+                <!-- Generation Stats Card -->
+                <div class="summary-card">
+                    <h3>Generation Stats</h3>
+                    <div class="value" id="documentLevelUsage">-</div>
+                    <div class="description">Document-level features used</div>
+                </div>
+            </div>
+
+            <!-- Download Section -->
+            <div class="download-section">
+                <h2>Download Results</h2>
+                <p>QA pairs generated successfully! Your dataset is ready to download.</p>
+                <div class="download-buttons">
+                    <button class="btn download-btn" id="downloadBtn" onclick="downloadGeneratedFile()">Download Dataset</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = '/api';
+
+        // Load results from sessionStorage
+        function loadResults() {
+            const resultsData = sessionStorage.getItem('qaGenerationResults');
+            
+            if (!resultsData) {
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+                return;
+            }
+
+            try {
+                const data = JSON.parse(resultsData);
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('summarySection').style.display = 'block';
+                
+                // Update summary cards
+                const totalPairs = data.metadata?.total_pairs || data.total_pairs || 0;
+                document.getElementById('totalQuestionsSummary').textContent = totalPairs;
+                
+                // Coverage summary
+                if (data.metadata?.coverage) {
+                    const coverage = data.metadata.coverage;
+                    const coveragePercent = coverage.coverage_percentage || 0;
+                    const topicsCovered = coverage.topics_covered || 0;
+                    const topicsIdentified = coverage.topics_identified || 0;
+                    
+                    document.getElementById('coveragePercentageSummary').textContent = `${coveragePercent.toFixed(1)}%`;
+                    document.getElementById('coverageDescription').textContent = `${topicsCovered} of ${topicsIdentified} topics covered`;
+                } else {
+                    document.getElementById('coveragePercentageSummary').textContent = 'N/A';
+                    document.getElementById('coverageDescription').textContent = 'No coverage data available';
+                }
+                
+                // Quality score summary
+                if (data.metadata?.evaluation_metrics?.quality_score) {
+                    const avgScore = data.metadata.evaluation_metrics.quality_score.avg || 0;
+                    document.getElementById('avgQualityScore').textContent = avgScore.toFixed(2);
+                } else {
+                    document.getElementById('avgQualityScore').textContent = 'N/A';
+                }
+                
+                // Document-level usage
+                if (data.metadata?.evaluation_metrics?.cross_context_usage) {
+                    const docLevelPercent = data.metadata.evaluation_metrics.cross_context_usage.document_level_percentage || 0;
+                    document.getElementById('documentLevelUsage').textContent = `${docLevelPercent}%`;
+                } else if (data.metadata?.evaluation_metrics?.generation_methods) {
+                    const methods = data.metadata.evaluation_metrics.generation_methods;
+                    const total = Object.values(methods).reduce((a, b) => a + b, 0);
+                    const docLevel = ((methods.cross_context || 0) + (methods.aggregative || 0));
+                    const percent = total > 0 ? ((docLevel / total) * 100).toFixed(1) : 0;
+                    document.getElementById('documentLevelUsage').textContent = `${percent}%`;
+                } else {
+                    document.getElementById('documentLevelUsage').textContent = 'N/A';
+                }
+
+                // Store format for download
+                window.generatedFormat = data.format || 'json';
+                window.generatedData = data;
+
+            } catch (error) {
+                console.error('Error loading results:', error);
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+            }
+        }
+
+        // Download generated file
+        function downloadGeneratedFile() {
+            const format = window.generatedFormat || 'json';
+            const url = `${API_URL}/download/qa?format=${format}`;
+            window.location.href = url;
+        }
+
+        // Load results on page load
+        window.addEventListener('DOMContentLoaded', loadResults);
+    </script>
+</body>
+</html>

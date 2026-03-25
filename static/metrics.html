@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation Metrics - QA Dataset Generator</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .main-header {
+            background: #ffffff;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        .back-btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #0056b3;
+        }
+
+        main {
+            max-width: 1400px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        .page-header {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .evaluation-dashboard {
+            margin: 30px 0;
+            padding: 30px;
+            background: white;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+        }
+
+        .evaluation-dashboard h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #e1e8ed;
+            padding-bottom: 15px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .metric-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e1e8ed;
+        }
+
+        .metric-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .quality-stats,
+        .usage-stats,
+        .similarity-info {
+            margin-bottom: 15px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-row span:first-child {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .stat-row span:last-child {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        .error {
+            text-align: center;
+            padding: 50px;
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="/" class="logo">
+                <span class="logo-text">QA Dataset Generator</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/results.html">Back to Results</a>
+                <a href="/" class="back-btn">Back to Generator</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h1>Evaluation Metrics</h1>
+            <p>Comprehensive metrics and statistics for your generated QA dataset</p>
+        </div>
+
+        <div id="loadingState" class="loading">
+            <p>Loading evaluation metrics...</p>
+        </div>
+
+        <div id="errorState" class="error" style="display: none;">
+            <p>No evaluation metrics found. Please generate a dataset first.</p>
+            <a href="/" class="back-btn" style="display: inline-block; margin-top: 20px;">Go to Generator</a>
+        </div>
+
+        <div id="evaluationMetricsDashboard" class="evaluation-dashboard" style="display: none;">
+            <h2>Evaluation Metrics</h2>
+            
+            <div class="metrics-grid">
+                <!-- Quality Score Statistics -->
+                <div class="metric-card">
+                    <h3>Quality Score Statistics</h3>
+                    <div class="quality-stats">
+                        <div class="stat-row">
+                            <span>Average:</span>
+                            <span id="qualityAvg">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Median:</span>
+                            <span id="qualityMedian">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Min:</span>
+                            <span id="qualityMin">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Max:</span>
+                            <span id="qualityMax">-</span>
+                        </div>
+                    </div>
+                    <canvas id="qualityDistributionChart"></canvas>
+                </div>
+
+                <!-- Question Type Distribution -->
+                <div class="metric-card">
+                    <h3>Question Type Distribution</h3>
+                    <canvas id="typeDistributionChart"></canvas>
+                </div>
+
+                <!-- Complexity Breakdown -->
+                <div class="metric-card">
+                    <h3>Complexity Breakdown</h3>
+                    <canvas id="complexityChart"></canvas>
+                </div>
+
+                <!-- Cross-Context Usage -->
+                <div class="metric-card">
+                    <h3>Cross-Context & Document-Level Usage</h3>
+                    <div class="usage-stats">
+                        <div class="stat-row">
+                            <span>Single Context:</span>
+                            <span id="singleContextCount">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Cross Context:</span>
+                            <span id="crossContextCount">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Aggregative:</span>
+                            <span id="aggregativeCount">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Document-Level Usage:</span>
+                            <span id="documentLevelPercentage">-</span>%
+                        </div>
+                    </div>
+                    <canvas id="generationMethodChart"></canvas>
+                </div>
+
+                <!-- Similarity Groups -->
+                <div class="metric-card">
+                    <h3>Similarity Groups</h3>
+                    <div class="similarity-info">
+                        <div class="stat-row">
+                            <span>Total Groups:</span>
+                            <span id="similarityGroupsCount">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let qualityChart = null;
+        let typeChart = null;
+        let complexityChart = null;
+        let generationMethodChart = null;
+
+        function loadMetricsData() {
+            const resultsData = sessionStorage.getItem('qaGenerationResults');
+            
+            if (!resultsData) {
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+                return;
+            }
+
+            try {
+                const data = JSON.parse(resultsData);
+                
+                if (!data.metadata || !data.metadata.evaluation_metrics) {
+                    document.getElementById('loadingState').style.display = 'none';
+                    document.getElementById('errorState').style.display = 'block';
+                    return;
+                }
+
+                document.getElementById('loadingState').style.display = 'none';
+                displayEvaluationMetrics(data.metadata.evaluation_metrics, data.metadata.categorization);
+
+            } catch (error) {
+                console.error('Error loading metrics data:', error);
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('errorState').style.display = 'block';
+            }
+        }
+
+        function displayEvaluationMetrics(evaluationMetrics, categorization) {
+            const dashboard = document.getElementById('evaluationMetricsDashboard');
+            if (!evaluationMetrics || !dashboard) return;
+
+            dashboard.style.display = 'block';
+
+            // Quality Score Statistics
+            if (evaluationMetrics.quality_score) {
+                const qs = evaluationMetrics.quality_score;
+                document.getElementById('qualityAvg').textContent = qs.avg || '-';
+                document.getElementById('qualityMedian').textContent = qs.median || '-';
+                document.getElementById('qualityMin').textContent = qs.min || '-';
+                document.getElementById('qualityMax').textContent = qs.max || '-';
+
+                // Quality Distribution Chart
+                const qualityCtx = document.getElementById('qualityDistributionChart');
+                if (qualityCtx && typeof Chart !== 'undefined') {
+                    if (qualityChart) qualityChart.destroy();
+                    
+                    qualityChart = new Chart(qualityCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Excellent (≥0.8)', 'Good (0.6-0.8)', 'Fair (0.4-0.6)', 'Poor (<0.4)'],
+                            datasets: [{
+                                label: 'Number of Questions',
+                                data: [
+                                    qs.distribution.excellent || 0,
+                                    qs.distribution.good || 0,
+                                    qs.distribution.fair || 0,
+                                    qs.distribution.poor || 0
+                                ],
+                                backgroundColor: ['#28a745', '#17a2b8', '#ffc107', '#dc3545'],
+                                borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            return `Questions: ${context.parsed.y}`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                            }
+                        }
+                    });
+                }
+            }
+
+            // Question Type Distribution
+            if (categorization && categorization.by_type) {
+                const typeCtx = document.getElementById('typeDistributionChart');
+                if (typeCtx && typeof Chart !== 'undefined') {
+                    if (typeChart) typeChart.destroy();
+                    
+                    const typeData = categorization.by_type;
+                    typeChart = new Chart(typeCtx, {
+                        type: 'pie',
+                        data: {
+                            labels: Object.keys(typeData),
+                            datasets: [{
+                                data: Object.values(typeData),
+                                backgroundColor: ['#007bff', '#28a745', '#ffc107', '#dc3545', '#6f42c1'],
+                                borderWidth: 2,
+                                borderColor: '#fff'
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            plugins: {
+                                legend: { position: 'bottom' },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                            const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                            return `${context.label}: ${context.parsed} (${percentage}%)`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            // Complexity Breakdown
+            if (categorization && categorization.by_complexity) {
+                const complexityCtx = document.getElementById('complexityChart');
+                if (complexityCtx && typeof Chart !== 'undefined') {
+                    if (complexityChart) complexityChart.destroy();
+                    
+                    const complexityData = categorization.by_complexity;
+                    complexityChart = new Chart(complexityCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: Object.keys(complexityData),
+                            datasets: [{
+                                data: Object.values(complexityData),
+                                backgroundColor: ['#28a745', '#ffc107', '#dc3545'],
+                                borderWidth: 2,
+                                borderColor: '#fff'
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            plugins: {
+                                legend: { position: 'bottom' },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                            const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                            return `${context.label}: ${context.parsed} (${percentage}%)`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            // Cross-Context Usage & Generation Methods
+            if (evaluationMetrics.cross_context_usage) {
+                const usage = evaluationMetrics.cross_context_usage;
+                document.getElementById('singleContextCount').textContent = usage.single_context || 0;
+                document.getElementById('crossContextCount').textContent = usage.cross_context || 0;
+                document.getElementById('aggregativeCount').textContent = usage.aggregative || 0;
+                document.getElementById('documentLevelPercentage').textContent = usage.document_level_percentage || 0;
+
+                // Generation Method Chart
+                const methodCtx = document.getElementById('generationMethodChart');
+                if (methodCtx && typeof Chart !== 'undefined') {
+                    if (generationMethodChart) generationMethodChart.destroy();
+                    
+                    const methods = evaluationMetrics.generation_methods || {};
+                    generationMethodChart = new Chart(methodCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: Object.keys(methods),
+                            datasets: [{
+                                label: 'Number of Questions',
+                                data: Object.values(methods),
+                                backgroundColor: ['#007bff', '#28a745', '#ffc107', '#6f42c1'],
+                                borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                            const percentage = ((context.parsed.y / total) * 100).toFixed(1);
+                                            return `${context.label}: ${context.parsed.y} (${percentage}%)`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                            }
+                        }
+                    });
+                }
+            } else if (evaluationMetrics.generation_methods) {
+                // Fallback if cross_context_usage not available
+                const methods = evaluationMetrics.generation_methods;
+                const total = Object.values(methods).reduce((a, b) => a + b, 0);
+                document.getElementById('singleContextCount').textContent = methods.single_context || methods.enhanced_embedding || 0;
+                document.getElementById('crossContextCount').textContent = methods.cross_context || 0;
+                document.getElementById('aggregativeCount').textContent = methods.aggregative || 0;
+                const docLevel = ((methods.cross_context || 0) + (methods.aggregative || 0));
+                document.getElementById('documentLevelPercentage').textContent = total > 0 ? ((docLevel / total) * 100).toFixed(1) : 0;
+            }
+
+            // Similarity Groups
+            if (categorization && categorization.similarity_groups !== undefined) {
+                document.getElementById('similarityGroupsCount').textContent = categorization.similarity_groups || 0;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadMetricsData);
+    </script>
+</body>
+</html>

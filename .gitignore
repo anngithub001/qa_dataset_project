@@ -1,3 +1,6 @@
+# Local environment (secrets)
+.env
+
 # Ignore virtual environment
 venv/
 

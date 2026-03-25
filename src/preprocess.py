@@ -101,7 +101,18 @@ def build_chunks(sentences, paragraph_text=None):
                 break
 
         if current:
-            chunks.append(" ".join(current))
+            chunk_text = " ".join(current)
+            # 🔥 FIX: Ensure chunk ends with complete sentence (not mid-sentence)
+            # Check if last sentence is complete (ends with punctuation)
+            if not chunk_text.rstrip().endswith(('.', '!', '?', ':', ';')):
+                # If incomplete, try to include one more sentence if it fits
+                if j < len(sentences):
+                    next_candidate = chunk_text + " " + sentences[j]
+                    if token_len(next_candidate) <= MAX_TOKENS * 1.2:  # Allow 20% overflow for complete sentences
+                        chunk_text = next_candidate
+                        j += 1
+            
+            chunks.append(chunk_text)
 
         # 🔥 OVERLAP LOGIC (THIS CONTROLS CONTEXT COUNT)
         i += max(1, len(current) - OVERLAP_SENTENCES)

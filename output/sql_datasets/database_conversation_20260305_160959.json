@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "database_name": "database",
+    "training_format": "conversation",
+    "num_questions": 10,
+    "valid_queries": 10,
+    "invalid_queries": 0,
+    "generated_at": "2026-03-05T16:09:59.187355"
+  },
+  "data": [
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\nusers(id(INT), name(VARCHAR(100)), email(VARCHAR(100)), created_at(DATE))\norders(id(INT), user_id(INT), amount(DECIMAL(10,2)), order_date(DATE))\n\nQuestion:\nWhat are all the names of users who made an order on or after January 1, 2020"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT u.name \nFROM users u \nINNER JOIN orders o ON u.id = o.user_id \nWHERE o.order_date >= '2020-01-01'"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\nusers(id(INT), name(VARCHAR(100)), email(VARCHAR(100)), created_at(DATE))\norders(id(INT), user_id(INT), amount(DECIMAL(10,2)), order_date(DATE))\n\nQuestion:\nHow many orders were placed by users from the United States"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT COUNT(o.id) \nFROM orders o \nJOIN users u ON o.user_id = u.id \nWHERE u.country = 'United States'"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\nusers(id(INT), name(VARCHAR(100)), email(VARCHAR(100)), created_at(DATE))\norders(id(INT), user_id(INT), amount(DECIMAL(10,2)), order_date(DATE))\n\nQuestion:\nWhat is the total amount spent by all users on orders placed in 2022"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT SUM(o.amount) \nFROM orders o \nJOIN users u ON o.user_id = u.id \nWHERE o.order_date >= '2022-01-01' AND o.order_date <= '2022-12-31'"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\nusers(id(INT), name(VARCHAR(100)), email(VARCHAR(100)), created_at(DATE))\norders(id(INT), user_id(INT), amount(DECIMAL(10,2)), order_date(DATE))\n\nQuestion:\nWhich users have placed orders with an amount greater than $100"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT u.id, u.name, u.email \nFROM users u \nJOIN orders o ON u.id = o.user_id \nWHERE o.amount > 100"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\nusers(id(INT), name(VARCHAR(100)), email(VARCHAR(100)), created_at(DATE))\norders(id(INT), user_id(INT), amount(DECIMAL(10,2)), order_date(DATE))\n\nQuestion:\nShow me the names of all users who have made an order on the same day as their creation date."
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT u.name \nFROM users u \nJOIN orders o ON u.id = o.user_id \nWHERE o.order_date = u.created_at"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\nusers(id(INT), name(VARCHAR(100)), email(VARCHAR(100)), created_at(DATE))\norders(id(INT), user_id(INT), amount(DECIMAL(10,2)), order_date(DATE))\n\nQuestion:\nWhat is the average amount spent by users on orders placed in the month of June"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT AVG(o.amount) \nFROM orders o \nJOIN users u ON o.user_id = u.id \nWHERE EXTRACT(MONTH FROM o.order_date) = 6"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\nusers(id(INT), name(VARCHAR(100)), email(VARCHAR(100)), created_at(DATE))\norders(id(INT), user_id(INT), amount(DECIMAL(10,2)), order_date(DATE))\n\nQuestion:\nFind all orders placed by a user who has created an account before March 1, 2018."
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT o.* \nFROM orders o\nJOIN users u ON o.user_id = u.id\nWHERE u.created_at < '2018-03-01'"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\nusers(id(INT), name(VARCHAR(100)), email(VARCHAR(100)), created_at(DATE))\norders(id(INT), user_id(INT), amount(DECIMAL(10,2)), order_date(DATE))\n\nQuestion:\nWhat are the names and email addresses of users who have placed orders with an amount less than $50"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT u.name, u.email \nFROM users u \nJOIN orders o ON u.id = o.user_id \nWHERE o.amount < 50"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\nusers(id(INT), name(VARCHAR(100)), email(VARCHAR(100)), created_at(DATE))\norders(id(INT), user_id(INT), amount(DECIMAL(10,2)), order_date(DATE))\n\nQuestion:\nList the orders placed by the top 5 users with the highest total amount spent, sorted in descending order."
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT o.id, o.amount, o.order_date, u.name \nFROM orders o \nJOIN users u ON o.user_id = u.id \nWHERE o.user_id IN (\n  SELECT o.user_id \n  FROM orders o \n  GROUP BY o.user_id \n  ORDER BY SUM(o.amount) DESC \n  LIMIT 5\n) \nORDER BY o.amount DESC"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": "Database Schema:\nusers(id(INT), name(VARCHAR(100)), email(VARCHAR(100)), created_at(DATE))\norders(id(INT), user_id(INT), amount(DECIMAL(10,2)), order_date(DATE))\n\nQuestion:\nWhat are the names and order dates of all orders made by a user who has an email address ending with '@gmail.com'"
+        },
+        {
+          "role": "assistant",
+          "content": "SELECT u.name, o.order_date \nFROM users u \nINNER JOIN orders o ON u.id = o.user_id \nWHERE u.email LIKE '%@gmail.com'"
+        }
+      ]
+    }
+  ]
+}

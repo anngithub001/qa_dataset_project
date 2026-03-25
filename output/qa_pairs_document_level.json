@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "total_pairs": 43,
+    "answer_style": "short",
+    "cross_context_enabled": true,
+    "aggregative_enabled": true,
+    "single_context_enabled": true
+  },
+  "data": [
+    {
+      "id": 15,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "In Ethereum, every user has an Externally Owned Account (EOA), which is a normal account controlled by a pair of cryptographic keys — a public key and a private key.",
+      "instruction": "What are the two primary components of a normal account in Ethereum that a user controls?",
+      "response": "A public key and a private key.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.736,
+      "verification_similarity": 0.454,
+      "is_list_question": true,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 99,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "Research in memory-hard algorithms is ongoing, seeking to improve their security, efficiency, and resistance to emerging hardware threats.",
+      "instruction": "What is the focus of ongoing research in memory-hard algorithms?",
+      "response": "Improving security, efficiency, and resistance to emerging hardware threats.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.782,
+      "verification_similarity": 0.606,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 11,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "The private key signs messages and is used to derive the public key  The public key is used to verify the private key.",
+      "instruction": "What is the primary use of a public key in the context of private and public keys?",
+      "response": "To verify the private key.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.902,
+      "verification_similarity": 0.675,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 77,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "Ease of implementation: RSA is simpler to implement and set up, whereas ECDSA’s complexity can lead to implementation errors and vulnerabilities.",
+      "instruction": "What is a reason why ECDSA is more difficult to set up?",
+      "response": "Its complexity can lead to implementation errors and vulnerabilities.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.843,
+      "verification_similarity": 0.478,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 42,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "Signing messages 3.",
+      "instruction": "What is being discussed in the text about signing messages?",
+      "response": "Signing messages 3.",
+      "task_type": "extractive_qa",
+      "quality_score": 1.0,
+      "verification_similarity": 1.0,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 110,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "What if the verifier tries to leak the information?",
+      "instruction": "What is the concern if the verifier acts in a certain way in a protocol or process?",
+      "response": "The verifier tries to leak the information.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.973,
+      "verification_similarity": 0.909,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 73,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "Key sizes and security levels: ECDSA provides a higher level of security with shorter key lengths than RSA, making it more efficient and reducing computational overhead.",
+      "instruction": "What makes ECDSA more secure than RSA?",
+      "response": "ECDSA provides a higher level of security with shorter key lengths than RSA.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.981,
+      "verification_similarity": 0.937,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 64,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "It allows smart contracts to verify the integrity of the signature and retrieve the signer.",
+      "instruction": "What function does it allow smart contracts to perform?",
+      "response": "Verify the integrity of the signature and retrieve the signer.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.747,
+      "verification_similarity": 0.489,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 88,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "In cryptocurrency mining, memory-hard algorithms aim to level the playing field between general-purpose hardware (CPUs, GPUs) and specialized ASICs.",
+      "instruction": "What do memory-hard algorithms aim to do between different types of hardware in cryptocurrency mining?",
+      "response": "Level the playing field between general-purpose hardware (CPUs, GPUs) and specialized ASICs.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.876,
+      "verification_similarity": 0.587,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 41,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "In Ethereum, ECDSA is used for the following: Signing messages 3.",
+      "instruction": "Why is ECDSA used in Ethereum?",
+      "response": "Signing messages",
+      "task_type": "extractive_qa",
+      "quality_score": 0.61,
+      "verification_similarity": 0.534,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 26,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "Doing the math (multiplying points) is easy.  Reversing it (finding the original number) is super hard.",
+      "instruction": "What is considered hard when it comes to the math mentioned in the text?",
+      "response": "Finding the original number",
+      "task_type": "extractive_qa",
+      "quality_score": 0.785,
+      "verification_similarity": 0.618,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 31,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "The Elliptic Curve Digital Signature Algorithm (ECDSA) is a variant of the Digital Signature Algorithm (DSA) that leverages the benefits of elliptic curve cryptography.",
+      "instruction": "What is the relationship between the Elliptic Curve Digital Signature Algorithm (ECDSA) and the Digital Signature Algorithm (DSA)?",
+      "response": "It is a variant of DSA.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.846,
+      "verification_similarity": 0.486,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 70,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "Scalability: With faster performance and smaller key sizes, ECDSA can accommodate a growing number of users and devices without compromising security.",
+      "instruction": "What allows ECDSA to accommodate a growing number of users and devices without compromising security?",
+      "response": "Faster performance and smaller key sizes.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.775,
+      "verification_similarity": 0.584,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 105,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "The intuition underlying zero-knowledge proofs is that it is trivial to prove possession of the relevant information simply by revealing it; the hard part is to prove this possession without revealing this information.",
+      "instruction": "What is trivial for a zero-knowledge proof?",
+      "response": "Proving possession of the relevant information.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.843,
+      "verification_similarity": 0.478,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 57,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "The ECDSA signature verification algorithm takes the signed message msg and the signature produced from the signing algorithm and the public key pubKey.",
+      "instruction": "What are the inputs to the ECDSA signature verification algorithm?",
+      "response": "The signed message msg, the signature, and the public key pubKey.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.887,
+      "verification_similarity": 0.623,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 12,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "The public key is used to verify the private key.",
+      "instruction": "What is the purpose of the public key in a cryptographic system mentioned in the text?",
+      "response": "To verify the private key.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.944,
+      "verification_similarity": 0.812,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 80,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "They prioritize memory access and usage over raw computational power. This characteristic makes them resistant to hardware acceleration and parallelization, often used in custom hardware like ASICs (Application-Specific Integrated Circuits) designed for specific mining tasks.",
+      "instruction": "What characteristic makes them resistant to hardware acceleration and parallelization?",
+      "response": "Memory access and usage over raw computational power",
+      "task_type": "extractive_qa",
+      "quality_score": 0.835,
+      "verification_similarity": 0.449,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 62,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "4. Retrieving r' from R': r' = R'.x 5. Calculating the signature validation result by comparing whether r' == r",
+      "instruction": "What is the equation used to retrieve r' from R'?",
+      "response": "r' = R'.x",
+      "task_type": "extractive_qa",
+      "quality_score": 0.678,
+      "verification_similarity": 0.426,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 69,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "High level of security: ECDSA relies on the complexity of the elliptic curve to various discrete cryptographic attacks.",
+      "instruction": "What does ECDSA rely on to prevent various discrete cryptographic attacks?",
+      "response": "The complexity of the elliptic curve.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.91,
+      "verification_similarity": 0.7,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 117,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "For “interactive” solution to work, both the verifier and the prover needed to be online at the same time making it difficult to scale up on the real world application.",
+      "instruction": "What was required for the \"interactive\" solution to work according to the text?",
+      "response": "Both the verifier and the prover needed to be online at the same time.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.852,
+      "verification_similarity": 0.838,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 65,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "ECDSA is prevalent in situations requiring secure digital signatures, such as: 1. Security systems and secure communication channels, including TLS/SSL for web traffic encryption.",
+      "instruction": "What is ECDSA commonly used in for secure digital signatures?",
+      "response": "Security systems and secure communication channels.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.829,
+      "verification_similarity": 0.429,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 71,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "Implementation challenges: ECDSA is complex to implement correctly, and any errors in implementation may result in vulnerabilities.",
+      "instruction": "What is a potential reason for ECDSA implementation vulnerabilities?",
+      "response": "Any errors in implementation.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.731,
+      "verification_similarity": 0.435,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 34,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "A public key (pubKey): derived from the private key using the equation pubKey = privKey * G, where G is a “generator point” on the elliptic curve.",
+      "instruction": "What is the relationship between the private key and the public key in this context?",
+      "response": "Derived using the equation pubKey = privKey * G.",
+      "task_type": "extractive_qa",
+      "quality_score": 0.87,
+      "verification_similarity": 0.566,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 60,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "Calculating the modular inverse s1 of the signature proof: The signature (r, s) secures the private key due to the complexity of the Elliptic Curve Discrete Logarithm Problem (ECDLP). A memory-hard algorithm in the blockchain is a type of computational puzzle that requires a large amount of memory to solve, making it resistant to ASIC-based mining. A class of algorithms that demand substantial amounts of memory to compute efficiently.",
+      "instruction": "What makes the signature (r, s) secure the private key?",
+      "response": "The complexity of the Elliptic Curve Discrete Logarithm Problem (ECDLP).",
+      "task_type": "extractive_qa",
+      "quality_score": 0.803,
+      "verification_similarity": 0.675,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "id": 46,
+      "source_pdf": "Module 1 -Part 2.pdf",
+      "input": "The signature (r, s) secures the private key due to the complexity of the Elliptic Curve Discrete Logarithm Problem (ECDLP).",
+      "instruction": "What is the problem that contributes to the complexity which secures the private key?",
+      "response": "Elliptic Curve Discrete Logarithm Problem (ECDLP)",
+      "task_type": "extractive_qa",
+      "quality_score": 0.763,
+      "verification_similarity": 0.545,
+      "is_list_question": false,
+      "type": "factual",
+      "answer_style": "short"
+    },
+    {
+      "question": "What is the primary purpose of a digital signature in the context of digital communication, and how does it prevent security breaches?",
+      "answer": "The primary purpose of a digital signature is to provide a layer of security by ensuring the authenticity and integrity of digital messages or documents, and to prevent a third party from impersonating the sender, thereby confirming the identity of the signer and verifying the originality of the message.",
+      "type": "inferential",
+      "context_ids": [
+        2,
+        3
+      ],
+      "relationship": "signature → a → authentic",
+      "answer_style": "short"
+    },
+    {
+      "question": "What is the primary purpose of a digital signature in an online transaction, and how does it confirm the signer's identity?",
+      "answer": "The primary purpose of a digital signature in an online transaction is to provide a layer of security by ensuring that the sender is authentic. This is achieved by generating a digital signature upon signing a message, which serves as a means to verify that the signer is indeed the intended account, thereby confirming the identity of the signer and preventing a third party from impersonating the sender.",
+      "type": "inferential",
+      "context_ids": [
+        3,
+        39
+      ],
+      "relationship": "sender → authentic → generated",
+      "answer_style": "short"
+    },
+    {
+      "question": "If a user receives a digitally signed message, how does the verification of its digital signature help ensure the integrity of the message?",
+      "answer": "The verification of a digitally signed message's signature helps ensure its integrity by confirming that the message has not been altered since it was sent, while also authenticating the identity of the sender. The integrity of the message is verified through the mathematical scheme of the digital signature, which can detect any changes to the original message.",
+      "type": "inferential",
+      "context_ids": [
+        2,
+        3
+      ],
+      "relationship": "sender → authentic → a",
+      "answer_style": "short"
+    },
+    {
+      "question": "What is the purpose of the public key in relation to the private key given the information in both contexts?",
+      "answer": "The public key is used to both verify and derive the private key.",
+      "type": "inferential",
+      "context_ids": [
+        11,
+        12
+      ],
+      "relationship": "and → used → used",
+      "answer_style": "short"
+    },
+    {
+      "question": "When verifying the private key using the public key, what role does the private key play in the verification process, and what key is used to derive it?",
+      "answer": "The private key signs the messages and is used to derive the public key, which is used to verify the private key, but in the context of verifying the private key, the private key itself signs the messages.",
+      "type": "inferential",
+      "context_ids": [
+        11,
+        12
+      ],
+      "relationship": "key → used → used",
+      "answer_style": "short"
+    },
+    {
+      "question": "What is the primary appeal of an elliptic curve, and what is the main challenge associated with it in terms of cryptographic applications?",
+      "answer": "The primary appeal of an elliptic curve lies in the problem of finding the multiplicative inverse on an elliptic curve, called the \"elliptic curve discrete logarithm problem\" (ECDLP), which is the main challenge associated with it in terms of cryptographic applications.",
+      "type": "inferential",
+      "context_ids": [
+        21,
+        24
+      ],
+      "relationship": "curve → a → called",
+      "answer_style": "short"
+    },
+    {
+      "question": "What is the primary appeal of elliptic curves, and how is this related to the problem of finding a specific type of inverse on the curve called the main challenge, referred to as the elliptic curve discrete logarithm problem (ECDLP)?",
+      "answer": "The primary appeal of elliptic curves lies in the problem of finding the multiplicative inverse on the curve, which is exactly the elliptic curve discrete logarithm problem (ECDLP) referred to as the main challenge.",
+      "type": "inferential",
+      "context_ids": [
+        21,
+        24
+      ],
+      "relationship": "challenge → called → a",
+      "answer_style": "short"
+    },
+    {
+      "question": "What steps does a recipient in an ECDSA transaction take to verify the authenticity of a message sent by the sender, and what information does the recipient need to calculate a point on the elliptic curve to confirm the signature's validity?",
+      "answer": "To verify the authenticity of the message, the recipient follows the steps: 1. The recipient receives the message and signature {r, s}. 2. The recipient calculates a point on the elliptic curve to determine if the provided signature {r, s} is valid. The recipient needs the provided signature components, r and s, which are calculated by the sender through the steps of selecting a cryptographically secure random integer, k, in order to perform this calculation.",
+      "type": "inferential",
+      "context_ids": [
+        29,
+        36
+      ],
+      "relationship": "and → used → valid",
+      "answer_style": "short"
+    },
+    {
+      "question": "What is the primary cryptographic algorithm used by Ethereum for signing messages?",
+      "answer": "ECDSA",
+      "type": "inferential",
+      "context_ids": [
+        29,
+        41
+      ],
+      "relationship": "and → used → used",
+      "answer_style": "short"
+    },
+    {
+      "question": "What type of encryption protocol typically relies on Elliptic Curve Digital Signature Algorithm (ECDSA) to secure communication channels?",
+      "answer": "TLS/SSL is the encryption protocol that typically relies on Elliptic Curve Digital Signature Algorithm (ECDSA) to secure communication channels.",
+      "type": "inferential",
+      "context_ids": [
+        29,
+        65
+      ],
+      "relationship": "and → used → prevalent",
+      "answer_style": "short"
+    },
+    {
+      "question": "How do the functions of validating computation and authorizing transactions compare to the role of verifying signature integrity and retrieving the signer in the given contexts?",
+      "answer": "Both contexts describe a mechanism that is used to ensure the authenticity and trustworthiness of transactions, but the primary difference lies in the direction of validation. Context 1 focuses on validating computation and authorizing transactions off-chain, whereas Context 2 emphasizes verifying the integrity of the signature and retrieving the signer, suggesting that it is a part of the on-chain process.",
+      "type": "comparative",
+      "context_ids": [
+        1,
+        64
+      ],
+      "entity": null,
+      "answer_style": "short"
+    },
+    {
+      "question": "How do digital signatures used in blockchain technology (Context 4) compare to the broader concept of digital signatures described in Context 1, in terms of their purpose, functionality, and underlying mechanisms (such as those mentioned in Context 3) when it comes to ensuring the authenticity and integrity of digital messages or documents, and preventing impersonation of the sender (as described in Context 2)?",
+      "answer": "Digital signatures used in blockchain technology (Context 4) share similarities with the broader concept of digital signatures (Context 1) in terms of ensuring the authenticity and integrity of digital messages or documents. However, they differ in their specific application and purpose, which is primarily focused on authentication within the decentralized network of a blockchain. In terms of functionality, both contexts rely on the same underlying mechanisms of public key cryptography (mentioned in Context 3) to validate the sender's identity, but blockchain technology (Context 4) is specifically designed to prevent a third party from impersonating the sender, confirming the identity of the signer as described in Context 2.",
+      "type": "comparative",
+      "context_ids": [
+        2,
+        3,
+        7,
+        30
+      ],
+      "entity": null,
+      "answer_style": "short"
+    },
+    {
+      "question": "How do the concepts of digital signatures in Context 1 and Context 5 relate to the role of authentication in both Context 2 and Context 4, considering that digital signatures employ public key cryptography as stated in Context 3?",
+      "answer": "Digital signatures in Context 1 and Context 5 are essentially the same concept - a mathematical scheme that enables authenticity and integrity verification of digital messages. In both cases, they serve the purpose of authentication, which is directly related to the role of authentication in Context 2 and Context 4. Digital signatures provide verification that the sender or signer is authentic, preventing impersonation, and in Context 4, they are used in blockchain technology to verify the origin of transactions, which is crucial for the integrity of the system. The employment of public key cryptography in Context 3 is the underlying mechanism that facilitates the generation and verification of digital signatures, further reinforcing their authentication capabilities.",
+      "type": "comparative",
+      "context_ids": [
+        2,
+        3,
+        7,
+        30,
+        39
+      ],
+      "entity": null,
+      "answer_style": "short"
+    },
+    {
+      "question": "What are several key concepts and technologies mentioned across the document that relate to secure digital transactions and verification?",
+      "answer": "Elliptic Curve Cryptography, Fiat, Application-Specific Integrated Circuits, Ethereum, and Challenges.",
+      "type": "aggregative",
+      "entity_type": "ORG",
+      "entities": [
+        "Elliptic Curve Cryptography",
+        "Fiat",
+        "Application-Specific Integrated Circuits",
+        "Ethereum",
+        "Challenges"
+      ],
+      "context_ids": [
+        29,
+        118,
+        119,
+        80,
+        81,
+        9,
+        18,
+        123
+      ],
+      "answer_style": "short"
+    },
+    {
+      "question": "What are the numbers that appear as cardinal entities in the context of digital signatures, security, and zero-knowledge proofs?",
+      "answer": "5, 1, three, 2, zero",
+      "type": "aggregative",
+      "entity_type": "CARDINAL",
+      "entities": [
+        "5",
+        "1",
+        "three",
+        "2",
+        "zero"
+      ],
+      "context_ids": [
+        55,
+        3,
+        43,
+        113,
+        36,
+        51,
+        103,
+        104
+      ],
+      "answer_style": "short"
+    },
+    {
+      "question": "Who are the researchers and experts mentioned in the context of advanced cryptographic concepts and applications?",
+      "answer": "Waldo (no information), Shafi Goldwasser",
+      "type": "aggregative",
+      "entity_type": "PERSON",
+      "entities": [
+        "Waldo",
+        "Logarithm Problem",
+        "Curve Cryptography",
+        "Shafi Goldwasser",
+        "Litecoin"
+      ],
+      "context_ids": [
+        116,
+        45,
+        46,
+        19,
+        102,
+        92
+      ],
+      "answer_style": "short"
+    },
+    {
+      "question": "What are the years, hash function versions, and ECDSA year referenced collectively in the given context?",
+      "answer": "1986, SHA-256 1, SHA-256 1",
+      "type": "aggregative",
+      "entity_type": "DATE",
+      "entities": [
+        "R'.x 5",
+        "256 1",
+        "1986"
+      ],
+      "context_ids": [
+        62,
+        53,
+        118,
+        119
+      ],
+      "answer_style": "short"
+    },
+    {
+      "question": "What are the three memory-hard algorithms used in blockchain mentioned in the text?",
+      "answer": "Monero, Ethash, Equihash",
+      "type": "aggregative",
+      "entity_type": "GPE",
+      "entities": [
+        "Monero",
+        "Ethash",
+        "Equihash"
+      ],
+      "context_ids": [
+        92,
+        93,
+        83
+      ],
+      "answer_style": "short"
+    }
+  ]
+}

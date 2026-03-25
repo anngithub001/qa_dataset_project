@@ -1,0 +1,797 @@
+"""
+Backend API Server for QA Dataset Generator
+Flask server that uses the qa_dataset_generator library
+"""
+
+import os
+from dotenv import load_dotenv
+
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+
+import json
+import pandas as pd
+from flask import Flask, request, jsonify, send_file, send_from_directory
+from flask_cors import CORS
+from werkzeug.utils import secure_filename
+import sys
+import logging
+
+# Add library path
+lib_path = os.path.join(os.path.dirname(__file__), 'qa_dataset_generator')
+if lib_path not in sys.path:
+    sys.path.insert(0, lib_path)
+
+from qa_dataset_generator import QADatasetPipeline
+from qa_dataset_generator.sql_generator import SQLDatasetPipeline
+
+app = Flask(__name__)
+CORS(app)  # Enable CORS for frontend
+
+# Configuration
+UPLOAD_FOLDER = 'uploads'
+OUTPUT_FOLDER = 'output'
+ALLOWED_EXTENSIONS = {
+    'pdf', 'docx', 'doc', 'txt', 'html', 'htm', 
+    'xlsx', 'xls', 'pptx', 'ppt', 'rtf', 'xml'
+}
+
+ALLOWED_SQL_EXTENSIONS = {'sql', 'ddl'}
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+os.makedirs(OUTPUT_FOLDER, exist_ok=True)
+os.makedirs(os.path.join(UPLOAD_FOLDER, 'schemas'), exist_ok=True)
+os.makedirs(os.path.join(OUTPUT_FOLDER, 'sql_datasets'), exist_ok=True)
+
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+app.config['MAX_CONTENT_LENGTH'] = 500 * 1024 * 1024  # 500MB max file size
+
+
+def allowed_file(filename):
+    """Check if file extension is allowed."""
+    if '.' not in filename:
+        return False
+    ext = filename.rsplit('.', 1)[1].lower()
+    return ext in ALLOWED_EXTENSIONS
+
+
+@app.route('/api/health', methods=['GET'])
+def health_check():
+    """Health check endpoint"""
+    return jsonify({"status": "ok", "message": "QA Dataset Generator API is running"})
+
+
+@app.route('/api/upload', methods=['POST'])
+def upload_files():
+    """Upload document files (PDF, DOCX, TXT, etc.)"""
+    if 'files' not in request.files:
+        return jsonify({"error": "No files provided"}), 400
+    
+    files = request.files.getlist('files')
+    uploaded_files = []
+    
+    for file in files:
+        if file.filename == '':
+            continue
+        if file and allowed_file(file.filename):
+            filename = secure_filename(file.filename)
+            filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            file.save(filepath)
+            uploaded_files.append(filename)
+    
+    if not uploaded_files:
+        return jsonify({"error": "No valid document files uploaded"}), 400
+    
+    return jsonify({
+        "message": f"Successfully uploaded {len(uploaded_files)} files",
+        "files": uploaded_files
+    })
+
+
+@app.route('/api/delete', methods=['POST'])
+def delete_file():
+    """Delete an uploaded file"""
+    try:
+        data = request.json
+        filename = data.get('filename')
+        
+        if not filename:
+            return jsonify({"error": "Filename is required"}), 400
+        
+        # Security: ensure filename is safe
+        filename = secure_filename(filename)
+        filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        
+        # Check if file exists
+        if not os.path.exists(filepath):
+            return jsonify({"error": "File not found"}), 404
+        
+        # Delete the file
+        os.remove(filepath)
+        
+        return jsonify({
+            "message": f"Successfully deleted {filename}",
+            "filename": filename
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/api/list', methods=['GET'])
+def list_files():
+    """List all uploaded files"""
+    try:
+        upload_folder = app.config['UPLOAD_FOLDER']
+        files = []
+        
+        if os.path.exists(upload_folder):
+            for filename in os.listdir(upload_folder):
+                filepath = os.path.join(upload_folder, filename)
+                if os.path.isfile(filepath):
+                    file_size = os.path.getsize(filepath)
+                    files.append({
+                        "filename": filename,
+                        "size": file_size,
+                        "size_kb": round(file_size / 1024, 2)
+                    })
+        
+        return jsonify({
+            "files": files,
+            "count": len(files)
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/api/generate', methods=['POST'])
+def generate_qa():
+    """Generate QA pairs from uploaded documents"""
+    try:
+        # Force flush to ensure logs appear immediately
+        sys.stdout.flush()
+        sys.stderr.flush()
+        
+        print("\n" + "="*60)
+        print("QA GENERATION REQUEST RECEIVED")
+        print("="*60)
+        sys.stdout.flush()
+        
+        data = request.json
+        
+        # Get configuration (request body or GROQ_API_KEY in .env)
+        groq_api_key = (data.get('groq_api_key') or "").strip() or os.getenv("GROQ_API_KEY", "").strip()
+        if not groq_api_key:
+            return jsonify({
+                "error": "Groq API key is required (send groq_api_key or set GROQ_API_KEY in .env)"
+            }), 400
+        
+        # Dynamic QA count is now enabled by default (no need for qa_pairs_per_context)
+        target_total = data.get('target_total', None)
+        output_format = data.get('output_format', 'json')  # json, csv, excel
+        save_extracted_text = False  # Always False - user doesn't need this
+        save_contexts = False  # Always False - user doesn't need this
+        
+        # Document-level approach configuration
+        use_document_level = data.get('use_document_level', False)  # Document-level approach
+        use_enhanced_embedding = data.get('use_enhanced_embedding', False)  # Enhanced embedding approach
+        answer_style = data.get('answer_style', 'short')  # short, long, list, paragraph
+        persona = data.get('persona', 'default')  # default, teacher, student, examiner, researcher
+        genre = data.get('genre', 'general')  # academic, technical, general
+        audience = data.get('audience', 'intermediate')  # beginner, intermediate, advanced, expert
+        enable_cross_context = data.get('enable_cross_context', True)
+        enable_aggregative = data.get('enable_aggregative', True)
+        enable_single_context = data.get('enable_single_context', True)
+        organize_questions = data.get('organize_questions', True)
+        enable_entity_tracking = data.get('enable_entity_tracking', True)
+        embedding_top_k = data.get('embedding_top_k', 3)
+        embedding_similarity_threshold = data.get('embedding_similarity_threshold', 0.7)
+        
+        # Get list of files to process (from frontend)
+        uploaded_files = data.get('uploaded_files', [])
+        
+        # Initialize pipeline
+        pipeline = QADatasetPipeline(
+            groq_api_key=groq_api_key,
+            groq_model=data.get('groq_model', 'llama-3.1-8b-instant')
+        )
+        
+        # Output file paths - always save as JSON first, then convert if needed
+        output_qa_file = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.json')
+        contexts_file = None  # Not saving contexts
+        output_text_dir = None  # Not saving extracted text
+        
+        # If specific files are provided, process only those
+        if uploaded_files and len(uploaded_files) > 0:
+            # Build full paths for the uploaded files
+            pdf_paths = [os.path.join(app.config['UPLOAD_FOLDER'], filename) for filename in uploaded_files]
+            
+            # Filter to only include files that actually exist
+            pdf_paths = [path for path in pdf_paths if os.path.exists(path)]
+            
+            if not pdf_paths:
+                return jsonify({"error": "No valid document files found to process"}), 400
+            
+            print(f"\n[*] Processing {len(pdf_paths)} specific document files: {[os.path.basename(p) for p in pdf_paths]}")
+            sys.stdout.flush()
+            
+            # Choose generation method based on flags
+            if use_enhanced_embedding and use_document_level:
+                # Both approaches selected - use combined method
+                print("\n[*] Using COMBINED approach (Enhanced Embedding + Document-Level)...")
+                sys.stdout.flush()
+                result = pipeline.generate_qa_combined(
+                    pdf_paths=pdf_paths,
+                    target_total=target_total,
+                    output_qa_file=output_qa_file,
+                    answer_style=answer_style,
+                    persona=persona,
+                    genre=genre,
+                    audience=audience,
+                    enable_entity_tracking=enable_entity_tracking,
+                    enable_cross_context=enable_cross_context,
+                    enable_aggregative=enable_aggregative,
+                    enable_single_context=enable_single_context,
+                    organize_questions=organize_questions,
+                    embedding_top_k=embedding_top_k,
+                    embedding_similarity_threshold=embedding_similarity_threshold
+                )
+            elif use_enhanced_embedding:
+                print("\n[*] Using enhanced embedding-based QA generation approach...")
+                sys.stdout.flush()
+                result = pipeline.generate_qa_enhanced_embedding(
+                    pdf_paths=pdf_paths,
+                    target_total=target_total,
+                    output_qa_file=output_qa_file,
+                    answer_style=answer_style,
+                    persona=persona,
+                    genre=genre,
+                    audience=audience,
+                    enable_entity_tracking=enable_entity_tracking,
+                    enable_image_questions=False,  # Not implemented yet
+                    organize_questions=organize_questions,
+                    embedding_top_k=embedding_top_k,
+                    embedding_similarity_threshold=embedding_similarity_threshold
+                )
+            elif use_document_level:
+                print("\n[*] Using document-level QA generation approach...")
+                sys.stdout.flush()
+                result = pipeline.generate_qa_document_level(
+                    pdf_paths=pdf_paths,
+                    target_total=target_total,
+                    output_qa_file=output_qa_file,
+                    answer_style=answer_style,
+                    persona=persona,
+                    genre=genre,
+                    audience=audience,
+                    enable_cross_context=enable_cross_context,
+                    enable_aggregative=enable_aggregative,
+                    enable_single_context=enable_single_context,
+                    organize_questions=organize_questions
+                )
+            else:
+                # Process specific document files (traditional approach)
+                print("\n[*] Using traditional QA generation approach...")
+                sys.stdout.flush()
+                result = pipeline.generate_qa_from_pdfs(
+                    pdf_paths=pdf_paths,
+                    target_total=target_total,
+                    output_qa_file=output_qa_file,
+                    save_contexts=False,
+                    contexts_file=None,
+                    use_dynamic_qa_count=True
+                )
+        else:
+            # Fallback: Process all PDFs in directory (old behavior)
+            print("\n[*] No specific files provided, processing all documents in uploads folder")
+            sys.stdout.flush()
+            pdf_dir = app.config['UPLOAD_FOLDER']
+            
+            result = pipeline.generate_qa_from_pdf_directory(
+                pdf_dir=pdf_dir,
+                target_total=target_total,
+                output_qa_file=output_qa_file,
+                save_contexts=False,
+                contexts_file=None,
+                save_extracted_text=False,
+                output_text_dir=None,
+                use_dynamic_qa_count=True
+            )
+        
+        # Post-process: Reassign sequential IDs and preserve categorization fields
+        final_output_file = output_qa_file
+        if 'data' in result and result['data']:
+            qa_pairs = result['data']
+            
+            # Preserve important fields including categorization fields
+            cleaned_pairs = []
+            for idx, pair in enumerate(qa_pairs, start=1):
+                cleaned_pair = {
+                    'id': idx,  # Sequential ID: 1, 2, 3, ...
+                    'question': pair.get('instruction', pair.get('question', '')),
+                    'answer': pair.get('response', pair.get('answer', '')),
+                    'context': pair.get('input', pair.get('context', '')),
+                    'source_pdf': pair.get('source_pdf', ''),
+                    'quality_score': pair.get('quality_score', '')
+                }
+                # Preserve categorization fields if they exist
+                if 'type' in pair:
+                    cleaned_pair['type'] = pair['type']
+                if 'complexity' in pair:
+                    cleaned_pair['complexity'] = pair['complexity']
+                if 'similarity_group' in pair:
+                    cleaned_pair['similarity_group'] = pair['similarity_group']
+                cleaned_pairs.append(cleaned_pair)
+            
+            result['data'] = cleaned_pairs
+            result['metadata']['total_pairs'] = len(cleaned_pairs)
+            
+            print(f"\n[✓] Post-processing complete: {len(cleaned_pairs)} QA pairs ready")
+            sys.stdout.flush()
+            
+            # Save cleaned data back to JSON
+            with open(output_qa_file, 'w', encoding='utf-8') as f:
+                json.dump(result, f, indent=2, ensure_ascii=False)
+            
+            print(f"[✓] Saved QA pairs to {output_qa_file}")
+            sys.stdout.flush()
+            
+            # Convert to requested format if not JSON
+            if output_format == 'csv':
+                df = pd.DataFrame(cleaned_pairs)
+                final_output_file = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.csv')
+                df.to_csv(final_output_file, index=False, encoding='utf-8')
+            elif output_format == 'excel':
+                # Sanitize data BEFORE creating DataFrame to prevent Excel errors
+                sanitized_pairs = []
+                for pair in cleaned_pairs:
+                    sanitized_pair = {}
+                    for key, value in pair.items():
+                        if key == 'id' or key == 'quality_score':
+                            # Keep numeric values as-is
+                            sanitized_pair[key] = value
+                        else:
+                            # Convert to string and sanitize
+                            if value is None:
+                                sanitized_pair[key] = ''
+                            else:
+                                # Convert to string
+                                str_value = str(value)
+                                # Replace problematic characters that Excel might interpret
+                                # Remove or replace characters that cause issues
+                                str_value = str_value.replace('\x00', '')  # Remove null bytes
+                                # Truncate if too long (Excel limit is 32,767 characters)
+                                if len(str_value) > 32700:
+                                    str_value = str_value[:32700]
+                                sanitized_pair[key] = str_value
+                    sanitized_pairs.append(sanitized_pair)
+                
+                df = pd.DataFrame(sanitized_pairs)
+                final_output_file = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.xlsx')
+                
+                # Write to Excel with error handling
+                try:
+                    with pd.ExcelWriter(final_output_file, engine='openpyxl') as writer:
+                        df.to_excel(writer, index=False, sheet_name='QA Pairs')
+                        # Set all text columns to text format to prevent auto-formatting
+                        worksheet = writer.sheets['QA Pairs']
+                        
+                        # Set text format for all text columns (skip ID column which is column A)
+                        for row in worksheet.iter_rows(min_row=2, max_row=worksheet.max_row):
+                            for cell in row:
+                                # Skip column A (ID column)
+                                if cell.column > 1:  # Column A is 1, so skip it
+                                    cell.number_format = '@'  # Text format
+                                    # Ensure value is string
+                                    if cell.value is not None:
+                                        cell.value = str(cell.value)
+                                    else:
+                                        cell.value = ''
+                except Exception as excel_error:
+                    # If Excel write fails, fall back to CSV
+                    print(f"[!] Excel export failed: {excel_error}")
+                    print("[*] Falling back to CSV format...")
+                    final_output_file = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.csv')
+                    df.to_csv(final_output_file, index=False, encoding='utf-8')
+                    output_format = 'csv'  # Update format for response
+        
+        print("\n" + "="*60)
+        print(f"GENERATION COMPLETE: {result['metadata']['total_pairs']} QA pairs generated")
+        print("="*60 + "\n")
+        sys.stdout.flush()
+        
+        # Prepare response with full metadata including coverage
+        response_data = {
+            "message": "QA pairs generated successfully",
+            "total_pairs": result['metadata']['total_pairs'],
+            "output_file": final_output_file,
+            "format": output_format,
+            "metadata": result.get('metadata', {})
+        }
+        
+        return jsonify(response_data)
+    
+    except Exception as e:
+        print(f"\n[!] ERROR during generation: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        sys.stdout.flush()
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/api/download/<file_type>', methods=['GET'])
+def download_file(file_type):
+    """Download generated files"""
+    format_type = request.args.get('format', 'json')
+    
+    if file_type == 'qa':
+        # Check for file in requested format first
+        if format_type == 'csv':
+            file_path = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.csv')
+            if os.path.exists(file_path):
+                return send_file(file_path, as_attachment=True, download_name='qa_pairs.csv')
+        elif format_type == 'excel':
+            file_path = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.xlsx')
+            if os.path.exists(file_path):
+                return send_file(file_path, as_attachment=True, download_name='qa_pairs.xlsx')
+        else:  # json
+            file_path = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.json')
+            if os.path.exists(file_path):
+                return send_file(file_path, as_attachment=True, download_name='qa_pairs.json')
+        
+        return jsonify({"error": "QA pairs file not found"}), 404
+    
+    elif file_type == 'sql':
+        # Download SQL dataset files
+        from urllib.parse import unquote
+        filename = request.args.get('file')
+        if not filename:
+            return jsonify({"error": "Filename parameter is required"}), 400
+        
+        # URL decode filename
+        filename = unquote(filename)
+        
+        # Security: ensure filename doesn't contain path traversal
+        filename = secure_filename(filename)
+        file_path = os.path.join(OUTPUT_FOLDER, 'sql_datasets', filename)
+        
+        # Additional security check: ensure file is within output directory
+        file_path = os.path.abspath(file_path)
+        output_dir = os.path.abspath(os.path.join(OUTPUT_FOLDER, 'sql_datasets'))
+        if not file_path.startswith(output_dir):
+            return jsonify({"error": "Invalid file path"}), 403
+        
+        if os.path.exists(file_path):
+            return send_file(file_path, as_attachment=True, download_name=filename)
+        else:
+            return jsonify({"error": f"File not found: {filename}"}), 404
+    
+    return jsonify({"error": "File not found"}), 404
+
+
+@app.route('/api/status', methods=['GET'])
+def get_status():
+    """Get generation status"""
+    qa_file = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.json')
+    has_output = os.path.exists(qa_file)
+    
+    if has_output:
+        with open(qa_file, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+            total_pairs = data.get('metadata', {}).get('total_pairs', 0)
+    else:
+        total_pairs = 0
+    
+    return jsonify({
+        "has_output": has_output,
+        "total_pairs": total_pairs
+    })
+
+
+@app.route('/')
+def index():
+    """Serve the frontend"""
+    return send_from_directory('static', 'index.html')
+
+
+@app.route('/results.html')
+def results():
+    """Serve the results page"""
+    return send_from_directory('static', 'results.html')
+
+@app.route('/coverage.html')
+def coverage():
+    """Serve the topic coverage page"""
+    return send_from_directory('static', 'coverage.html')
+
+@app.route('/metrics.html')
+def metrics():
+    """Serve the evaluation metrics page"""
+    return send_from_directory('static', 'metrics.html')
+
+
+@app.route('/static/<path:filename>')
+def serve_static(filename):
+    """Serve static files"""
+    return send_from_directory('static', filename)
+
+
+# ============================================
+# SQL GENERATOR API ENDPOINTS
+# ============================================
+
+@app.route('/api/sql/schema/upload', methods=['POST'])
+def upload_sql_schema():
+    """Upload SQL schema file"""
+    if 'file' not in request.files:
+        return jsonify({"error": "No file provided"}), 400
+    
+    file = request.files['file']
+    if file.filename == '':
+        return jsonify({"error": "No file selected"}), 400
+    
+    if file and file.filename.rsplit('.', 1)[1].lower() in ALLOWED_SQL_EXTENSIONS:
+        filename = secure_filename(file.filename)
+        schema_folder = os.path.join(app.config['UPLOAD_FOLDER'], 'schemas')
+        filepath = os.path.join(schema_folder, filename)
+        file.save(filepath)
+        
+        # Parse schema
+        try:
+            pipeline = SQLDatasetPipeline(groq_api_key="dummy")  # API key not needed for parsing
+            schema = pipeline.parse_schema_file(filepath)
+            
+            return jsonify({
+                "success": True,
+                "message": f"Successfully uploaded and parsed schema file",
+                "filename": filename,
+                "schema": schema
+            })
+        except Exception as e:
+            return jsonify({
+                "error": f"Failed to parse schema: {str(e)}"
+            }), 400
+    
+    return jsonify({"error": "Invalid file type. Only .sql and .ddl files are allowed"}), 400
+
+
+@app.route('/api/sql/schema/parse', methods=['POST'])
+def parse_sql_schema():
+    """Parse SQL schema from text"""
+    try:
+        data = request.json
+        schema_text = data.get('schema_text')
+        
+        if not schema_text:
+            return jsonify({"error": "schema_text is required"}), 400
+        
+        # Save to temporary file
+        import tempfile
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.sql', delete=False, encoding='utf-8') as f:
+            f.write(schema_text)
+            temp_path = f.name
+        
+        try:
+            pipeline = SQLDatasetPipeline(groq_api_key="dummy")
+            schema = pipeline.parse_schema_file(temp_path)
+            
+            return jsonify({
+                "success": True,
+                "schema": schema
+            })
+        finally:
+            if os.path.exists(temp_path):
+                os.unlink(temp_path)
+                
+    except Exception as e:
+        return jsonify({"error": f"Failed to parse schema: {str(e)}"}), 400
+
+
+@app.route('/api/sql/database/test', methods=['POST'])
+def test_database_connection():
+    """Test database connection"""
+    try:
+        data = request.json
+        
+        db_type = data.get('db_type')
+        if not db_type:
+            return jsonify({"error": "db_type is required"}), 400
+        
+        connection_params = {
+            'db_type': db_type,
+            'host': data.get('host'),
+            'port': data.get('port'),
+            'username': data.get('username') or data.get('user'),
+            'password': data.get('password'),
+            'database': data.get('database') or data.get('dbname')
+        }
+        
+        # Create connector
+        from qa_dataset_generator.sql_generator.schema.connector_factory import ConnectorFactory
+        connector = ConnectorFactory.create(db_type)
+        
+        try:
+            # Test connection
+            connector.connect(connection_params)
+            is_valid = connector.test_connection()
+            
+            if is_valid:
+                return jsonify({
+                    "success": True,
+                    "message": "Connection successful"
+                })
+            else:
+                return jsonify({
+                    "success": False,
+                    "error": "Connection test failed"
+                }), 400
+                
+        except Exception as e:
+            return jsonify({
+                "success": False,
+                "error": str(e)
+            }), 400
+        finally:
+            connector.close()
+            
+    except Exception as e:
+        return jsonify({"error": f"Failed to test connection: {str(e)}"}), 400
+
+
+@app.route('/api/sql/database/extract', methods=['POST'])
+def extract_database_schema():
+    """Extract schema from database"""
+    try:
+        data = request.json
+        
+        db_type = data.get('db_type')
+        if not db_type:
+            return jsonify({"error": "db_type is required"}), 400
+        
+        connection_params = {
+            'db_type': db_type,
+            'host': data.get('host'),
+            'port': data.get('port'),
+            'username': data.get('username') or data.get('user'),
+            'password': data.get('password'),
+            'database': data.get('database') or data.get('dbname')
+        }
+        
+        # Use pipeline to extract schema
+        pipeline = SQLDatasetPipeline(groq_api_key="dummy")
+        schema = pipeline.extract_schema_from_database(connection_params)
+        
+        return jsonify({
+            "success": True,
+            "schema": schema
+        })
+        
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return jsonify({"error": f"Failed to extract schema: {str(e)}"}), 400
+
+
+@app.route('/api/sql/generate', methods=['POST'])
+def generate_sql_dataset():
+    """Generate SQL training dataset"""
+    try:
+        data = request.json
+        
+        # Required fields (request body or GROQ_API_KEY in .env)
+        groq_api_key = (data.get('groq_api_key') or "").strip() or os.getenv("GROQ_API_KEY", "").strip()
+        if not groq_api_key:
+            return jsonify({
+                "error": "Groq API key is required (send groq_api_key or set GROQ_API_KEY in .env)"
+            }), 400
+        
+        # Check if schema is provided directly or needs to be extracted from database
+        schema = data.get('schema')
+        schema_source = data.get('schema_source', 'manual')  # 'manual', 'database', 'file', 'text'
+        
+        # If schema source is database, extract it first
+        if schema_source == 'database':
+            connection_params = data.get('connection_params', {})
+            if not connection_params:
+                return jsonify({"error": "connection_params required for database schema extraction"}), 400
+            
+            try:
+                pipeline = SQLDatasetPipeline(groq_api_key=groq_api_key)
+                schema = pipeline.extract_schema_from_database(connection_params)
+            except Exception as e:
+                return jsonify({"error": f"Failed to extract schema from database: {str(e)}"}), 400
+        
+        if not schema:
+            return jsonify({"error": "Schema is required"}), 400
+        
+        # Optional fields with defaults
+        training_format = data.get('training_format', 'conversation')
+        num_questions = data.get('num_questions', 50)
+        output_formats = data.get('output_formats', ['json', 'jsonl'])
+        validate_sql = data.get('validate_sql', True)
+        strict_validation = data.get('strict_validation', False)
+        
+        # SQL generation settings
+        sql_settings = data.get('sql_generation_settings', {})
+        model = sql_settings.get('model', 'llama-3.1-8b-instant')
+        enable_reasoning = sql_settings.get('enable_reasoning', True)
+        
+        # Initialize pipeline
+        pipeline = SQLDatasetPipeline(
+            groq_api_key=groq_api_key,
+            model=model,
+            enable_reasoning=enable_reasoning
+        )
+        
+        # Generate dataset
+        sql_output_dir = os.path.join(OUTPUT_FOLDER, 'sql_datasets')
+        result = pipeline.generate_dataset(
+            schema=schema,
+            training_format=training_format,
+            num_questions=num_questions,
+            output_formats=output_formats,
+            output_dir=sql_output_dir,
+            validate_sql=validate_sql,
+            strict_validation=strict_validation
+        )
+        
+        if result.get('success'):
+            # Convert absolute file paths to relative download URLs
+            output_files = result.get('output_files', [])
+            download_urls = []
+            for file_path in output_files:
+                # Extract filename from path (handle both absolute and relative paths)
+                if os.path.isabs(file_path):
+                    filename = os.path.basename(file_path)
+                else:
+                    # If relative path, extract just the filename
+                    filename = os.path.basename(file_path)
+                
+                # URL encode filename to handle special characters
+                from urllib.parse import quote
+                encoded_filename = quote(filename, safe='')
+                
+                # Create download URL
+                download_url = f"/api/download/sql?file={encoded_filename}"
+                download_urls.append(download_url)
+            
+            # Update result with download URLs
+            result['output_files'] = download_urls
+            result['file_paths'] = output_files  # Keep original paths for reference
+            
+            return jsonify(result)
+        else:
+            return jsonify(result), 400
+            
+    except Exception as e:
+        import traceback
+        error_msg = str(e)
+        traceback.print_exc()
+        return jsonify({
+            "error": f"Error generating SQL dataset: {error_msg}",
+            "traceback": traceback.format_exc() if app.debug else None
+        }), 500
+
+
+if __name__ == '__main__':
+    # Ensure unbuffered output for real-time logs
+    import sys
+    
+    # Configure logging to show in console
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(message)s',
+        stream=sys.stdout,
+        force=True
+    )
+    
+    # Set Python to unbuffered mode
+    os.environ['PYTHONUNBUFFERED'] = '1'
+    
+    print("="*60)
+    print("QA Dataset Generator Server Starting...")
+    print("Server will be available at http://127.0.0.1:5000")
+    print("="*60)
+    sys.stdout.flush()
+    
+    # Disable reloader to prevent interruption during generation
+    # Set use_reloader=False to avoid "Failed to fetch" errors when files change
+    app.run(debug=True, port=5000, use_reloader=False)
