@@ -36,12 +36,26 @@ class ConversationFormat:
             schema: Database schema
             
         Returns:
-            Dictionary with messages array
+            Dictionary with messages array. User and assistant ``content`` are lists of
+            short strings that join to the same text as the former single-string format
+            (readable when JSON is pretty-printed).
         """
         schema_text = self._format_schema(schema)
         
-        user_content = f"Database Schema:\n{schema_text}\n\nQuestion:\n{question}"
-        
+        # List of short strings so json.dump(indent=2) wraps in the file — no mile-wide lines.
+        # Loaders: text = "".join(msg["content"]) if isinstance(msg["content"], list) else msg["content"]
+        user_content_parts: List[str] = (
+            ["Database Schema:\n"]
+            + [line + "\n" for line in schema_text.splitlines()]
+            + ["\n", "Question:\n", question]
+        )
+        if not sql:
+            assistant_parts: List[str] = [""]
+        else:
+            assistant_parts = sql.splitlines(keepends=True)
+            if not assistant_parts:
+                assistant_parts = [sql]
+
         return {
             "messages": [
                 {
@@ -50,11 +64,11 @@ class ConversationFormat:
                 },
                 {
                     "role": "user",
-                    "content": user_content
+                    "content": user_content_parts
                 },
                 {
                     "role": "assistant",
-                    "content": sql
+                    "content": assistant_parts
                 }
             ]
         }

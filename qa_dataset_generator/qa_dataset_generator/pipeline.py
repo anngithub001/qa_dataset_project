@@ -26,22 +26,24 @@ class QADatasetPipeline:
         self,
         groq_api_key: str,
         groq_model: str = "llama-3.1-8b-instant",
+        llm_provider: str = "groq",
         **generator_kwargs
     ):
         """
         Initialize the complete pipeline.
-        
+
         Args:
-            groq_api_key: Groq API key
-            groq_model: Groq model to use
+            groq_api_key: API key for the selected LLM provider
+            groq_model: Model id (name kept for backward compatibility)
+            llm_provider: groq | openai | gemini
             **generator_kwargs: Additional arguments for GroqGenerator
         """
-        # Initialize components
         self.document_extractor = DocumentExtractor()
         self.preprocessor = TextPreprocessor()
         self.generator = GroqGenerator(
             api_key=groq_api_key,
             model=groq_model,
+            llm_provider=llm_provider,
             **generator_kwargs
         )
     
@@ -267,6 +269,7 @@ class QADatasetPipeline:
         enable_aggregative: bool = True,
         enable_single_context: bool = True,
         organize_questions: bool = True,
+        contexts: Optional[List[Dict]] = None,
         **kwargs
     ) -> Dict:
         """
@@ -291,14 +294,18 @@ class QADatasetPipeline:
         print("DOCUMENT-LEVEL QA GENERATION PIPELINE")
         print("="*60)
         
-        # Step 1: Process documents into contexts
-        print("\n[*] Step 1: Processing documents into contexts...")
-        contexts = self.process_pdfs(pdf_paths=pdf_paths)
+        # Step 1: Process documents into contexts (or reuse shared contexts from combined mode)
+        if contexts is not None:
+            print("\n[*] Step 1: Using shared precomputed contexts (skipped disk extraction)")
+            contexts = list(contexts)
+        else:
+            print("\n[*] Step 1: Processing documents into contexts...")
+            contexts = self.process_pdfs(pdf_paths=pdf_paths)
         
         if not contexts:
             return {"metadata": {"error": "No contexts generated"}, "data": []}
         
-        print(f"[✓] Generated {len(contexts)} contexts")
+        print(f"[✓] {len(contexts)} contexts ready")
         
         # Step 2: Document Analysis
         print("\n[*] Step 2: Analyzing document (entity tracking, relationship mapping)...")
@@ -712,6 +719,7 @@ class QADatasetPipeline:
         organize_questions: bool = True,
         embedding_top_k: int = 3,
         embedding_similarity_threshold: float = 0.7,
+        contexts: Optional[List[Dict]] = None,
         **kwargs
     ) -> Dict:
         """
@@ -737,14 +745,18 @@ class QADatasetPipeline:
         print("ENHANCED EMBEDDING-BASED QA GENERATION")
         print("="*60)
         
-        # Step 1: Process documents into contexts
-        print("\n[*] Step 1: Processing documents into contexts...")
-        contexts = self.process_pdfs(pdf_paths=pdf_paths)
+        # Step 1: Process documents into contexts (or reuse shared contexts from combined mode)
+        if contexts is not None:
+            print("\n[*] Step 1: Using shared precomputed contexts (skipped disk extraction)")
+            contexts = list(contexts)
+        else:
+            print("\n[*] Step 1: Processing documents into contexts...")
+            contexts = self.process_pdfs(pdf_paths=pdf_paths)
         
         if not contexts:
             return {"metadata": {"error": "No contexts generated"}, "data": []}
         
-        print(f"[✓] Generated {len(contexts)} contexts")
+        print(f"[✓] {len(contexts)} contexts ready")
         
         # Step 2: Entity Tracking (if enabled)
         entity_tracking = None
@@ -992,6 +1004,13 @@ class QADatasetPipeline:
         print("\n" + "="*60)
         print("COMBINED QA GENERATION (Enhanced Embedding + Document-Level)")
         print("="*60)
+
+        # One extraction for the whole run (was 3× before: enhanced + document-level + step 4)
+        print("\n[*] Step 0: Extracting documents once (shared by enhanced, document-level, and coverage)...")
+        shared_contexts = self.process_pdfs(pdf_paths=pdf_paths)
+        if not shared_contexts:
+            return {"metadata": {"error": "No contexts generated"}, "data": []}
+        print(f"[✓] {len(shared_contexts)} contexts — reusing for both pipelines (no triple extraction)")
         
         # Calculate target for each approach (split roughly 50/50)
         enhanced_target = target_total // 2 if target_total else None
@@ -1011,7 +1030,8 @@ class QADatasetPipeline:
             enable_image_questions=False,
             organize_questions=False,  # Organize at the end
             embedding_top_k=embedding_top_k,
-            embedding_similarity_threshold=embedding_similarity_threshold
+            embedding_similarity_threshold=embedding_similarity_threshold,
+            contexts=shared_contexts,
         )
         enhanced_pairs = enhanced_result.get("data", [])
         print(f"[✓] Enhanced Embedding: Generated {len(enhanced_pairs)} QA pairs")
@@ -1029,7 +1049,8 @@ class QADatasetPipeline:
             enable_cross_context=enable_cross_context,
             enable_aggregative=enable_aggregative,
             enable_single_context=enable_single_context,
-            organize_questions=False  # Organize at the end
+            organize_questions=False,  # Organize at the end
+            contexts=shared_contexts,
         )
         doc_level_pairs = doc_level_result.get("data", [])
         print(f"[✓] Document-Level: Generated {len(doc_level_pairs)} QA pairs")
@@ -1065,10 +1086,9 @@ class QADatasetPipeline:
         
         print(f"[✓] After deduplication: {len(unique_pairs)} unique QA pairs")
         
-        # Step 4: Extract topics from documents (for coverage analysis)
-        print("\n[*] Step 4: Extracting major topics from documents...")
-        # Re-process to get contexts for topic extraction
-        contexts = self.process_pdfs(pdf_paths=pdf_paths)
+        # Step 4: Extract topics for coverage (reuse same contexts — no third PDF pass)
+        print("\n[*] Step 4: Extracting major topics from documents (using shared contexts)...")
+        contexts = shared_contexts
         topics = []
         if contexts:
             topic_extractor = TopicExtractor(max_topics=20)

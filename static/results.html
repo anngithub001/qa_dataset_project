@@ -327,18 +327,37 @@
     <script>
         const API_URL = '/api';
 
-        // Load results from sessionStorage
-        function loadResults() {
-            const resultsData = sessionStorage.getItem('qaGenerationResults');
-            
-            if (!resultsData) {
+        async function loadResultsPayload() {
+            const raw = sessionStorage.getItem('qaGenerationResults');
+            if (raw) {
+                try {
+                    return JSON.parse(raw);
+                } catch (e) {
+                    console.warn('Invalid sessionStorage qaGenerationResults', e);
+                }
+            }
+            try {
+                const r = await fetch(`${API_URL}/qa-latest-results`);
+                if (r.ok) {
+                    return await r.json();
+                }
+            } catch (e) {
+                console.warn('Could not fetch qa-latest-results', e);
+            }
+            return null;
+        }
+
+        // Load results from sessionStorage, or last run on server (output/qa_pairs_generated.json)
+        async function loadResults() {
+            const data = await loadResultsPayload();
+
+            if (!data) {
                 document.getElementById('loadingState').style.display = 'none';
                 document.getElementById('errorState').style.display = 'block';
                 return;
             }
 
             try {
-                const data = JSON.parse(resultsData);
                 document.getElementById('loadingState').style.display = 'none';
                 document.getElementById('summarySection').style.display = 'block';
                 
@@ -392,6 +411,7 @@
                 document.getElementById('errorState').style.display = 'block';
             }
         }
+
 
         // Download generated file
         function downloadGeneratedFile() {

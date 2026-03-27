@@ -24,36 +24,40 @@ class SQLDatasetPipeline:
     
     def __init__(
         self,
-        groq_api_key: str,
+        groq_api_key: str = "",
         model: str = "llama-3.1-8b-instant",
-        enable_reasoning: bool = True
+        enable_reasoning: bool = True,
+        llm_provider: str = "groq",
+        api_key: Optional[str] = None,
     ):
         """
-        Initialize SQL dataset pipeline
-        
         Args:
-            groq_api_key: Groq API key
-            model: Model name to use
+            groq_api_key: API key (legacy parameter name; used if api_key is None)
+            model: Model id for the selected provider
             enable_reasoning: Enable reasoning mode for SQL generation
+            llm_provider: groq | openai | gemini
+            api_key: Optional override for the key (same secret as groq_api_key when only Groq)
         """
-        self.api_key = groq_api_key
+        key = (api_key if api_key is not None else groq_api_key) or ""
+        self.api_key = key.strip()
         self.model = model
         self.enable_reasoning = enable_reasoning
-        
-        # Initialize components
+        self.llm_provider = (llm_provider or "groq").lower()
+
         self.schema_parser = SchemaParser()
-        self.nl_generator = NLQuestionGenerator(api_key=groq_api_key, model=model)
+        self.nl_generator = NLQuestionGenerator(
+            api_key=self.api_key, model=model, provider=self.llm_provider
+        )
         self.sql_generator = SQLGenerator(
-            api_key=groq_api_key,
+            api_key=self.api_key,
             model=model,
-            enable_reasoning=enable_reasoning
+            enable_reasoning=enable_reasoning,
+            provider=self.llm_provider,
         )
         self.validator = SQLValidator()
-        
-        # Exporters
+
         self.json_exporter = JSONExporter()
         self.jsonl_exporter = JSONLExporter()
-        self.excel_exporter = ExcelExporter()
         self.excel_exporter = ExcelExporter()
     
     def generate_dataset(

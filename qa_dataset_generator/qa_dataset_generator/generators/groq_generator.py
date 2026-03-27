@@ -14,6 +14,7 @@ from typing import List, Dict, Optional, Tuple
 from groq import Groq
 from sklearn.metrics.pairwise import cosine_similarity
 
+from ..sql_generator.llm_client import complete_user_message
 from ..utils.rate_limiter import RateLimiter
 from ..utils.answer_verifier import AnswerVerifier
 from ..utils.quality_scorer import QualityScorer
@@ -72,6 +73,7 @@ class GroqGenerator:
         use_embedding_retrieval: bool = False,
         embedding_top_k: int = 3,
         embedding_similarity_threshold: float = 0.7,
+        llm_provider: str = "groq",
     ):
         """
         Initialize Groq Generator.
@@ -98,8 +100,10 @@ class GroqGenerator:
             use_embedding_retrieval: If True, use embedding-based similarity search for context retrieval
             embedding_top_k: Number of similar chunks to retrieve when using embeddings
             embedding_similarity_threshold: Minimum similarity for embedding-based retrieval
+            llm_provider: groq | openai | gemini
         """
         self.api_key = api_key
+        self.llm_provider = (llm_provider or "groq").lower()
         self.model = model or self.DEFAULT_MODEL
         self.fallback_models = fallback_models or self.DEFAULT_FALLBACK_MODELS
         self.temperature = temperature
@@ -118,13 +122,16 @@ class GroqGenerator:
         if use_embedding_retrieval:
             self.similarity_engine = SimilaritySearchEngine()
         
-        # Initialize Groq client
-        try:
-            self.client = Groq(api_key=api_key)
-            print(f"[✓] Groq API configured: {self.model}")
-        except Exception as e:
-            print(f"[✗] Failed to setup Groq API: {e}")
-            raise
+        self.client = None
+        if self.llm_provider == "groq":
+            try:
+                self.client = Groq(api_key=api_key)
+                print(f"[✓] Groq API configured: {self.model}")
+            except Exception as e:
+                print(f"[✗] Failed to setup Groq API: {e}")
+                raise
+        else:
+            print(f"[✓] LLM provider: {self.llm_provider}, model: {self.model}")
         
         # Initialize rate limiter
         self.rate_limiter = RateLimiter(
@@ -162,18 +169,39 @@ class GroqGenerator:
         self.current_model = None
         
     def _call_api(self, prompt: str, max_retries: int = 3) -> Optional[str]:
-        """Call Groq API with retry logic and fallback models."""
+        """Call LLM with retry logic; Groq uses fallback models, others use a single model."""
         if self.rate_limiter.check_daily_limit():
             return None
-        
+
         self.rate_limiter.wait_if_needed()
-        
-        # Use current working model, or try models in order
+
+        if self.llm_provider != "groq":
+            for attempt in range(max_retries):
+                try:
+                    out = complete_user_message(
+                        provider=self.llm_provider,
+                        api_key=self.api_key,
+                        model=self.model,
+                        user_content=prompt,
+                        temperature=self.temperature,
+                        max_tokens=self.max_output_tokens,
+                    )
+                    if out:
+                        self.rate_limiter.record_request()
+                        return out
+                except Exception as e:
+                    if attempt < max_retries - 1:
+                        print(f"[!] API error (attempt {attempt + 1}/{max_retries}): {e}")
+                        time.sleep(2 ** attempt)
+                        continue
+                    print(f"[✗] LLM call failed: {e}")
+            return None
+
         if self.current_model is None:
             models_to_try = [self.model] + [m for m in self.fallback_models if m != self.model]
         else:
             models_to_try = [self.current_model]
-        
+
         for model_name in models_to_try:
             for attempt in range(max_retries):
                 try:
@@ -184,23 +212,21 @@ class GroqGenerator:
                         max_tokens=self.max_output_tokens,
                     )
                     self.rate_limiter.record_request()
-                    
-                    # Set current working model
+
                     if self.current_model != model_name:
                         self.current_model = model_name
                         if model_name != self.model:
                             print(f"[*] Using fallback model: {model_name}")
-                    
+
                     return response.choices[0].message.content.strip()
-                    
+
                 except Exception as e:
                     error_str = str(e)
                     if "decommissioned" in error_str.lower() or "not found" in error_str.lower():
                         print(f"[!] Model {model_name} not available, trying next...")
                         break
                     elif "429" in error_str or "quota" in error_str.lower() or "rate limit" in error_str.lower():
-                        # Exponential backoff: wait longer on each retry
-                        wait_time = 60 + (attempt * 30)  # 60s, 90s, 120s
+                        wait_time = 60 + (attempt * 30)
                         print(f"[!] Rate limit error (attempt {attempt + 1}/{max_retries}). Waiting {wait_time} seconds...")
                         self.rate_limiter.clear_tracking()
                         time.sleep(wait_time)
@@ -211,7 +237,7 @@ class GroqGenerator:
                         continue
                     else:
                         break
-        
+
         print(f"[✗] Failed with all models")
         return None
     

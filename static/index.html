@@ -198,6 +198,33 @@
         }
         .file-list li:last-child { border-bottom: none; }
         .file-meta { color: #868e96; font-size: 12px; }
+        .staged-list {
+            list-style: none;
+            margin: 16px 0;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .staged-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border-bottom: 1px solid #f1f3f5;
+            border-left: 4px solid #fd7e14;
+            background: #fff;
+        }
+        .staged-list li:last-child { border-bottom: none; }
+        .staged-remove {
+            background: transparent;
+            border: none;
+            color: #dc3545;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 8px;
+        }
+        .staged-remove:hover { color: #a71d2a; }
         .msg {
             margin-top: 12px;
             padding: 12px 14px;
@@ -288,7 +315,7 @@
     <main>
         <div class="page-header">
             <h1>Generate datasets</h1>
-            <p>Upload documents for QA pairs, or define a schema and generate SQL training data. All options match the Flask API.</p>
+            <p>Upload documents for QA pairs, or connect a live database for SQL training data. For both paths, pick the LLM provider in the UI; API keys are read from the server <code>.env</code>. SQL training format options match the Flask API.</p>
         </div>
 
         <div class="status-bar" id="statusBar">
@@ -306,33 +333,37 @@
         <div id="panel-doc" class="panel active" role="tabpanel">
             <div class="card">
                 <h2>1. Upload documents</h2>
-                <p style="color:#666;font-size:14px;margin-bottom:12px">PDF, DOCX, TXT, HTML, Excel, PPT, RTF, XML (same as <code>/api/upload</code>).</p>
-                <input type="file" id="docFiles" multiple>
+                <p style="color:#666;font-size:14px;margin-bottom:12px">
+                    <strong>Select files</strong>, review the queue, remove any with <strong>×</strong>, then <strong>Upload files</strong>. Supported: PDF, DOCX, TXT, HTML, Excel, PPT, RTF, XML.
+                </p>
+                <label for="docFiles" style="font-size:14px;font-weight:600">Select document files</label>
+                <input type="file" id="docFiles" multiple style="margin-top:8px">
+                <ul class="staged-list" id="stagedList" style="display:none"></ul>
+                <p id="stagedEmptyHint" style="font-size:13px;color:#999;margin-top:10px">No files queued — use “Choose Files” to add documents.</p>
                 <div class="btn-group">
                     <button type="button" class="btn btn-primary" id="uploadBtn">Upload files</button>
-                    <button type="button" class="btn btn-secondary" id="refreshListBtn">Refresh file list</button>
-                    <button type="button" class="btn btn-outline" id="selectAllFilesBtn">Select all</button>
-                    <button type="button" class="btn btn-outline" id="clearFileSelectionBtn">Clear selection</button>
                 </div>
                 <div id="uploadMsg"></div>
-                <ul class="file-list" id="fileList"></ul>
+                <ul class="staged-list" id="lastUploadList" style="display:none;margin-top:16px"></ul>
             </div>
 
             <div class="card">
                 <h2>2. Generation settings</h2>
+                <p style="color:#666;font-size:13px;margin-bottom:12px">
+                    LLM API keys are read from the server <code>.env</code> (<code>GROQ_API_KEY</code>, <code>OPENAI_API_KEY</code>, or <code>GEMINI_API_KEY</code> / <code>GOOGLE_API_KEY</code>) according to the provider you choose.
+                </p>
                 <div class="form-row">
                     <div>
-                        <label for="groqKey">Groq API key</label>
-                        <input type="password" id="groqKey" autocomplete="off" placeholder="Or leave blank if GROQ_API_KEY is set in server .env">
+                        <label for="docLlmProvider">LLM provider</label>
+                        <select id="docLlmProvider">
+                            <option value="groq" selected>Groq</option>
+                            <option value="openai">OpenAI</option>
+                            <option value="gemini">Google Gemini</option>
+                        </select>
                     </div>
                     <div>
-                        <label for="groqModel">Groq model</label>
-                        <select id="groqModel">
-                            <option value="llama-3.1-8b-instant" selected>llama-3.1-8b-instant</option>
-                            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
-                            <option value="mixtral-8x7b-32768">mixtral-8x7b-32768</option>
-                            <option value="gemma2-9b-it">gemma2-9b-it</option>
-                        </select>
+                        <label for="docModel">Model</label>
+                        <select id="docModel"></select>
                     </div>
                     <div>
                         <label for="targetTotal">Target total QA pairs</label>
@@ -413,7 +444,7 @@
                 </div>
 
                 <p style="font-size:13px;color:#666;margin-top:8px">
-                    Selected files above are sent as <code>uploaded_files</code>. If none selected, the server processes <strong>all</strong> files in the uploads folder.
+                    <strong>Upload</strong> in the step above, then click <strong>Generate</strong>. Processing uses only the files from your <strong>latest upload</strong>.
                 </p>
 
                 <div class="btn-group">
@@ -422,6 +453,7 @@
                 </div>
                 <div class="progress-wrap" id="genProgress"><p style="font-size:14px;color:#666;margin-bottom:8px">Generating… this may take several minutes.</p><div class="progress-bar"></div></div>
                 <div id="generateMsg"></div>
+                <div id="postGenDashboardHint" class="msg info" style="display:none;margin-top:12px"></div>
                 <div id="postGenDownload" class="hidden" style="margin-top:16px">
                     <a href="#" id="directDownloadQA" class="btn btn-success" style="text-decoration:none;display:inline-block">Download QA file (selected format)</a>
                 </div>
@@ -431,28 +463,11 @@
         <!-- SQL -->
         <div id="panel-sql" class="panel" role="tabpanel">
             <div class="card">
-                <h2>Schema: upload file</h2>
-                <p style="color:#666;font-size:14px;margin-bottom:12px"><code>POST /api/sql/schema/upload</code> — .sql or .ddl</p>
-                <input type="file" id="sqlSchemaFile" accept=".sql,.ddl">
-                <div class="btn-group">
-                    <button type="button" class="btn btn-primary" id="sqlUploadBtn">Upload &amp; parse</button>
-                </div>
-                <div id="sqlUploadMsg"></div>
-            </div>
-
-            <div class="card">
-                <h2>Schema: paste SQL</h2>
-                <p style="color:#666;font-size:14px;margin-bottom:12px"><code>POST /api/sql/schema/parse</code></p>
-                <textarea id="sqlSchemaText" placeholder="CREATE TABLE ..."></textarea>
-                <div class="btn-group">
-                    <button type="button" class="btn btn-primary" id="sqlParseBtn">Parse schema text</button>
-                </div>
-                <div id="sqlParseMsg"></div>
-            </div>
-
-            <div class="card">
-                <h2>Schema: live database</h2>
-                <p style="color:#666;font-size:14px;margin-bottom:12px"><code>POST /api/sql/database/test</code> and <code>/api/sql/database/extract</code></p>
+                <h2>Database connection (schema)</h2>
+                <p style="color:#666;font-size:14px;margin-bottom:12px">
+                    Connect to your live database to read the schema (tables, columns, relationships). SQL dataset generation always uses this connection — keys for the LLM are read from the server <code>.env</code> file.
+                </p>
+                <p style="color:#666;font-size:13px;margin-bottom:12px"><code>POST /api/sql/database/test</code> · <code>/api/sql/database/extract</code></p>
                 <div class="form-row">
                     <div>
                         <label for="dbType">Database type</label>
@@ -491,47 +506,42 @@
             </div>
 
             <div class="card">
-                <h2>Current schema (for generation)</h2>
-                <p id="schemaState" style="color:#666;font-size:14px">No schema loaded. Upload, parse, extract, or paste JSON below.</p>
-                <details class="advanced">
-                    <summary>Paste schema JSON (manual)</summary>
-                    <textarea id="manualSchemaJson" placeholder='{"tables": [...]}' style="min-height:160px;margin-top:12px"></textarea>
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-outline" id="loadManualSchemaBtn">Use this JSON as schema</button>
-                    </div>
-                </details>
+                <h2>Schema preview (optional)</h2>
+                <p id="schemaState" style="color:#666;font-size:14px">
+                    After <strong>Extract schema</strong>, a preview appears here. Generation always re-reads the schema from the database using the connection fields below.
+                </p>
                 <code class="schema-preview hidden" id="schemaPreview"></code>
             </div>
 
             <div class="card">
                 <h2>Generate SQL training dataset</h2>
-                <p style="color:#666;font-size:14px;margin-bottom:12px"><code>POST /api/sql/generate</code></p>
+                <p style="color:#666;font-size:14px;margin-bottom:12px"><code>POST /api/sql/generate</code> — uses <strong>live database</strong> above; API keys come from server <code>.env</code> (<code>GROQ_API_KEY</code>, <code>OPENAI_API_KEY</code>, or <code>GEMINI_API_KEY</code> / <code>GOOGLE_API_KEY</code>).</p>
                 <div class="form-row">
                     <div>
-                        <label for="sqlGroqKey">Groq API key</label>
-                        <input type="password" id="sqlGroqKey" autocomplete="off" placeholder="Or leave blank if GROQ_API_KEY is in server .env">
-                    </div>
-                    <div>
-                        <label for="schemaSource">Schema source</label>
-                        <select id="schemaSource">
-                            <option value="manual" selected>manual (schema object below / loaded)</option>
-                            <option value="database">database (extract using connection params)</option>
+                        <label for="sqlLlmProvider">LLM provider</label>
+                        <select id="sqlLlmProvider">
+                            <option value="groq" selected>Groq</option>
+                            <option value="openai">OpenAI</option>
+                            <option value="gemini">Google Gemini</option>
                         </select>
                     </div>
                     <div>
+                        <label for="sqlModel">Model</label>
+                        <select id="sqlModel"></select>
+                    </div>
+                    <div>
                         <label for="trainingFormat">Training format</label>
-                        <input type="text" id="trainingFormat" value="conversation">
+                        <select id="trainingFormat">
+                            <option value="conversation" selected>conversation</option>
+                            <option value="alpaca">alpaca</option>
+                            <option value="oasst">oasst</option>
+                            <option value="sharegpt">sharegpt</option>
+                            <option value="question_answer">Question-Answer (Spider / WikiSQL)</option>
+                        </select>
                     </div>
                     <div>
                         <label for="numQuestions">Number of questions</label>
                         <input type="number" id="numQuestions" value="50" min="1">
-                    </div>
-                    <div>
-                        <label for="sqlModel">SQL Groq model</label>
-                        <select id="sqlModel">
-                            <option value="llama-3.1-8b-instant" selected>llama-3.1-8b-instant</option>
-                            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
-                        </select>
                     </div>
                 </div>
                 <div class="checkbox-row">
@@ -555,8 +565,49 @@
 (function () {
     const API = '/api';
 
-    let selectedFilenames = new Set();
+    /** Files queued locally before upload (choose → review → upload). */
+    let stagedFiles = [];
+    /** Filenames from the most recent successful upload only (replaced on each upload). */
+    let lastUploadedBatch = [];
     let sqlSchemaObject = null;
+
+    function stagedFileKey(f) {
+        return f.name + '|' + f.size + '|' + f.lastModified;
+    }
+
+    function renderStagedList() {
+        const ul = el('stagedList');
+        const hint = el('stagedEmptyHint');
+        ul.innerHTML = '';
+        if (!stagedFiles.length) {
+            ul.style.display = 'none';
+            hint.style.display = 'block';
+            return;
+        }
+        hint.style.display = 'none';
+        ul.style.display = 'block';
+        stagedFiles.forEach(function (file, idx) {
+            const li = document.createElement('li');
+            const kb = (file.size / 1024).toFixed(file.size < 10240 ? 2 : 0);
+            li.innerHTML =
+                '<span><strong>' +
+                escapeHtml(file.name) +
+                '</strong> <span class="file-meta">(' +
+                kb +
+                ' KB)</span></span>' +
+                '<button type="button" class="staged-remove" data-idx="' +
+                idx +
+                '" title="Remove from queue">×</button>';
+            ul.appendChild(li);
+        });
+        ul.querySelectorAll('.staged-remove').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const i = parseInt(btn.getAttribute('data-idx'), 10);
+                stagedFiles.splice(i, 1);
+                renderStagedList();
+            });
+        });
+    }
 
     function el(id) { return document.getElementById(id); }
 
@@ -587,15 +638,60 @@
         return data;
     }
 
+    const LLM_MODELS_BY_PROVIDER = {
+        groq: [
+            { v: 'llama-3.1-8b-instant', l: 'Llama 3.1 8B Instant' },
+            { v: 'llama-3.3-70b-versatile', l: 'Llama 3.3 70B Versatile' },
+            { v: 'mixtral-8x7b-32768', l: 'Mixtral 8x7B' },
+            { v: 'gemma2-9b-it', l: 'Gemma 2 9B IT' }
+        ],
+        openai: [
+            { v: 'gpt-4o-mini', l: 'GPT-4o mini' },
+            { v: 'gpt-4o', l: 'GPT-4o' },
+            { v: 'gpt-4-turbo', l: 'GPT-4 Turbo' },
+            { v: 'gpt-3.5-turbo', l: 'GPT-3.5 Turbo' }
+        ],
+        gemini: [
+            { v: 'gemini-2.0-flash', l: 'Gemini 2.0 Flash' },
+            { v: 'gemini-2.5-flash', l: 'Gemini 2.5 Flash' },
+            { v: 'gemini-1.5-flash', l: 'Gemini 1.5 Flash' },
+            { v: 'gemini-1.5-pro', l: 'Gemini 1.5 Pro' }
+        ]
+    };
+
+    function fillModelSelect(selectId, providerValue) {
+        const sel = el(selectId);
+        if (!sel) return;
+        const list = LLM_MODELS_BY_PROVIDER[providerValue] || LLM_MODELS_BY_PROVIDER.groq;
+        const keep = sel.value;
+        sel.innerHTML = '';
+        list.forEach(function (m) {
+            const o = document.createElement('option');
+            o.value = m.v;
+            o.textContent = m.l;
+            sel.appendChild(o);
+        });
+        if (list.some(function (m) { return m.v === keep; })) sel.value = keep;
+    }
+
+    function refreshSqlModelOptions() {
+        fillModelSelect('sqlModel', el('sqlLlmProvider').value);
+    }
+
+    function refreshDocModelOptions() {
+        fillModelSelect('docModel', el('docLlmProvider').value);
+    }
+
     function updateSchemaUI() {
         const state = el('schemaState');
         const prev = el('schemaPreview');
         if (sqlSchemaObject) {
-            state.textContent = 'Schema loaded. Ready for generation (unless schema source = database).';
+            state.textContent = 'Schema preview below (generation will connect again and read the latest schema).';
             prev.textContent = JSON.stringify(sqlSchemaObject, null, 2);
             prev.classList.remove('hidden');
         } else {
-            state.textContent = 'No schema loaded. Upload, parse, extract, or paste JSON.';
+            state.textContent =
+                'Use Extract schema to preview here. Generate always uses the live connection fields in the card above.';
             prev.textContent = '';
             prev.classList.add('hidden');
         }
@@ -643,42 +739,27 @@
         }
     }
 
-    function renderFileList(files) {
-        const ul = el('fileList');
+    function renderLastUploadList() {
+        const ul = el('lastUploadList');
+        if (!ul) return;
         ul.innerHTML = '';
-        (files || []).forEach(function (f) {
+        if (!lastUploadedBatch.length) {
+            ul.style.display = 'none';
+            return;
+        }
+        ul.style.display = 'block';
+        lastUploadedBatch.forEach(function (item) {
+            const name = typeof item === 'string' ? item : item.filename;
+            const kb = item && item.size_kb != null ? String(item.size_kb) + ' KB' : '';
             const li = document.createElement('li');
-            const checked = selectedFilenames.has(f.filename);
+            li.style.borderLeftColor = '#28a745';
             li.innerHTML =
-                '<label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1">' +
-                '<input type="checkbox" class="file-cb" data-name="' + escapeAttr(f.filename) + '" ' + (checked ? 'checked' : '') + '>' +
-                '<span><strong>' + escapeHtml(f.filename) + '</strong> <span class="file-meta">(' + f.size_kb + ' KB)</span></span></label>' +
-                '<button type="button" class="btn btn-danger btn-sm-del" data-name="' + escapeAttr(f.filename) + '" style="padding:6px 12px;font-size:13px">Delete</button>';
+                '<span><strong>' +
+                escapeHtml(name) +
+                '</strong>' +
+                (kb ? ' <span class="file-meta">(' + escapeHtml(kb) + ')</span>' : '') +
+                '</span>';
             ul.appendChild(li);
-        });
-        ul.querySelectorAll('.file-cb').forEach(function (cb) {
-            cb.addEventListener('change', function () {
-                const n = cb.getAttribute('data-name');
-                if (cb.checked) selectedFilenames.add(n);
-                else selectedFilenames.delete(n);
-            });
-        });
-        ul.querySelectorAll('.btn-sm-del').forEach(function (btn) {
-            btn.addEventListener('click', async function () {
-                const name = btn.getAttribute('data-name');
-                if (!confirm('Delete ' + name + '?')) return;
-                try {
-                    await fetchJson(API + '/delete', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ filename: name })
-                    });
-                    selectedFilenames.delete(name);
-                    await loadFileList();
-                } catch (e) {
-                    alert(e.message);
-                }
-            });
         });
     }
 
@@ -691,15 +772,6 @@
 
     function escapeAttr(s) {
         return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-    }
-
-    async function loadFileList() {
-        try {
-            const data = await fetchJson(API + '/list', { method: 'GET' });
-            renderFileList(data.files);
-        } catch (e) {
-            el('fileList').innerHTML = '<li style="padding:12px;color:#dc3545">Could not list files: ' + escapeHtml(e.message) + '</li>';
-        }
     }
 
     function updateEmbeddingVisibility() {
@@ -728,55 +800,77 @@
 
     el('refreshStatusBtn').addEventListener('click', refreshHealthAndStatus);
 
-    el('uploadBtn').addEventListener('click', async function () {
+    el('docFiles').addEventListener('change', function () {
         const input = el('docFiles');
-        if (!input.files || !input.files.length) {
-            showMsg('uploadMsg', 'Choose one or more files first.', 'err');
+        if (!input.files || !input.files.length) return;
+        const seen = new Set(stagedFiles.map(stagedFileKey));
+        for (let i = 0; i < input.files.length; i++) {
+            const f = input.files[i];
+            const k = stagedFileKey(f);
+            if (!seen.has(k)) {
+                seen.add(k);
+                stagedFiles.push(f);
+            }
+        }
+        input.value = '';
+        renderStagedList();
+    });
+
+    el('uploadBtn').addEventListener('click', async function () {
+        if (!stagedFiles.length) {
+            showMsg('uploadMsg', 'Add files with “Choose Files”, review the list, then upload.', 'err');
             return;
         }
         clearMsg('uploadMsg');
         const fd = new FormData();
-        for (let i = 0; i < input.files.length; i++) {
-            fd.append('files', input.files[i]);
+        for (let i = 0; i < stagedFiles.length; i++) {
+            fd.append('files', stagedFiles[i]);
         }
         try {
             const res = await fetch(API + '/upload', { method: 'POST', body: fd });
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || 'Upload failed');
             showMsg('uploadMsg', data.message + '\n' + (data.files || []).join(', '), 'ok');
-            input.value = '';
-            await loadFileList();
+            const sizeByName = {};
+            stagedFiles.forEach(function (f) {
+                sizeByName[f.name] = (f.size / 1024).toFixed(f.size < 10240 ? 2 : 0);
+            });
+            lastUploadedBatch = (data.files || []).map(function (n) {
+                return { filename: n, size_kb: sizeByName.hasOwnProperty(n) ? sizeByName[n] : null };
+            });
+            stagedFiles = [];
+            renderStagedList();
+            renderLastUploadList();
         } catch (e) {
             showMsg('uploadMsg', e.message, 'err');
         }
-    });
-
-    el('refreshListBtn').addEventListener('click', loadFileList);
-
-    el('selectAllFilesBtn').addEventListener('click', async function () {
-        await loadFileList();
-        document.querySelectorAll('.file-cb').forEach(function (cb) {
-            cb.checked = true;
-            selectedFilenames.add(cb.getAttribute('data-name'));
-        });
-    });
-
-    el('clearFileSelectionBtn').addEventListener('click', function () {
-        selectedFilenames.clear();
-        document.querySelectorAll('.file-cb').forEach(function (cb) { cb.checked = false; });
     });
 
     el('useEnhanced').addEventListener('change', updateEmbeddingVisibility);
     el('useDocLevel').addEventListener('change', updateDocLevelVisibility);
 
     el('generateBtn').addEventListener('click', async function () {
-        const key = el('groqKey').value.trim();
         clearMsg('generateMsg');
         el('postGenDownload').classList.add('hidden');
+        el('postGenDashboardHint').style.display = 'none';
+        el('postGenDashboardHint').textContent = '';
+
+        const names = lastUploadedBatch.map(function (item) {
+            return typeof item === 'string' ? item : item.filename;
+        });
+        if (!names.length) {
+            showMsg(
+                'generateMsg',
+                'Upload files in step 1 first. Generate uses only your latest successful upload.',
+                'err'
+            );
+            return;
+        }
+
         const targetVal = el('targetTotal').value.trim();
         const payload = {
-            ...(key ? { groq_api_key: key } : {}),
-            groq_model: el('groqModel').value,
+            llm_provider: el('docLlmProvider').value,
+            groq_model: el('docModel').value,
             target_total: targetVal ? parseInt(targetVal, 10) : null,
             output_format: el('outputFormat').value,
             use_document_level: el('useDocLevel').checked,
@@ -791,10 +885,9 @@
             organize_questions: el('organizeQ').checked,
             enable_entity_tracking: el('enableEntity').checked,
             embedding_top_k: parseInt(el('embTopK').value, 10) || 3,
-            embedding_similarity_threshold: parseFloat(el('embThreshold').value) || 0.7
+            embedding_similarity_threshold: parseFloat(el('embThreshold').value) || 0.7,
+            uploaded_files: names
         };
-        const names = Array.from(selectedFilenames);
-        if (names.length) payload.uploaded_files = names;
 
         el('generateBtn').disabled = true;
         el('genProgress').classList.add('active');
@@ -808,6 +901,20 @@
             showMsg('generateMsg',
                 'Success: ' + data.total_pairs + ' pairs. Use the button below or open Results / Coverage / Metrics.',
                 'ok');
+            const dash = data.dashboard || {};
+            const hintEl = el('postGenDashboardHint');
+            if (dash.topic_coverage && dash.evaluation_metrics) {
+                hintEl.style.display = 'none';
+                hintEl.textContent = '';
+            } else if (!dash.topic_coverage && !dash.evaluation_metrics) {
+                hintEl.style.display = 'block';
+                hintEl.textContent =
+                    'Traditional mode: QA file and downloads work. Topic Coverage and Evaluation Metrics charts need Document-level and/or Enhanced embedding — enable at least one and generate again to fill those dashboards.';
+            } else {
+                hintEl.style.display = 'block';
+                hintEl.textContent =
+                    'This run only includes some dashboard data. For full Topic Coverage + Evaluation Metrics, use Document-level and/or Enhanced embedding where supported.';
+            }
             const fmt = data.format || 'json';
             el('directDownloadQA').href = API + '/download/qa?format=' + encodeURIComponent(fmt);
             el('postGenDownload').classList.remove('hidden');
@@ -820,46 +927,8 @@
         }
     });
 
-    // SQL: upload
-    el('sqlUploadBtn').addEventListener('click', async function () {
-        const f = el('sqlSchemaFile').files[0];
-        if (!f) {
-            showMsg('sqlUploadMsg', 'Choose a .sql or .ddl file.', 'err');
-            return;
-        }
-        clearMsg('sqlUploadMsg');
-        const fd = new FormData();
-        fd.append('file', f);
-        try {
-            const res = await fetch(API + '/sql/schema/upload', { method: 'POST', body: fd });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error || 'Upload failed');
-            setSchema(data.schema);
-            showMsg('sqlUploadMsg', data.message || 'Schema parsed.', 'ok');
-        } catch (e) {
-            showMsg('sqlUploadMsg', e.message, 'err');
-        }
-    });
-
-    el('sqlParseBtn').addEventListener('click', async function () {
-        const text = el('sqlSchemaText').value.trim();
-        if (!text) {
-            showMsg('sqlParseMsg', 'Paste SQL DDL first.', 'err');
-            return;
-        }
-        clearMsg('sqlParseMsg');
-        try {
-            const data = await fetchJson(API + '/sql/schema/parse', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ schema_text: text })
-            });
-            setSchema(data.schema);
-            showMsg('sqlParseMsg', 'Schema parsed successfully.', 'ok');
-        } catch (e) {
-            showMsg('sqlParseMsg', e.message, 'err');
-        }
-    });
+    el('sqlLlmProvider').addEventListener('change', refreshSqlModelOptions);
+    el('docLlmProvider').addEventListener('change', refreshDocModelOptions);
 
     el('dbTestBtn').addEventListener('click', async function () {
         clearMsg('dbMsg');
@@ -890,27 +959,32 @@
         }
     });
 
-    el('loadManualSchemaBtn').addEventListener('click', function () {
-        const raw = el('manualSchemaJson').value.trim();
-        if (!raw) {
-            alert('Paste JSON first.');
-            return;
+    function validateSqlConnection() {
+        const t = el('dbType').value;
+        const db = (el('dbName').value || '').trim();
+        if (!db) {
+            return 'Enter database name (for SQLite: path to the .db file).';
         }
-        try {
-            setSchema(JSON.parse(raw));
-            showMsg('sqlGenerateMsg', 'Manual schema loaded.', 'info');
-        } catch (e) {
-            alert('Invalid JSON: ' + e.message);
+        if (t === 'sqlite') return null;
+        if (!(el('dbHost').value || '').trim()) {
+            return 'Enter database host (e.g. localhost).';
         }
-    });
+        if (!(el('dbUser').value || '').trim()) {
+            return 'Enter database username.';
+        }
+        return null;
+    }
 
     el('sqlGenerateBtn').addEventListener('click', async function () {
         clearMsg('sqlGenerateMsg');
         el('sqlDownloadLinks').innerHTML = '';
 
-        const key = el('sqlGroqKey').value.trim();
+        const connErr = validateSqlConnection();
+        if (connErr) {
+            showMsg('sqlGenerateMsg', connErr, 'err');
+            return;
+        }
 
-        const source = el('schemaSource').value;
         const formats = [];
         if (el('outJson').checked) formats.push('json');
         if (el('outJsonl').checked) formats.push('jsonl');
@@ -920,9 +994,10 @@
         }
 
         const body = {
-            ...(key ? { groq_api_key: key } : {}),
-            schema_source: source,
-            training_format: el('trainingFormat').value.trim() || 'conversation',
+            llm_provider: el('sqlLlmProvider').value,
+            schema_source: 'database',
+            connection_params: connectionParams(),
+            training_format: el('trainingFormat').value || 'conversation',
             num_questions: parseInt(el('numQuestions').value, 10) || 50,
             output_formats: formats,
             validate_sql: el('validateSql').checked,
@@ -932,16 +1007,6 @@
                 enable_reasoning: el('enableReasoning').checked
             }
         };
-
-        if (source === 'database') {
-            body.connection_params = connectionParams();
-        } else {
-            if (!sqlSchemaObject) {
-                showMsg('sqlGenerateMsg', 'Load a schema first (upload, parse, extract, or manual JSON).', 'err');
-                return;
-            }
-            body.schema = sqlSchemaObject;
-        }
 
         el('sqlGenerateBtn').disabled = true;
         el('sqlProgress').classList.add('active');
@@ -977,8 +1042,10 @@
 
     updateEmbeddingVisibility();
     updateDocLevelVisibility();
+    refreshSqlModelOptions();
+    refreshDocModelOptions();
     refreshHealthAndStatus();
-    loadFileList();
+    renderLastUploadList();
 })();
     </script>
 </body>

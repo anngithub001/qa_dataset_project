@@ -305,7 +305,7 @@
         </div>
 
         <div id="errorState" class="error" style="display: none;">
-            <p>No coverage data found. Please generate a dataset first.</p>
+            <p id="coverageErrorText">No coverage data found. Please generate a dataset first.</p>
             <a href="/" class="back-btn" style="display: inline-block; margin-top: 20px;">Go to Generator</a>
         </div>
 
@@ -373,20 +373,41 @@
     <script>
         let coverageChart = null;
 
-        function loadCoverageData() {
-            const resultsData = sessionStorage.getItem('qaGenerationResults');
-            
-            if (!resultsData) {
-                document.getElementById('loadingState').style.display = 'none';
-                document.getElementById('errorState').style.display = 'block';
-                return;
+        async function loadResultsPayload() {
+            const raw = sessionStorage.getItem('qaGenerationResults');
+            if (raw) {
+                try {
+                    return JSON.parse(raw);
+                } catch (e) {
+                    console.warn('Invalid sessionStorage qaGenerationResults', e);
+                }
             }
-
             try {
-                const data = JSON.parse(resultsData);
-                
+                const r = await fetch('/api/qa-latest-results');
+                if (r.ok) {
+                    return await r.json();
+                }
+            } catch (e) {
+                console.warn('Could not fetch /api/qa-latest-results', e);
+            }
+            return null;
+        }
+
+        async function loadCoverageData() {
+            try {
+                const data = await loadResultsPayload();
+                if (!data) {
+                    document.getElementById('loadingState').style.display = 'none';
+                    document.getElementById('coverageErrorText').textContent =
+                        'No saved run found. Generate a dataset on the home page, or open this page in the same browser tab right after generating.';
+                    document.getElementById('errorState').style.display = 'block';
+                    return;
+                }
+
                 if (!data.metadata || !data.metadata.coverage) {
                     document.getElementById('loadingState').style.display = 'none';
+                    document.getElementById('coverageErrorText').textContent =
+                        'Your last run has no topic coverage block. Enable Document-level and/or Enhanced embedding on the generator (traditional mode does not compute coverage charts). Then generate again.';
                     document.getElementById('errorState').style.display = 'block';
                     return;
                 }
@@ -397,6 +418,7 @@
             } catch (error) {
                 console.error('Error loading coverage data:', error);
                 document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('coverageErrorText').textContent = 'Could not load coverage data.';
                 document.getElementById('errorState').style.display = 'block';
             }
         }

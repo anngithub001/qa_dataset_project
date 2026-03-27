@@ -54,6 +54,28 @@ def allowed_file(filename):
     return ext in ALLOWED_EXTENSIONS
 
 
+def collect_upload_document_paths(uploaded_files, upload_folder):
+    """
+    Only process files explicitly listed (web UI checkboxes / uploaded_files).
+    Does not scan the whole uploads folder — avoids slow runs on old files.
+    """
+    paths = []
+    if not uploaded_files:
+        return paths
+    seen = set()
+    for filename in uploaded_files:
+        if not filename:
+            continue
+        safe = secure_filename(str(filename))
+        if not safe or not allowed_file(safe):
+            continue
+        path = os.path.join(upload_folder, safe)
+        if os.path.isfile(path) and path not in seen:
+            seen.add(path)
+            paths.append(path)
+    return paths
+
+
 @app.route('/api/health', methods=['GET'])
 def health_check():
     """Health check endpoint"""
@@ -85,6 +107,36 @@ def upload_files():
         "message": f"Successfully uploaded {len(uploaded_files)} files",
         "files": uploaded_files
     })
+
+
+@app.route('/api/clear-uploads', methods=['POST'])
+def clear_all_uploads():
+    """Delete every file in the upload folder root (not subfolders like schemas/)."""
+    try:
+        data = request.json or {}
+        if not data.get('confirm'):
+            return jsonify({"error": 'Send JSON body {"confirm": true} to delete all uploads.'}), 400
+        upload_folder = app.config['UPLOAD_FOLDER']
+        removed = []
+        errors = []
+        if not os.path.isdir(upload_folder):
+            return jsonify({"message": "Upload folder missing", "removed": [], "errors": []})
+        for name in os.listdir(upload_folder):
+            path = os.path.join(upload_folder, name)
+            if not os.path.isfile(path):
+                continue
+            try:
+                os.remove(path)
+                removed.append(name)
+            except OSError as e:
+                errors.append({"file": name, "error": str(e)})
+        return jsonify({
+            "message": f"Removed {len(removed)} file(s) from uploads folder",
+            "removed": removed,
+            "errors": errors
+        })
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 @app.route('/api/delete', methods=['POST'])
@@ -155,14 +207,19 @@ def generate_qa():
         print("="*60)
         sys.stdout.flush()
         
-        data = request.json
-        
-        # Get configuration (request body or GROQ_API_KEY in .env)
-        groq_api_key = (data.get('groq_api_key') or "").strip() or os.getenv("GROQ_API_KEY", "").strip()
-        if not groq_api_key:
-            return jsonify({
-                "error": "Groq API key is required (send groq_api_key or set GROQ_API_KEY in .env)"
-            }), 400
+        data = request.json or {}
+
+        provider, api_key = _resolve_llm_key(
+            data.get("llm_provider") or data.get("provider") or "groq",
+            data.get("api_key") or data.get("groq_api_key") or "",
+        )
+        if not api_key:
+            hint = {
+                "groq": "Set GROQ_API_KEY in the server .env file.",
+                "openai": "Set OPENAI_API_KEY in the server .env file.",
+                "gemini": "Set GEMINI_API_KEY or GOOGLE_API_KEY in the server .env file.",
+            }.get(provider, "Set the matching API key in the server .env file.")
+            return jsonify({"error": f"No API key for provider '{provider}'. {hint}"}), 400
         
         # Dynamic QA count is now enabled by default (no need for qa_pairs_per_context)
         target_total = data.get('target_total', None)
@@ -188,111 +245,102 @@ def generate_qa():
         # Get list of files to process (from frontend)
         uploaded_files = data.get('uploaded_files', [])
         
-        # Initialize pipeline
+        llm_model = (
+            data.get("llm_model")
+            or data.get("groq_model")
+            or "llama-3.1-8b-instant"
+        )
         pipeline = QADatasetPipeline(
-            groq_api_key=groq_api_key,
-            groq_model=data.get('groq_model', 'llama-3.1-8b-instant')
+            groq_api_key=api_key,
+            groq_model=llm_model,
+            llm_provider=provider,
         )
         
         # Output file paths - always save as JSON first, then convert if needed
         output_qa_file = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.json')
         contexts_file = None  # Not saving contexts
         output_text_dir = None  # Not saving extracted text
-        
-        # If specific files are provided, process only those
-        if uploaded_files and len(uploaded_files) > 0:
-            # Build full paths for the uploaded files
-            pdf_paths = [os.path.join(app.config['UPLOAD_FOLDER'], filename) for filename in uploaded_files]
-            
-            # Filter to only include files that actually exist
-            pdf_paths = [path for path in pdf_paths if os.path.exists(path)]
-            
-            if not pdf_paths:
-                return jsonify({"error": "No valid document files found to process"}), 400
-            
-            print(f"\n[*] Processing {len(pdf_paths)} specific document files: {[os.path.basename(p) for p in pdf_paths]}")
+
+        pdf_paths = collect_upload_document_paths(
+            uploaded_files or [],
+            app.config['UPLOAD_FOLDER']
+        )
+        if not pdf_paths:
+            return jsonify({
+                "error": (
+                    "No documents selected for processing. In the web UI, check one or more files "
+                    "in the list, then click Generate. (The server no longer processes the entire uploads folder.)"
+                )
+            }), 400
+
+        print(
+            f"\n[*] Processing {len(pdf_paths)} document(s): "
+            f"{[os.path.basename(p) for p in pdf_paths]}"
+        )
+        sys.stdout.flush()
+
+        # Same pipelines whether files came from selection or whole-folder scan
+        if use_enhanced_embedding and use_document_level:
+            print("\n[*] Using COMBINED approach (Enhanced Embedding + Document-Level)...")
             sys.stdout.flush()
-            
-            # Choose generation method based on flags
-            if use_enhanced_embedding and use_document_level:
-                # Both approaches selected - use combined method
-                print("\n[*] Using COMBINED approach (Enhanced Embedding + Document-Level)...")
-                sys.stdout.flush()
-                result = pipeline.generate_qa_combined(
-                    pdf_paths=pdf_paths,
-                    target_total=target_total,
-                    output_qa_file=output_qa_file,
-                    answer_style=answer_style,
-                    persona=persona,
-                    genre=genre,
-                    audience=audience,
-                    enable_entity_tracking=enable_entity_tracking,
-                    enable_cross_context=enable_cross_context,
-                    enable_aggregative=enable_aggregative,
-                    enable_single_context=enable_single_context,
-                    organize_questions=organize_questions,
-                    embedding_top_k=embedding_top_k,
-                    embedding_similarity_threshold=embedding_similarity_threshold
-                )
-            elif use_enhanced_embedding:
-                print("\n[*] Using enhanced embedding-based QA generation approach...")
-                sys.stdout.flush()
-                result = pipeline.generate_qa_enhanced_embedding(
-                    pdf_paths=pdf_paths,
-                    target_total=target_total,
-                    output_qa_file=output_qa_file,
-                    answer_style=answer_style,
-                    persona=persona,
-                    genre=genre,
-                    audience=audience,
-                    enable_entity_tracking=enable_entity_tracking,
-                    enable_image_questions=False,  # Not implemented yet
-                    organize_questions=organize_questions,
-                    embedding_top_k=embedding_top_k,
-                    embedding_similarity_threshold=embedding_similarity_threshold
-                )
-            elif use_document_level:
-                print("\n[*] Using document-level QA generation approach...")
-                sys.stdout.flush()
-                result = pipeline.generate_qa_document_level(
-                    pdf_paths=pdf_paths,
-                    target_total=target_total,
-                    output_qa_file=output_qa_file,
-                    answer_style=answer_style,
-                    persona=persona,
-                    genre=genre,
-                    audience=audience,
-                    enable_cross_context=enable_cross_context,
-                    enable_aggregative=enable_aggregative,
-                    enable_single_context=enable_single_context,
-                    organize_questions=organize_questions
-                )
-            else:
-                # Process specific document files (traditional approach)
-                print("\n[*] Using traditional QA generation approach...")
-                sys.stdout.flush()
-                result = pipeline.generate_qa_from_pdfs(
-                    pdf_paths=pdf_paths,
-                    target_total=target_total,
-                    output_qa_file=output_qa_file,
-                    save_contexts=False,
-                    contexts_file=None,
-                    use_dynamic_qa_count=True
-                )
+            result = pipeline.generate_qa_combined(
+                pdf_paths=pdf_paths,
+                target_total=target_total,
+                output_qa_file=output_qa_file,
+                answer_style=answer_style,
+                persona=persona,
+                genre=genre,
+                audience=audience,
+                enable_entity_tracking=enable_entity_tracking,
+                enable_cross_context=enable_cross_context,
+                enable_aggregative=enable_aggregative,
+                enable_single_context=enable_single_context,
+                organize_questions=organize_questions,
+                embedding_top_k=embedding_top_k,
+                embedding_similarity_threshold=embedding_similarity_threshold
+            )
+        elif use_enhanced_embedding:
+            print("\n[*] Using enhanced embedding-based QA generation approach...")
+            sys.stdout.flush()
+            result = pipeline.generate_qa_enhanced_embedding(
+                pdf_paths=pdf_paths,
+                target_total=target_total,
+                output_qa_file=output_qa_file,
+                answer_style=answer_style,
+                persona=persona,
+                genre=genre,
+                audience=audience,
+                enable_entity_tracking=enable_entity_tracking,
+                enable_image_questions=False,  # Not implemented yet
+                organize_questions=organize_questions,
+                embedding_top_k=embedding_top_k,
+                embedding_similarity_threshold=embedding_similarity_threshold
+            )
+        elif use_document_level:
+            print("\n[*] Using document-level QA generation approach...")
+            sys.stdout.flush()
+            result = pipeline.generate_qa_document_level(
+                pdf_paths=pdf_paths,
+                target_total=target_total,
+                output_qa_file=output_qa_file,
+                answer_style=answer_style,
+                persona=persona,
+                genre=genre,
+                audience=audience,
+                enable_cross_context=enable_cross_context,
+                enable_aggregative=enable_aggregative,
+                enable_single_context=enable_single_context,
+                organize_questions=organize_questions
+            )
         else:
-            # Fallback: Process all PDFs in directory (old behavior)
-            print("\n[*] No specific files provided, processing all documents in uploads folder")
+            print("\n[*] Using traditional QA generation approach...")
             sys.stdout.flush()
-            pdf_dir = app.config['UPLOAD_FOLDER']
-            
-            result = pipeline.generate_qa_from_pdf_directory(
-                pdf_dir=pdf_dir,
+            result = pipeline.generate_qa_from_pdfs(
+                pdf_paths=pdf_paths,
                 target_total=target_total,
                 output_qa_file=output_qa_file,
                 save_contexts=False,
                 contexts_file=None,
-                save_extracted_text=False,
-                output_text_dir=None,
                 use_dynamic_qa_count=True
             )
         
@@ -399,14 +447,19 @@ def generate_qa():
         sys.stdout.flush()
         
         # Prepare response with full metadata including coverage
+        _meta = result.get('metadata') or {}
         response_data = {
             "message": "QA pairs generated successfully",
             "total_pairs": result['metadata']['total_pairs'],
             "output_file": final_output_file,
             "format": output_format,
-            "metadata": result.get('metadata', {})
+            "metadata": _meta,
+            "dashboard": {
+                "topic_coverage": bool(_meta.get('coverage')),
+                "evaluation_metrics": bool(_meta.get('evaluation_metrics')),
+            },
         }
-        
+
         return jsonify(response_data)
     
     except Exception as e:
@@ -483,6 +536,40 @@ def get_status():
     return jsonify({
         "has_output": has_output,
         "total_pairs": total_pairs
+    })
+
+
+@app.route('/api/qa-latest-results', methods=['GET'])
+def get_qa_latest_results():
+    """
+    Same JSON shape as a successful POST /api/generate response, built from
+    output/qa_pairs_generated.json. Lets Results / Coverage / Metrics work
+    after a page refresh, a new tab, or direct navigation (sessionStorage alone
+    is only kept for that one tab session).
+    """
+    qa_file = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.json')
+    if not os.path.exists(qa_file):
+        return jsonify({
+            "error": "No qa_pairs_generated.json found. Generate a dataset from the home page first."
+        }), 404
+    try:
+        with open(qa_file, 'r', encoding='utf-8') as f:
+            disk = json.load(f)
+    except Exception as e:
+        return jsonify({"error": f"Could not read QA output: {e}"}), 500
+
+    meta = disk.get('metadata', {})
+    total_pairs = meta.get('total_pairs', len(disk.get('data', [])))
+    return jsonify({
+        "message": "Loaded from server",
+        "total_pairs": total_pairs,
+        "output_file": qa_file,
+        "format": "json",
+        "metadata": meta,
+        "dashboard": {
+            "topic_coverage": bool(meta.get('coverage')),
+            "evaluation_metrics": bool(meta.get('evaluation_metrics')),
+        },
     })
 
 
@@ -670,55 +757,85 @@ def extract_database_schema():
         return jsonify({"error": f"Failed to extract schema: {str(e)}"}), 400
 
 
+def _resolve_llm_key(provider: str, body_override: str) -> tuple:
+    """
+    Returns (provider_normalized, api_key_or_empty).
+    Keys are read from .env unless body_override is non-empty (optional API use).
+    """
+    p = (provider or "groq").lower().strip()
+    if p in ("google",):
+        p = "gemini"
+    override = (body_override or "").strip()
+    if override:
+        return p, override
+    if p == "groq":
+        return p, os.getenv("GROQ_API_KEY", "").strip()
+    if p == "openai":
+        return p, os.getenv("OPENAI_API_KEY", "").strip()
+    if p == "gemini":
+        return p, (
+            os.getenv("GEMINI_API_KEY", "").strip()
+            or os.getenv("GOOGLE_API_KEY", "").strip()
+        )
+    return p, ""
+
+
 @app.route('/api/sql/generate', methods=['POST'])
 def generate_sql_dataset():
     """Generate SQL training dataset"""
     try:
-        data = request.json
-        
-        # Required fields (request body or GROQ_API_KEY in .env)
-        groq_api_key = (data.get('groq_api_key') or "").strip() or os.getenv("GROQ_API_KEY", "").strip()
-        if not groq_api_key:
-            return jsonify({
-                "error": "Groq API key is required (send groq_api_key or set GROQ_API_KEY in .env)"
-            }), 400
-        
-        # Check if schema is provided directly or needs to be extracted from database
-        schema = data.get('schema')
-        schema_source = data.get('schema_source', 'manual')  # 'manual', 'database', 'file', 'text'
-        
-        # If schema source is database, extract it first
-        if schema_source == 'database':
-            connection_params = data.get('connection_params', {})
-            if not connection_params:
-                return jsonify({"error": "connection_params required for database schema extraction"}), 400
-            
+        data = request.json or {}
+
+        provider, api_key = _resolve_llm_key(
+            data.get("llm_provider") or data.get("provider") or "groq",
+            data.get("api_key") or data.get("groq_api_key") or "",
+        )
+        if not api_key:
+            hint = {
+                "groq": "Set GROQ_API_KEY in the server .env file.",
+                "openai": "Set OPENAI_API_KEY in the server .env file.",
+                "gemini": "Set GEMINI_API_KEY or GOOGLE_API_KEY in the server .env file.",
+            }.get(provider, "Set the matching API key in the server .env file.")
+            return jsonify(
+                {
+                    "error": f"No API key for provider '{provider}'. {hint}",
+                }
+            ), 400
+
+        schema = data.get("schema")
+        schema_source = (data.get("schema_source") or "database").lower()
+
+        if schema_source == "database":
+            connection_params = data.get("connection_params") or {}
+            if not connection_params.get("db_type"):
+                return jsonify({"error": "connection_params.db_type is required"}), 400
             try:
-                pipeline = SQLDatasetPipeline(groq_api_key=groq_api_key)
+                pipeline = SQLDatasetPipeline(groq_api_key="dummy")
                 schema = pipeline.extract_schema_from_database(connection_params)
             except Exception as e:
                 return jsonify({"error": f"Failed to extract schema from database: {str(e)}"}), 400
-        
-        if not schema:
-            return jsonify({"error": "Schema is required"}), 400
-        
-        # Optional fields with defaults
-        training_format = data.get('training_format', 'conversation')
-        num_questions = data.get('num_questions', 50)
-        output_formats = data.get('output_formats', ['json', 'jsonl'])
-        validate_sql = data.get('validate_sql', True)
-        strict_validation = data.get('strict_validation', False)
-        
-        # SQL generation settings
-        sql_settings = data.get('sql_generation_settings', {})
-        model = sql_settings.get('model', 'llama-3.1-8b-instant')
-        enable_reasoning = sql_settings.get('enable_reasoning', True)
-        
-        # Initialize pipeline
+        elif not schema:
+            return jsonify(
+                {
+                    "error": "Schema is required (use schema_source=database with connection_params, or pass schema for manual API use).",
+                }
+            ), 400
+
+        training_format = data.get("training_format", "conversation")
+        num_questions = data.get("num_questions", 50)
+        output_formats = data.get("output_formats", ["json", "jsonl"])
+        validate_sql = data.get("validate_sql", True)
+        strict_validation = data.get("strict_validation", False)
+
+        sql_settings = data.get("sql_generation_settings", {})
+        model = sql_settings.get("model", "llama-3.1-8b-instant")
+        enable_reasoning = sql_settings.get("enable_reasoning", True)
+
         pipeline = SQLDatasetPipeline(
-            groq_api_key=groq_api_key,
+            groq_api_key=api_key,
+            llm_provider=provider,
             model=model,
-            enable_reasoning=enable_reasoning
+            enable_reasoning=enable_reasoning,
         )
         
         # Generate dataset

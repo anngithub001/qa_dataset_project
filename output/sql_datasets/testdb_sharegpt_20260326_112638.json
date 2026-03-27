@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "database_name": "testdb",
+    "training_format": "sharegpt",
+    "num_questions": 10,
+    "valid_queries": 10,
+    "invalid_queries": 0,
+    "generated_at": "2026-03-26T11:26:38.421896"
+  },
+  "data": [
+    {
+      "conversations": [
+        {
+          "from": "system",
+          "value": "You are a SQL query generator."
+        },
+        {
+          "from": "human",
+          "value": "Database Schema:\ncategories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\ncustomer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\ncustomer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\ncustomers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\nemployee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\nemployees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\norder_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\norders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\nproducts(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\nregion(region_id(INT2), region_description(BPCHAR))\nshippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\nsuppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\nterritories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\nus_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n\nQuestion: What are the names of all customers who have made at least one order in the year 1996"
+        },
+        {
+          "from": "gpt",
+          "value": "SELECT DISTINCT c.company_name \nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE EXTRACT(YEAR FROM o.order_date) = 1996"
+        }
+      ]
+    },
+    {
+      "conversations": [
+        {
+          "from": "system",
+          "value": "You are a SQL query generator."
+        },
+        {
+          "from": "human",
+          "value": "Database Schema:\ncategories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\ncustomer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\ncustomer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\ncustomers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\nemployee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\nemployees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\norder_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\norders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\nproducts(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\nregion(region_id(INT2), region_description(BPCHAR))\nshippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\nsuppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\nterritories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\nus_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n\nQuestion: How many products does each supplier have in stock, and which supplier has the most products in stock"
+        },
+        {
+          "from": "gpt",
+          "value": "SELECT s.company_name, COUNT(p.product_id) AS total_products_in_stock\nFROM suppliers s\nJOIN products p ON s.supplier_id = p.supplier_id\nGROUP BY s.company_name\nORDER BY total_products_in_stock DESC\nLIMIT 1"
+        }
+      ]
+    },
+    {
+      "conversations": [
+        {
+          "from": "system",
+          "value": "You are a SQL query generator."
+        },
+        {
+          "from": "human",
+          "value": "Database Schema:\ncategories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\ncustomer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\ncustomer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\ncustomers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\nemployee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\nemployees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\norder_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\norders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\nproducts(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\nregion(region_id(INT2), region_description(BPCHAR))\nshippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\nsuppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\nterritories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\nus_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n\nQuestion: What is the average revenue generated by employees in each region"
+        },
+        {
+          "from": "gpt",
+          "value": "SELECT \n  r.region_description, \n  AVG(o.freight) AS average_revenue\nFROM \n  employees e\n  JOIN employee_territories et ON e.employee_id = et.employee_id\n  JOIN territories t ON et.territory_id = t.territory_id\n  JOIN region r ON t.region_id = r.region_id\n  JOIN orders o ON e.employee_id = o.employee_id\nGROUP BY \n  r.region_description\nORDER BY \n  average_revenue DESC"
+        }
+      ]
+    },
+    {
+      "conversations": [
+        {
+          "from": "system",
+          "value": "You are a SQL query generator."
+        },
+        {
+          "from": "human",
+          "value": "Database Schema:\ncategories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\ncustomer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\ncustomer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\ncustomers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\nemployee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\nemployees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\norder_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\norders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\nproducts(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\nregion(region_id(INT2), region_description(BPCHAR))\nshippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\nsuppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\nterritories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\nus_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n\nQuestion: Which categories have the lowest average product price, and how many products are in each of these categories"
+        },
+        {
+          "from": "gpt",
+          "value": "SELECT c.category_name, AVG(od.unit_price) AS avg_price, COUNT(p.product_id) AS num_products\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN order_details od ON p.product_id = od.product_id\nGROUP BY c.category_name\nORDER BY avg_price ASC"
+        }
+      ]
+    },
+    {
+      "conversations": [
+        {
+          "from": "system",
+          "value": "You are a SQL query generator."
+        },
+        {
+          "from": "human",
+          "value": "Database Schema:\ncategories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\ncustomer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\ncustomer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\ncustomers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\nemployee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\nemployees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\norder_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\norders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\nproducts(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\nregion(region_id(INT2), region_description(BPCHAR))\nshippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\nsuppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\nterritories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\nus_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n\nQuestion: What are the contact details of the customer named \"Alfreds Futterkiste\" who is based in Mexico"
+        },
+        {
+          "from": "gpt",
+          "value": "SELECT company_name, contact_name, contact_title, address, city, region, postal_code, country, phone, fax \nFROM customers \nWHERE country = 'Mexico' AND company_name = 'Alfreds Futterkiste'"
+        }
+      ]
+    },
+    {
+      "conversations": [
+        {
+          "from": "system",
+          "value": "You are a SQL query generator."
+        },
+        {
+          "from": "human",
+          "value": "Database Schema:\ncategories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\ncustomer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\ncustomer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\ncustomers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\nemployee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\nemployees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\norder_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\norders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\nproducts(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\nregion(region_id(INT2), region_description(BPCHAR))\nshippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\nsuppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\nterritories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\nus_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n\nQuestion: What is the total number of orders placed by customers from Germany"
+        },
+        {
+          "from": "gpt",
+          "value": "SELECT COUNT(o.order_id) \nFROM customers c \nJOIN orders o ON c.customer_id = o.customer_id \nJOIN employees e ON o.employee_id = e.employee_id \nJOIN employee_territories et ON e.employee_id = et.employee_id \nJOIN territories t ON et.territory_id = t.territory_id \nJOIN region r ON t.region_id = r.region_id \nWHERE c.country = 'Germany'"
+        }
+      ]
+    },
+    {
+      "conversations": [
+        {
+          "from": "system",
+          "value": "You are a SQL query generator."
+        },
+        {
+          "from": "human",
+          "value": "Database Schema:\ncategories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\ncustomer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\ncustomer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\ncustomers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\nemployee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\nemployees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\norder_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\norders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\nproducts(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\nregion(region_id(INT2), region_description(BPCHAR))\nshippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\nsuppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\nterritories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\nus_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n\nQuestion: List the names of all employees who have a title of \"Sales Manager\" and are based in the Asia region."
+        },
+        {
+          "from": "gpt",
+          "value": "SELECT first_name, last_name \nFROM employees \nWHERE title = 'Sales Manager' \nAND region = 'Asia'"
+        }
+      ]
+    },
+    {
+      "conversations": [
+        {
+          "from": "system",
+          "value": "You are a SQL query generator."
+        },
+        {
+          "from": "human",
+          "value": "Database Schema:\ncategories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\ncustomer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\ncustomer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\ncustomers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\nemployee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\nemployees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\norder_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\norders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\nproducts(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\nregion(region_id(INT2), region_description(BPCHAR))\nshippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\nsuppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\nterritories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\nus_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n\nQuestion: What is the top-selling product in each region"
+        },
+        {
+          "from": "gpt",
+          "value": "SELECT \n  r.region_description, \n  p.product_name, \n  SUM(od.quantity) AS total_quantity\nFROM \n  orders o\n  JOIN customers c ON o.customer_id = c.customer_id\n  JOIN employees e ON o.employee_id = e.employee_id\n  JOIN employee_territories et ON e.employee_id = et.employee_id\n  JOIN territories t ON et.territory_id = t.territory_id\n  JOIN region r ON t.region_id = r.region_id\n  JOIN order_details od ON o.order_id = od.order_id\n  JOIN products p ON od.product_id = p.product_id\nGROUP BY \n  r.region_description, \n  p.product_name\nORDER BY \n  r.region_description, \n  total_quantity DESC"
+        }
+      ]
+    },
+    {
+      "conversations": [
+        {
+          "from": "system",
+          "value": "You are a SQL query generator."
+        },
+        {
+          "from": "human",
+          "value": "Database Schema:\ncategories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\ncustomer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\ncustomer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\ncustomers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\nemployee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\nemployees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\norder_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\norders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\nproducts(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\nregion(region_id(INT2), region_description(BPCHAR))\nshippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\nsuppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\nterritories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\nus_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n\nQuestion: Which shippers are based in the United States and have a phone number that starts with \"1-800\""
+        },
+        {
+          "from": "gpt",
+          "value": "SELECT company_name \nFROM shippers \nWHERE country = 'USA' \nAND phone LIKE '1-800%'"
+        }
+      ]
+    },
+    {
+      "conversations": [
+        {
+          "from": "system",
+          "value": "You are a SQL query generator."
+        },
+        {
+          "from": "human",
+          "value": "Database Schema:\ncategories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\ncustomer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\ncustomer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\ncustomers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\nemployee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\nemployees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\norder_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\norders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\nproducts(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\nregion(region_id(INT2), region_description(BPCHAR))\nshippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\nsuppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\nterritories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\nus_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n\nQuestion: What are the details of the customer who made the order with the highest total revenue"
+        },
+        {
+          "from": "gpt",
+          "value": "SELECT c.customer_id, c.company_name, c.contact_name, c.contact_title, c.address, c.city, c.region, c.postal_code, c.country, c.phone, c.fax\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE o.order_id = (\n  SELECT o1.order_id\n  FROM orders o1\n  GROUP BY o1.customer_id\n  ORDER BY SUM(o1.total) DESC\n  LIMIT 1\n)"
+        }
+      ]
+    }
+  ]
+}

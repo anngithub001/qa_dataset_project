@@ -9,6 +9,13 @@ from typing import List, Dict, Optional
 from pathlib import Path
 
 
+def _flatten_message_text(value):
+    """Conversation export may use list[str] for readable JSON; Excel needs one string."""
+    if isinstance(value, list):
+        return "".join(value)
+    return value if value is not None else ""
+
+
 class ExcelExporter:
     """Export data to Excel format"""
     
@@ -87,7 +94,7 @@ class ExcelExporter:
             assistant_msg = next((m for m in data_item['messages'] if m['role'] == 'assistant'), None)
             
             if user_msg:
-                content = user_msg['content']
+                content = _flatten_message_text(user_msg.get('content'))
                 # Extract schema and question
                 if 'Database Schema:' in content and 'Question:' in content:
                     parts = content.split('Question:')
@@ -97,7 +104,7 @@ class ExcelExporter:
                     question = content
             
             if assistant_msg:
-                sql = assistant_msg['content']
+                sql = _flatten_message_text(assistant_msg.get('content'))
         
         elif format_type == 'alpaca':
             question = data_item.get('input', '')

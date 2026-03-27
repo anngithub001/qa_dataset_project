@@ -36,6 +36,8 @@ setup(
     python_requires=">=3.8",
     install_requires=[
         "groq>=1.0.0",
+        "openai>=1.0.0",
+        "google-generativeai>=0.8.0",
         "sentence-transformers>=2.2.0",
         "scikit-learn>=1.0.0",
         "numpy>=1.21.0",

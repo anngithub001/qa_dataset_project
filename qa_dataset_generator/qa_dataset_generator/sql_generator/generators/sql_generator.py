@@ -5,8 +5,9 @@ Generates SQL queries from natural language questions using LLM with reasoning.
 """
 
 from typing import Dict, Optional
-from groq import Groq
 import time
+
+from ..llm_client import complete_user_message
 
 
 class SQLGenerator:
@@ -17,21 +18,22 @@ class SQLGenerator:
         api_key: str, 
         model: str = "llama-3.1-8b-instant",
         enable_reasoning: bool = True,
-        temperature: float = 0.3
+        temperature: float = 0.3,
+        provider: str = "groq",
     ):
         """
-        Initialize SQL generator
-        
         Args:
-            api_key: Groq API key
-            model: Model name to use
+            api_key: API key for the selected provider
+            model: Model id for that provider
             enable_reasoning: Enable step-by-step reasoning
             temperature: Temperature for generation
+            provider: groq | openai | gemini
         """
-        self.client = Groq(api_key=api_key)
+        self.api_key = api_key or ""
         self.model = model
         self.enable_reasoning = enable_reasoning
         self.temperature = temperature
+        self.provider = (provider or "groq").lower()
     
     def generate_sql(
         self, 
@@ -54,16 +56,19 @@ class SQLGenerator:
         
         for attempt in range(max_retries):
             try:
-                response = self.client.chat.completions.create(
+                raw = complete_user_message(
+                    provider=self.provider,
+                    api_key=self.api_key,
                     model=self.model,
-                    messages=[{"role": "user", "content": prompt}],
+                    user_content=prompt,
                     temperature=self.temperature,
-                    max_tokens=500
+                    max_tokens=500,
                 )
-                
-                sql = self._extract_sql(response.choices[0].message.content.strip())
+                if not raw:
+                    return None
+                sql = self._extract_sql(raw)
                 return sql
-                
+
             except Exception as e:
                 if attempt < max_retries - 1:
                     wait_time = 2 ** attempt

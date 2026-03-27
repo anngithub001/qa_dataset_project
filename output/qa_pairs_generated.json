@@ -1,218 +1,179 @@
 {
   "metadata": {
-    "total_pairs": 10,
+    "total_pairs": 8,
     "answer_style": "short",
     "persona": "default",
     "genre": "general",
     "audience": "intermediate",
-    "embedding_retrieval": true,
-    "entity_tracking": true,
-    "cross_context": true,
-    "aggregative": true,
-    "single_context": true,
-    "image_questions": false,
-    "combined_approach": true,
-    "enhanced_embedding_pairs": 5,
-    "document_level_pairs": 5,
+    "cross_context_enabled": true,
+    "aggregative_enabled": true,
+    "single_context_enabled": true,
     "categorization": {
       "by_type": {
-        "factual": 7,
-        "inferential": 3
+        "factual": 4,
+        "comparative": 1,
+        "aggregative": 3
       },
       "by_complexity": {
         "low": 0,
-        "medium": 4,
-        "high": 6
+        "medium": 1,
+        "high": 7
       },
-      "similarity_groups": 4
+      "similarity_groups": 5
     },
     "coverage": {
-      "topics_identified": 15,
-      "topics_covered": 9,
-      "coverage_percentage": 60.0,
+      "topics_identified": 6,
+      "topics_covered": 2,
+      "coverage_percentage": 33.33,
       "topic_distribution": {
-        "PoW Coinbase plus transaction/network fees": 0,
-        "Increases with increase in hash rate": 0,
-        "Finalizing a malicious block": 1,
-        "Correctness of Distributed Consensus Protocol": 1,
-        "The conditions to achieve distributed consensus are": 1,
-        "More Staking in exchange for rewards": 0,
-        "A Brief Overview of Consensus Mechanisms": 2,
-        "Hacker would require 51% of computing power i.e., hash rate": 1,
-        "Increase in security": 0,
-        "Importance of Distributed Consensus in Distributed Systems": 1,
-        "Cost of hardware i.e., Asics/GPU plus energy": 0,
-        "Byzantine Fault Tolerance": 1,
-        "Key resource required": 0,
-        "Applications of Distributed Consensus": 1,
-        "Proof of Work": 1
+        "Context enhancement using Top-K similar chunks": 1,
+        "Semantic loss during chunking": 0,
+        "Web interface for document": 0,
+        "Develop modular Python library": 0,
+        "Prepare dataset format for TransformerLab compatibility": 0,
+        "Internship Project Time Plan – Automated QA Dataset Generation (January–April 2026)": 7
       },
       "missing_topics": [
-        "PoW Coinbase plus transaction/network fees",
-        "Increases with increase in hash rate",
-        "More Staking in exchange for rewards",
-        "Increase in security",
-        "Cost of hardware i.e., Asics/GPU plus energy",
-        "Key resource required"
+        "Semantic loss during chunking",
+        "Web interface for document",
+        "Develop modular Python library",
+        "Prepare dataset format for TransformerLab compatibility"
       ],
-      "total_questions": 10,
-      "avg_questions_per_topic": 0.67
+      "total_questions": 8,
+      "avg_questions_per_topic": 1.33
     },
     "evaluation": {
-      "coverage_status": "fair",
-      "coverage_percentage": 60.0,
+      "coverage_status": "poor",
+      "coverage_percentage": 33.33,
       "meets_threshold": false,
       "threshold": 80.0,
       "warnings": [
-        "Coverage is 60.0% (below recommended 80.0%)",
-        "6 topics have no questions (6/15 topics uncovered)",
-        "Average questions per topic is 0.7 (recommended: 1.5+)",
-        "Need at least 22 questions for 15 topics, but only 10 generated"
+        "Coverage is 33.3% (below recommended 80.0%)",
+        "4 topics have no questions (4/6 topics uncovered)",
+        "Average questions per topic is 1.3 (recommended: 1.5+)",
+        "Need at least 9 questions for 6 topics, but only 8 generated"
       ],
       "recommendations": [
-        "Increase target_total to 22 questions for better coverage",
-        "Generate questions for 6 missing topics (e.g., PoW Coinbase plus transaction/network fees, Increases with increase in hash rate, More Staking in exchange for rewards...)"
+        "Increase target_total to 16 questions for better coverage",
+        "Generate questions for missing topics: Semantic loss during chunking, Web interface for document, Develop modular Python library, Prepare dataset format for TransformerLab compatibility"
       ],
-      "quality_score": 0.58
+      "quality_score": 0.4
     },
     "evaluation_metrics": {
       "quality_score": {
-        "min": 0.733,
-        "max": 0.955,
-        "avg": 0.853,
-        "median": 0.858,
+        "min": 0.721,
+        "max": 0.855,
+        "avg": 0.779,
+        "median": 0.778,
         "distribution": {
-          "excellent": 8,
-          "good": 2,
+          "excellent": 1,
+          "good": 7,
           "fair": 0,
           "poor": 0
         }
       },
       "generation_methods": {
-        "enhanced_embedding": 5,
-        "single_context": 2,
-        "cross_context": 3
+        "single_context": 4,
+        "cross_context": 1,
+        "aggregative": 3
       },
       "cross_context_usage": {
-        "total_questions": 10,
-        "single_context": 2,
-        "cross_context": 3,
-        "aggregative": 0,
-        "enhanced_embedding": 5,
-        "document_level_percentage": 30.0
+        "total_questions": 8,
+        "single_context": 4,
+        "cross_context": 1,
+        "aggregative": 3,
+        "document_level_percentage": 50.0
       }
     }
   },
   "data": [
     {
       "id": 1,
-      "question": "What is the term used to describe the process of validating transactions within a block in PoS?",
-      "answer": "Minting or forging new blocks",
-      "context": "In PoS, new blocks are referred to as \"minted\" or \"forged\" rather than \"mined.\" The infographic demonstrates Proof of Stake and how it’s used to validate transactions within a block. There is a group of participating validators that take on the role of the miner and are required to stake a certain amount of a given token. These participants are randomly selected and required to validate the specific transactions within a block at that given point in time. Once approved, that block is then added to the blockchain.",
-      "source_pdf": "Module_2_-_Distributed_Consensus.pdf",
-      "quality_score": 0.733,
+      "question": "What is currently being shown in the implementation of the QA dataset generation system?",
+      "answer": "Document upload and configuration interface.",
+      "context": "Current implementation of the QA dataset generation system showing document upload and configuration interface.",
+      "source_pdf": "Ann_ppt.pptx",
+      "quality_score": 0.775,
       "type": "factual",
       "complexity": "high",
       "similarity_group": 1
     },
     {
       "id": 2,
-      "question": "What is the primary purpose of mining in relation to the blockchain?",
-      "answer": "To secure the blockchain.",
-      "context": "The true purpose of mining is to secure the blockchain while keeping system control decentralized and distributed among as many participants as possible.",
-      "source_pdf": "Module_2_-_Distributed_Consensus.pdf",
-      "quality_score": 0.883,
+      "question": "What type of planning was discussed in the team meetings?",
+      "answer": "Implementation planning.",
+      "context": "Attended team discussions for architecture review and implementation planning.",
+      "source_pdf": "Ann_ppt.pptx",
+      "quality_score": 0.721,
       "type": "factual",
-      "complexity": "medium",
+      "complexity": "high",
       "similarity_group": 1
     },
     {
       "id": 3,
-      "question": "What is the main difference between the process of Proof of Work (PoW) and Proof of Stake (PoS) in achieving blockchain consensus?",
-      "answer": "In PoS, participants only prove they have staked coins, whereas in PoW, they expend resources to solve for a computationally intensive proof.",
-      "context": "Consensus protocols, such as Proof of Work (PoW) or Proof of Stake (PoS), ensure the integrity and security of the blockchain. Blockchain technology is based on the idea of distributed consensus which does not rely on a centralized authority and enables several nodes to agree on a shared database. Consensus protocols, such as Proof of Work (PoW) or Proof of Stake (PoS), ensure the integrity and security of the blockchain. All open public blockchains are based on the idea that they should be able to reach consensus across a distributed network, even when there are conflicts, without putting control in one place. Proof-of-Work (PoW) and Proof-of-Stake (PoS) are the two best-known algorithms to achieve consensus. Proof of Stake (PoS) To help address the limitations of the PoW consensus mechanism and reduce the number of computational resources required to maintain the blockchain network, the PoS concept was introduced. While PoW and PoS both share the same goal of reaching blockchain consensus, the process they take is quite different. Rather than expending resources to solve for a computationally intensive proof, participants only prove they have staked coins.",
-      "source_pdf": "Module_2_-_Distributed_Consensus.pdf",
-      "quality_score": 0.928,
+      "question": "What specific change was successfully transitioned to in the project mentioned in the text?",
+      "answer": "The specific change that was successfully transitioned to in the project mentioned in the text was transitioning from traditional QA (Quality Assurance) generation to Enhanced Embedding architecture. \n\nDuring this transition, the team worked on designing and implementing a Retrieval-Augmented QA dataset generation system. This system features two key components:\n\n1. Embedding-based similarity retrieval, which suggests that the change involved using embeddings to measure similarity between QA data, rather than traditional methods.\n2. Hybrid quality evaluation, which implies that the transition also included implementing a more sophisticated quality evaluation methodology that combines multiple evaluation techniques.\n\nThis transition encourages learning, collaboration, and real-world problem solving during internship experiences, highlighting the benefits of this specific change in the project.",
+      "context": "Generate benchmark report & evaluation documentation Successfully transitioned from traditional QA generation to Enhanced Embedding architecture.",
+      "source_pdf": "Ann_ppt.pptx",
+      "quality_score": 0.799,
       "type": "factual",
       "complexity": "high",
       "similarity_group": 1
     },
     {
       "id": 4,
-      "question": "What does the agreed-upon value guarantee in this process?",
-      "answer": "It guarantees that the agreed-upon value is always correct.",
-      "context": "This ensures that the agreed−upon value reflects the initial choice of some process. It guarantees that the agreed−upon value is always correct.",
-      "source_pdf": "Module_2_-_Distributed_Consensus.pdf",
-      "quality_score": 0.955,
+      "question": "What is encouraged during internship experiences according to the given text?",
+      "answer": "Learning, collaboration, and real-world problem solving.",
+      "context": "Encourages learning, collaboration, and real-world problem solving during internship experiences.",
+      "source_pdf": "Ann_ppt.pptx",
+      "quality_score": 0.791,
       "type": "factual",
       "complexity": "medium",
       "similarity_group": 1
     },
     {
       "id": 5,
-      "question": "What can a consensus protocol ensure if multiple nodes are monitoring the same environment and one of the nodes crashes?",
-      "answer": "Robustness against such faults.",
-      "context": "For example, if multiple nodes are monitoring the same environment and one of the nodes crashes a consensus protocol can ensure robustness against such faults. Distributed consensus protocols can ensure consistency in a distributed network. For example, if multiple nodes are monitoring the same environment and one of the nodes crashes a consensus protocol can ensure robustness against such faults. Fault Tolerance: A consensus protocol offers fault tolerance if it can recover if a participating node goes down. Distributed consensus techniques need to be able to withstand network and participant node failures and faults. This guarantees that even in the face of errors, the system will continue to be correct and functioning.",
-      "source_pdf": "Module_2_-_Distributed_Consensus.pdf",
-      "quality_score": 0.852,
-      "type": "factual",
-      "complexity": "medium",
-      "similarity_group": 1
-    },
-    {
-      "id": 6,
-      "question": "How do Proof of Work (PoW) and Proof of Stake (PoS) address the issue of \"51% attack\" in distributed blockchain networks?",
-      "answer": "They act as economic deterrents that require users to expend energy or post collateral in order to participate in network validation.",
-      "context": "PoW and PoS are effective economic deterrents against Sybil attacks because they require users to expend energy or post collateral in order to participate in network validation. The most well-known Sybil attack in the crypto space is the \"51% attack,\" in which attackers take control of the majority of the network's computing power, also known as \"hash rate.\" In such a scenario, the malicious actor could theoretically influence the ordering of transactions, prevent the confirmation of new transactions, and double-spend the cryptoasset. Resistance to these attacks is essential for distributed blockchains to function properly. PoW and PoS are effective economic deterrents against Sybil attacks because they require users to expend energy or post collateral in order to participate in network validation. The most well-known Sybil attack in the crypto space is the \"51% attack,\" in which attackers take control of the majority of the network's computing power, also known as \"hash rate.\" In such a scenario, the malicious actor could theoretically influence the ordering of transactions, prevent the confirmation of new transactions, and double-spend the cryptoasset. Resistance to these attacks is essential for distributed blockchains to function properly. PoW and PoS are effective economic deterrents against Sybil attacks because they require users to expend energy or post collateral in order to participate in network validation.",
-      "source_pdf": "Module_2_-_Distributed_Consensus.pdf",
-      "quality_score": 0.858,
-      "type": "factual",
-      "complexity": "high",
-      "similarity_group": 1
-    },
-    {
-      "id": 7,
-      "question": "What is one of the scenarios in which a consensus protocol can be used to ensure consistency in a distributed network?",
-      "answer": "If multiple nodes are monitoring the same environment and one of the nodes crashes.",
-      "context": "Distributed consensus protocols can ensure consistency in a distributed network. For example, if multiple nodes are monitoring the same environment and one of the nodes crashes a consensus protocol can ensure robustness against such faults. Distributed consensus techniques need to be able to withstand network and participant node failures and faults. This guarantees that even in the face of errors, the system will continue to be correct and functioning. Distributed consensus techniques need to be able to withstand network and participant node failures and faults. This guarantees that even in the face of errors, the system will continue to be correct and functioning.",
-      "source_pdf": "Module_2_-_Distributed_Consensus.pdf",
-      "quality_score": 0.837,
-      "type": "factual",
-      "complexity": "medium",
-      "similarity_group": 1
-    },
-    {
-      "id": 8,
-      "question": "What is a crucial condition for achieving distributed consensus among all non-faulty nodes in a system?",
-      "answer": "Termination ensures all non-faulty nodes eventually decide.",
-      "context": "Distributed consensus occurs when multiple parties try to accept some values, which is difficult as agreeing is not easy.\n\nThe conditions to achieve distributed consensus are Termination: All non−faulty nodes eventually decide which ensures that the consensus is reached by all parties involved.",
-      "source_pdf": "Module_2_-_Distributed_Consensus.pdf",
-      "quality_score": 0.817,
-      "type": "inferential",
+      "question": "How do the QA pipeline architecture from Context 1 and the current implementation from Context 2 differ in terms of user interface and functionality, and which one has a focus on scalability and modularity, as mentioned in Context 3?",
+      "answer": "The pipeline architecture has extraction, chunking, and generation steps, while the current implementation has a document upload and configuration interface; the scalable and modular pipeline is mentioned in Context 3.",
+      "context": "Researched automated QA dataset generation workflows and document processing methods. • Designed the initial QA pipeline architecture including extraction, chunking, and generation steps. • Explored Bonito framework and Hugging Face models for QA generation. • Set up development environment and resolved dependency issues. • Finalized dataset structure and evaluated JSON/CSV output formats. Attended team discussions for architecture review and implementation planning.\n\nCurrent implementation of the QA dataset generation system showing document upload and configuration interface.\n\nBuilt scalable and modular QA dataset pipeline.",
+      "source_pdf": "Ann_ppt.pptx",
+      "quality_score": 0.855,
+      "type": "comparative",
       "complexity": "high",
       "similarity_group": 2
     },
     {
-      "id": 9,
-      "question": "In a decentralized multi-agent platform, why is it crucial to reach a common agreement among parties when trying to accept some values, and what would happen if this agreement is not achieved?",
-      "answer": "Reaching a common agreement is crucial for maintaining reliability and fault tolerance, failing which could compromise the stability of the entire system.",
-      "context": "Distributed consensus occurs when multiple parties try to accept some values, which is difficult as agreeing is not easy.\n\nImportance of Distributed Consensus in Distributed Systems In a distributed or decentralized multi−agent platform, reaching a common agreement is crucial for maintaining reliability and fault tolerance.",
-      "source_pdf": "Module_2_-_Distributed_Consensus.pdf",
-      "quality_score": 0.883,
-      "type": "inferential",
+      "id": 6,
+      "question": "What dates and quantities of QA pairs are mentioned in the document, in relation to a specific internship and a Kaggle project?",
+      "answer": "The date 13/02/2026 and 650+ QA pairs (from Kaggle), along with the registration number 24204012.",
+      "context": "• Executed GPU-based QA generation on Kaggle using llama-based pipeline. • Generated 650+ verified QA pairs with quality filtering. Evaluated TPU execution but shifted focus to GPU due to compatibility issues.\u000b• Refined GPU configuration and stabilized large-scale QA generation.\n\nRegister No : 24204012\u000b\u000bDate : 13/02/2026 Internship currently ongoing at G10X, an Artificial Intelligence focused organization.",
+      "source_pdf": "Ann_ppt.pptx",
+      "quality_score": 0.778,
+      "type": "aggregative",
       "complexity": "high",
       "similarity_group": 3
     },
     {
-      "id": 10,
-      "question": "In what type of environment would establishing a common point of view be essential to ensure correct operations, even if one of the individual parties is malicious or faulty, while allowing all parties to make their own decisions?",
-      "answer": "Decentralized systems like blockchain networks.",
-      "context": "When multiple individual parties are involved, each with the ability to make their own decisions, it becomes necessary to establish a common point of view. This is especially important in environments where malicious or faulty behavior can occur. The objective is to ensure correct operations even in the presence of faulty individuals.\n\nThe objective is to ensure correct operations even in the presence of faulty individuals.",
-      "source_pdf": "Module_2_-_Distributed_Consensus.pdf",
-      "quality_score": 0.782,
-      "type": "inferential",
+      "id": 7,
+      "question": "What key organizations were involved in the research and development mentioned across the document?",
+      "answer": "Drives, UI, QA, Artificial Intelligence, TPU, Hugging Face, Groq, and G10X (with Groq and Optimized Groq likely being related)",
+      "context": "G10X is a global digital services, solutions and consulting company that partners with enterprises to transform business through technology Drives digital transformation with a focus on people, solutions, and measurable results.\n\n• Converted scripts into reusable Python library qa_dataset_generator. • Created modular structure (extractors, processors, generators, utils). Implemented QADatasetPipeline for end-to-end automation. • Added context shuffling, target-based generation, and multi-format export.\u000b• Built Flask backend and web UI for document upload, configuration, generation, and download.\u000b• Completed testing and finalized production-ready system\n\n• Added context shuffling, target-based generation, and multi-format export.\u000b• Built Flask backend and web UI for document upload, configuration, generation, and download.\u000b• Completed testing and finalized production-ready system\n\nUnderstand real-world AI deployment workflows • Joined G10X AI team and attended onboarding session. • Learned core concepts: RAG, vector databases, Generative AI, and AI agents. • Assigned QA dataset generation project and planned workflow & dataset structure. • Finalized initial pipeline architecture and implemented first automated QA pipeline.\n\n• Finalized initial pipeline architecture and implemented first automated QA pipeline.\n\nResearched automated QA dataset generation workflows and document processing methods. • Designed the initial QA pipeline architecture including extraction, chunking, and generation steps. • Explored Bonito framework and Hugging Face models for QA generation. • Set up development environment and resolved dependency issues. • Finalized dataset structure and evaluated JSON/CSV output formats. Attended team discussions for architecture review and implementation planning.\n\nRegister No : 24204012\u000b\u000bDate : 13/02/2026 Internship currently ongoing at G10X, an Artificial Intelligence focused organization.\n\n• Executed GPU-based QA generation on Kaggle using llama-based pipeline. • Generated 650+ verified QA pairs with quality filtering. Evaluated TPU execution but shifted focus to GPU due to compatibility issues.\u000b• Refined GPU configuration and stabilized large-scale QA generation.\n\nRefined GPU configuration and stabilized large-scale QA generation.\n\n• Reviewed QA pipeline structure, API workflow, token usage, and cost     estimation. • Upgraded model approaches to improve output quality. • Tested Gemini API and integrated Groq API due to better performance. • Optimized Groq pipeline, generating 1,296 QA pairs. Compared AWS Bedrock outputs & finalized Groq dataset for reliability and completeness.\n\nCompared AWS Bedrock outputs & finalized Groq dataset for reliability and completeness.",
+      "source_pdf": "Ann_ppt.pptx",
+      "quality_score": 0.743,
+      "type": "aggregative",
       "complexity": "high",
       "similarity_group": 4
+    },
+    {
+      "id": 8,
+      "question": "Who are the individuals or entities mentioned in relation to the fields of Generative AI, RAG, JSON, Groq API, and data processing on platforms like Kaggle, and how are they connected?",
+      "answer": "They are individuals within a hypothetical AI development team, specifically the G10X AI team member.",
+      "context": "• Executed GPU-based QA generation on Kaggle using llama-based pipeline. • Generated 650+ verified QA pairs with quality filtering. Evaluated TPU execution but shifted focus to GPU due to compatibility issues.\u000b• Refined GPU configuration and stabilized large-scale QA generation.\n\nUnderstand real-world AI deployment workflows • Joined G10X AI team and attended onboarding session. • Learned core concepts: RAG, vector databases, Generative AI, and AI agents. • Assigned QA dataset generation project and planned workflow & dataset structure. • Finalized initial pipeline architecture and implemented first automated QA pipeline.\n\nResearched automated QA dataset generation workflows and document processing methods. • Designed the initial QA pipeline architecture including extraction, chunking, and generation steps. • Explored Bonito framework and Hugging Face models for QA generation. • Set up development environment and resolved dependency issues. • Finalized dataset structure and evaluated JSON/CSV output formats. Attended team discussions for architecture review and implementation planning.\n\n• Reviewed QA pipeline structure, API workflow, token usage, and cost     estimation. • Upgraded model approaches to improve output quality. • Tested Gemini API and integrated Groq API due to better performance. • Optimized Groq pipeline, generating 1,296 QA pairs. Compared AWS Bedrock outputs & finalized Groq dataset for reliability and completeness.",
+      "source_pdf": "Ann_ppt.pptx",
+      "quality_score": 0.772,
+      "type": "aggregative",
+      "complexity": "high",
+      "similarity_group": 5
     }
   ]
 }

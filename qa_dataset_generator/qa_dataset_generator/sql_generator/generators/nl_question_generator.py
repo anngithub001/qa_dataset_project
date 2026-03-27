@@ -6,22 +6,28 @@ Generates natural language questions from database schema.
 
 import re
 from typing import List, Dict
-from groq import Groq
+
+from ..llm_client import complete_user_message
 
 
 class NLQuestionGenerator:
     """Generate natural language questions from schema"""
     
-    def __init__(self, api_key: str, model: str = "llama-3.1-8b-instant"):
+    def __init__(
+        self,
+        api_key: str,
+        model: str = "llama-3.1-8b-instant",
+        provider: str = "groq",
+    ):
         """
-        Initialize NL question generator
-        
         Args:
-            api_key: Groq API key
-            model: Model name to use
+            api_key: API key for the selected provider
+            model: Model id for that provider
+            provider: groq | openai | gemini
         """
-        self.client = Groq(api_key=api_key)
+        self.api_key = api_key or ""
         self.model = model
+        self.provider = (provider or "groq").lower()
     
     def generate_questions(
         self, 
@@ -109,17 +115,19 @@ Requirements:
 Generate exactly {num_questions} questions:"""
 
         try:
-            response = self.client.chat.completions.create(
+            content = complete_user_message(
+                provider=self.provider,
+                api_key=self.api_key,
                 model=self.model,
-                messages=[{"role": "user", "content": prompt}],
+                user_content=prompt,
                 temperature=0.8,
-                max_tokens=2000
+                max_tokens=2000,
             )
-            
-            content = response.choices[0].message.content.strip()
+            if not content:
+                return []
             questions = self._parse_questions(content)
             return questions
-            
+
         except Exception as e:
             print(f"[!] Error generating questions: {e}")
             return []
