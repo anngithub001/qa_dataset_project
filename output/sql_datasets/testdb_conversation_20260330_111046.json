@@ -1,0 +1,427 @@
+{
+  "metadata": {
+    "database_name": "testdb",
+    "training_format": "conversation",
+    "num_questions": 10,
+    "valid_queries": 10,
+    "invalid_queries": 0,
+    "generated_at": "2026-03-30T11:10:46.649855"
+  },
+  "data": [
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": [
+            "Database Schema:\n",
+            "categories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\n",
+            "customer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\n",
+            "customer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\n",
+            "customers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\n",
+            "employee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\n",
+            "employees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\n",
+            "order_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\n",
+            "orders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\n",
+            "products(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\n",
+            "region(region_id(INT2), region_description(BPCHAR))\n",
+            "shippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\n",
+            "suppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\n",
+            "territories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\n",
+            "us_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n",
+            "\n",
+            "Question:\n",
+            "What are the names of customers who live in Germany and have a company name that starts with 'A'"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "SELECT company_name \n",
+            "FROM customers \n",
+            "WHERE country = 'Germany' AND company_name LIKE 'A%'"
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": [
+            "Database Schema:\n",
+            "categories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\n",
+            "customer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\n",
+            "customer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\n",
+            "customers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\n",
+            "employee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\n",
+            "employees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\n",
+            "order_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\n",
+            "orders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\n",
+            "products(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\n",
+            "region(region_id(INT2), region_description(BPCHAR))\n",
+            "shippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\n",
+            "suppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\n",
+            "territories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\n",
+            "us_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n",
+            "\n",
+            "Question:\n",
+            "Count the number of employees working in the sales department."
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "SELECT COUNT(employee_id) \n",
+            "FROM employees \n",
+            "JOIN employee_territories ON employees.employee_id = employee_territories.employee_id \n",
+            "JOIN territories ON employee_territories.territory_id = territories.territory_id \n",
+            "JOIN region ON territories.region_id = region.region_id \n",
+            "JOIN us_states ON region.region_id = us_states.state_region \n",
+            "WHERE us_states.state_region = 'Sales'"
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": [
+            "Database Schema:\n",
+            "categories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\n",
+            "customer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\n",
+            "customer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\n",
+            "customers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\n",
+            "employee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\n",
+            "employees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\n",
+            "order_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\n",
+            "orders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\n",
+            "products(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\n",
+            "region(region_id(INT2), region_description(BPCHAR))\n",
+            "shippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\n",
+            "suppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\n",
+            "territories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\n",
+            "us_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n",
+            "\n",
+            "Question:\n",
+            "What are the top 5 cities with the highest average order value"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "SELECT \n",
+            "  c.city, \n",
+            "  AVG(od.unit_price * od.quantity - od.discount) AS average_order_value\n",
+            "FROM \n",
+            "  customers c\n",
+            "  JOIN orders o ON c.customer_id = o.customer_id\n",
+            "  JOIN order_details od ON o.order_id = od.order_id\n",
+            "GROUP BY \n",
+            "  c.city\n",
+            "ORDER BY \n",
+            "  average_order_value DESC\n",
+            "LIMIT 5"
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": [
+            "Database Schema:\n",
+            "categories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\n",
+            "customer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\n",
+            "customer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\n",
+            "customers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\n",
+            "employee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\n",
+            "employees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\n",
+            "order_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\n",
+            "orders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\n",
+            "products(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\n",
+            "region(region_id(INT2), region_description(BPCHAR))\n",
+            "shippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\n",
+            "suppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\n",
+            "territories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\n",
+            "us_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n",
+            "\n",
+            "Question:\n",
+            "List all the products that have a unit price of more than $100 with a quantity of more than 100 units in stock."
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "SELECT product_name \n",
+            "FROM products \n",
+            "WHERE unit_price > 100 \n",
+            "AND units_in_stock > 100"
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": [
+            "Database Schema:\n",
+            "categories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\n",
+            "customer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\n",
+            "customer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\n",
+            "customers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\n",
+            "employee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\n",
+            "employees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\n",
+            "order_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\n",
+            "orders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\n",
+            "products(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\n",
+            "region(region_id(INT2), region_description(BPCHAR))\n",
+            "shippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\n",
+            "suppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\n",
+            "territories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\n",
+            "us_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n",
+            "\n",
+            "Question:\n",
+            "What are the names of employees who were born before 1970 and work in sales"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "SELECT first_name, last_name \n",
+            "FROM employees \n",
+            "WHERE hire_date < '1970-01-01' \n",
+            "AND title = 'Sales Representative'"
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": [
+            "Database Schema:\n",
+            "categories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\n",
+            "customer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\n",
+            "customer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\n",
+            "customers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\n",
+            "employee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\n",
+            "employees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\n",
+            "order_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\n",
+            "orders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\n",
+            "products(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\n",
+            "region(region_id(INT2), region_description(BPCHAR))\n",
+            "shippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\n",
+            "suppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\n",
+            "territories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\n",
+            "us_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n",
+            "\n",
+            "Question:\n",
+            "Which category has the most products with a unit price of more than $50"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "SELECT c.category_name \n",
+            "FROM categories c \n",
+            "JOIN products p ON c.category_id = p.category_id \n",
+            "WHERE p.unit_price > 50 \n",
+            "GROUP BY c.category_name \n",
+            "ORDER BY COUNT(p.product_id) DESC \n",
+            "LIMIT 1"
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": [
+            "Database Schema:\n",
+            "categories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\n",
+            "customer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\n",
+            "customer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\n",
+            "customers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\n",
+            "employee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\n",
+            "employees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\n",
+            "order_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\n",
+            "orders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\n",
+            "products(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\n",
+            "region(region_id(INT2), region_description(BPCHAR))\n",
+            "shippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\n",
+            "suppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\n",
+            "territories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\n",
+            "us_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n",
+            "\n",
+            "Question:\n",
+            "What are the names of customers who have placed an order within the last year"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "SELECT c.customer_id, c.company_name, c.contact_name \n",
+            "FROM customers c \n",
+            "JOIN orders o ON c.customer_id = o.customer_id \n",
+            "WHERE o.order_date >= CURRENT_DATE - INTERVAL '1 year'"
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": [
+            "Database Schema:\n",
+            "categories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\n",
+            "customer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\n",
+            "customer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\n",
+            "customers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\n",
+            "employee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\n",
+            "employees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\n",
+            "order_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\n",
+            "orders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\n",
+            "products(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\n",
+            "region(region_id(INT2), region_description(BPCHAR))\n",
+            "shippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\n",
+            "suppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\n",
+            "territories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\n",
+            "us_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n",
+            "\n",
+            "Question:\n",
+            "What is the total value of all orders shipped via UPS"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "SELECT SUM(freight) \n",
+            "FROM orders \n",
+            "WHERE ship_via = 3"
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": [
+            "Database Schema:\n",
+            "categories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\n",
+            "customer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\n",
+            "customer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\n",
+            "customers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\n",
+            "employee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\n",
+            "employees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\n",
+            "order_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\n",
+            "orders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\n",
+            "products(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\n",
+            "region(region_id(INT2), region_description(BPCHAR))\n",
+            "shippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\n",
+            "suppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\n",
+            "territories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\n",
+            "us_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n",
+            "\n",
+            "Question:\n",
+            "What are the names of employees who have a photo and their title includes the word 'Manager'"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "SELECT first_name, last_name \n",
+            "FROM employees \n",
+            "WHERE title LIKE '%Manager%' AND photo IS NOT NULL"
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a system that converts natural language questions into SQL queries."
+        },
+        {
+          "role": "user",
+          "content": [
+            "Database Schema:\n",
+            "categories(category_id(INT2), category_name(VARCHAR(15)), description(TEXT), picture(BYTEA))\n",
+            "customer_customer_demo(customer_id(BPCHAR), customer_type_id(BPCHAR))\n",
+            "customer_demographics(customer_type_id(BPCHAR), customer_desc(TEXT))\n",
+            "customers(customer_id(BPCHAR), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)))\n",
+            "employee_territories(employee_id(INT2), territory_id(VARCHAR(20)))\n",
+            "employees(employee_id(INT2), last_name(VARCHAR(20)), first_name(VARCHAR(10)), title(VARCHAR(30)), title_of_courtesy(VARCHAR(25)), birth_date(DATE), hire_date(DATE), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), home_phone(VARCHAR(24)), extension(VARCHAR(4)), photo(BYTEA), notes(TEXT), reports_to(INT2), photo_path(VARCHAR(255)))\n",
+            "order_details(order_id(INT2), product_id(INT2), unit_price(FLOAT4), quantity(INT2), discount(FLOAT4))\n",
+            "orders(order_id(INT2), customer_id(BPCHAR), employee_id(INT2), order_date(DATE), required_date(DATE), shipped_date(DATE), ship_via(INT2), freight(FLOAT4), ship_name(VARCHAR(40)), ship_address(VARCHAR(60)), ship_city(VARCHAR(15)), ship_region(VARCHAR(15)), ship_postal_code(VARCHAR(10)), ship_country(VARCHAR(15)))\n",
+            "products(product_id(INT2), product_name(VARCHAR(40)), supplier_id(INT2), category_id(INT2), quantity_per_unit(VARCHAR(20)), unit_price(FLOAT4), units_in_stock(INT2), units_on_order(INT2), reorder_level(INT2), discontinued(INT4))\n",
+            "region(region_id(INT2), region_description(BPCHAR))\n",
+            "shippers(shipper_id(INT2), company_name(VARCHAR(40)), phone(VARCHAR(24)))\n",
+            "suppliers(supplier_id(INT2), company_name(VARCHAR(40)), contact_name(VARCHAR(30)), contact_title(VARCHAR(30)), address(VARCHAR(60)), city(VARCHAR(15)), region(VARCHAR(15)), postal_code(VARCHAR(10)), country(VARCHAR(15)), phone(VARCHAR(24)), fax(VARCHAR(24)), homepage(TEXT))\n",
+            "territories(territory_id(VARCHAR(20)), territory_description(BPCHAR), region_id(INT2))\n",
+            "us_states(state_id(INT2), state_name(VARCHAR(100)), state_abbr(VARCHAR(2)), state_region(VARCHAR(50)))\n",
+            "\n",
+            "Question:\n",
+            "What are the names of customers who have bought products in the category of 'Beverages' and live in the United States"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            "SELECT c.company_name \n",
+            "FROM customers c \n",
+            "JOIN orders o ON c.customer_id = o.customer_id \n",
+            "JOIN order_details od ON o.order_id = od.order_id \n",
+            "JOIN products p ON od.product_id = p.product_id \n",
+            "JOIN categories cat ON p.category_id = cat.category_id \n",
+            "WHERE cat.category_name = 'Beverages' \n",
+            "AND c.country = 'USA'"
+          ]
+        }
+      ]
+    }
+  ]
+}

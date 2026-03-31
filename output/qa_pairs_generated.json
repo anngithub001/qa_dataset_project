@@ -5,175 +5,203 @@
     "persona": "default",
     "genre": "general",
     "audience": "intermediate",
-    "cross_context_enabled": true,
-    "aggregative_enabled": true,
-    "single_context_enabled": true,
+    "embedding_retrieval": true,
+    "entity_tracking": true,
+    "cross_context": true,
+    "aggregative": true,
+    "single_context": true,
+    "image_questions": false,
+    "combined_approach": true,
+    "enhanced_embedding_pairs": 4,
+    "document_level_pairs": 4,
     "categorization": {
       "by_type": {
-        "factual": 4,
-        "comparative": 1,
-        "aggregative": 3
+        "factual": 6,
+        "inferential": 2
       },
       "by_complexity": {
-        "low": 0,
-        "medium": 1,
-        "high": 7
+        "low": 1,
+        "medium": 4,
+        "high": 3
       },
-      "similarity_groups": 5
+      "similarity_groups": 3
     },
     "coverage": {
-      "topics_identified": 6,
-      "topics_covered": 2,
-      "coverage_percentage": 33.33,
+      "topics_identified": 15,
+      "topics_covered": 6,
+      "coverage_percentage": 40.0,
       "topic_distribution": {
-        "Context enhancement using Top-K similar chunks": 1,
-        "Semantic loss during chunking": 0,
-        "Web interface for document": 0,
-        "Develop modular Python library": 0,
-        "Prepare dataset format for TransformerLab compatibility": 0,
-        "Internship Project Time Plan – Automated QA Dataset Generation (January–April 2026)": 7
+        "Main Versions of SHA:": 1,
+        "DATA THEFT AND FINANCIAL FRAUD": 0,
+        "The MD5 Message-Digest Algorithm": 1,
+        "in blockchain analytic": 1,
+        "Secure Hash Algorithm (SHA)": 2,
+        "How It Works:": 1,
+        "LEGAL ISSUES SURROUNDING CRYPTOCURRENCY": 0,
+        "LEGAL AND REGULATORY CONCERNS FOR INVESTORS": 0,
+        "DATE Entities": 0,
+        "Bitcoin and Ethereum": 0,
+        "Zcash and Dash": 0,
+        "Christian Winnerlein": 0,
+        "ORG Entities": 0,
+        "The United States": 0,
+        "The Secure Hash Algorithm": 2
       },
       "missing_topics": [
-        "Semantic loss during chunking",
-        "Web interface for document",
-        "Develop modular Python library",
-        "Prepare dataset format for TransformerLab compatibility"
+        "DATA THEFT AND FINANCIAL FRAUD",
+        "LEGAL ISSUES SURROUNDING CRYPTOCURRENCY",
+        "LEGAL AND REGULATORY CONCERNS FOR INVESTORS",
+        "DATE Entities",
+        "Bitcoin and Ethereum",
+        "Zcash and Dash",
+        "Christian Winnerlein",
+        "ORG Entities",
+        "The United States"
       ],
       "total_questions": 8,
-      "avg_questions_per_topic": 1.33
+      "avg_questions_per_topic": 0.53
     },
     "evaluation": {
       "coverage_status": "poor",
-      "coverage_percentage": 33.33,
+      "coverage_percentage": 40.0,
       "meets_threshold": false,
       "threshold": 80.0,
       "warnings": [
-        "Coverage is 33.3% (below recommended 80.0%)",
-        "4 topics have no questions (4/6 topics uncovered)",
-        "Average questions per topic is 1.3 (recommended: 1.5+)",
-        "Need at least 9 questions for 6 topics, but only 8 generated"
+        "Coverage is 40.0% (below recommended 80.0%)",
+        "9 topics have no questions (9/15 topics uncovered)",
+        "Average questions per topic is 0.5 (recommended: 1.5+)",
+        "Need at least 22 questions for 15 topics, but only 8 generated"
       ],
       "recommendations": [
-        "Increase target_total to 16 questions for better coverage",
-        "Generate questions for missing topics: Semantic loss during chunking, Web interface for document, Develop modular Python library, Prepare dataset format for TransformerLab compatibility"
+        "Increase target_total to 22 questions for better coverage",
+        "Generate questions for 9 missing topics (e.g., DATA THEFT AND FINANCIAL FRAUD, LEGAL ISSUES SURROUNDING CRYPTOCURRENCY, LEGAL AND REGULATORY CONCERNS FOR INVESTORS...)"
       ],
-      "quality_score": 0.4
+      "quality_score": 0.42
     },
     "evaluation_metrics": {
       "quality_score": {
-        "min": 0.721,
-        "max": 0.855,
-        "avg": 0.779,
-        "median": 0.778,
+        "min": 0.718,
+        "max": 0.961,
+        "avg": 0.889,
+        "median": 0.939,
         "distribution": {
-          "excellent": 1,
-          "good": 7,
+          "excellent": 6,
+          "good": 2,
           "fair": 0,
           "poor": 0
         }
       },
       "generation_methods": {
-        "single_context": 4,
-        "cross_context": 1,
-        "aggregative": 3
+        "enhanced_embedding": 4,
+        "single_context": 2,
+        "cross_context": 2
       },
       "cross_context_usage": {
         "total_questions": 8,
-        "single_context": 4,
-        "cross_context": 1,
-        "aggregative": 3,
-        "document_level_percentage": 50.0
+        "single_context": 2,
+        "cross_context": 2,
+        "aggregative": 0,
+        "enhanced_embedding": 4,
+        "document_level_percentage": 25.0
       }
     }
   },
   "data": [
     {
       "id": 1,
-      "question": "What is currently being shown in the implementation of the QA dataset generation system?",
-      "answer": "Document upload and configuration interface.",
-      "context": "Current implementation of the QA dataset generation system showing document upload and configuration interface.",
-      "source_pdf": "Ann_ppt.pptx",
-      "quality_score": 0.775,
+      "question": "What is the purpose of the mechanism mentioned in the text?",
+      "answer": "To help detect accidental changes caused by noise or hardware faults in digital networks and storage devices.",
+      "context": "It helps detect accidental changes—such as bit flips— caused by noise or hardware faults in digital networks and storage devices.",
+      "source_pdf": "Hash_Functions.pdf",
+      "quality_score": 0.959,
       "type": "factual",
-      "complexity": "high",
-      "similarity_group": 1
+      "complexity": "medium",
+      "similarity_group": 1,
+      "generation_method": "enhanced_embedding"
     },
     {
       "id": 2,
-      "question": "What type of planning was discussed in the team meetings?",
-      "answer": "Implementation planning.",
-      "context": "Attended team discussions for architecture review and implementation planning.",
-      "source_pdf": "Ann_ppt.pptx",
-      "quality_score": 0.721,
+      "question": "Why are CRC-16 and CRC-32 considered variations of the same type of checksum?",
+      "answer": "They are considered variations of the same type because they all refer to different versions of the cyclic redundancy check (CRC) checksum.",
+      "context": "CRC-32: 32-bit version (used in Ethernet, ZIP files, PNG images). CRC-8: 8-bit checksum (used in small data transfers).  CRC-16: 16-bit version (used in USB, Modbus). CRC-32: 32-bit version (used in Ethernet, ZIP files, PNG images).",
+      "source_pdf": "Hash_Functions.pdf",
+      "quality_score": 0.884,
       "type": "factual",
       "complexity": "high",
-      "similarity_group": 1
+      "similarity_group": 1,
+      "generation_method": "enhanced_embedding"
     },
     {
       "id": 3,
-      "question": "What specific change was successfully transitioned to in the project mentioned in the text?",
-      "answer": "The specific change that was successfully transitioned to in the project mentioned in the text was transitioning from traditional QA (Quality Assurance) generation to Enhanced Embedding architecture. \n\nDuring this transition, the team worked on designing and implementing a Retrieval-Augmented QA dataset generation system. This system features two key components:\n\n1. Embedding-based similarity retrieval, which suggests that the change involved using embeddings to measure similarity between QA data, rather than traditional methods.\n2. Hybrid quality evaluation, which implies that the transition also included implementing a more sophisticated quality evaluation methodology that combines multiple evaluation techniques.\n\nThis transition encourages learning, collaboration, and real-world problem solving during internship experiences, highlighting the benefits of this specific change in the project.",
-      "context": "Generate benchmark report & evaluation documentation Successfully transitioned from traditional QA generation to Enhanced Embedding architecture.",
-      "source_pdf": "Ann_ppt.pptx",
-      "quality_score": 0.799,
+      "question": "What are some examples of stronger alternatives used in modern systems for security purposes?",
+      "answer": "SHA-256 or SHA-3.",
+      "context": "Therefore, modern systems use stronger alternatives such as SHA-256 or SHA-3.",
+      "source_pdf": "Hash_Functions.pdf",
+      "quality_score": 0.93,
       "type": "factual",
-      "complexity": "high",
-      "similarity_group": 1
+      "complexity": "medium",
+      "similarity_group": 1,
+      "generation_method": "enhanced_embedding"
     },
     {
       "id": 4,
-      "question": "What is encouraged during internship experiences according to the given text?",
-      "answer": "Learning, collaboration, and real-world problem solving.",
-      "context": "Encourages learning, collaboration, and real-world problem solving during internship experiences.",
-      "source_pdf": "Ann_ppt.pptx",
-      "quality_score": 0.791,
+      "question": "Who developed the Secure Hash Algorithm (SHA)?",
+      "answer": "The U.S. National Security Agency (NSA).",
+      "context": "Developed by the U.S. National Security Agency (NSA) and published by the National Institute of Standards and Technology (NIST), SHA transforms any input data into a fixed-length hash value (a digital fingerprint). The Secure Hash Algorithm (SHA) is a family of cryptographic hash functions designed to ensure data integrity and security. Developed by the U.S. National Security Agency (NSA) and published by the National Institute of Standards and Technology (NIST), SHA transforms any input data into a fixed-length hash value (a digital fingerprint).",
+      "source_pdf": "Hash_Functions.pdf",
+      "quality_score": 0.718,
       "type": "factual",
-      "complexity": "medium",
-      "similarity_group": 1
+      "complexity": "low",
+      "similarity_group": 1,
+      "generation_method": "enhanced_embedding"
     },
     {
       "id": 5,
-      "question": "How do the QA pipeline architecture from Context 1 and the current implementation from Context 2 differ in terms of user interface and functionality, and which one has a focus on scalability and modularity, as mentioned in Context 3?",
-      "answer": "The pipeline architecture has extraction, chunking, and generation steps, while the current implementation has a document upload and configuration interface; the scalable and modular pipeline is mentioned in Context 3.",
-      "context": "Researched automated QA dataset generation workflows and document processing methods. • Designed the initial QA pipeline architecture including extraction, chunking, and generation steps. • Explored Bonito framework and Hugging Face models for QA generation. • Set up development environment and resolved dependency issues. • Finalized dataset structure and evaluated JSON/CSV output formats. Attended team discussions for architecture review and implementation planning.\n\nCurrent implementation of the QA dataset generation system showing document upload and configuration interface.\n\nBuilt scalable and modular QA dataset pipeline.",
-      "source_pdf": "Ann_ppt.pptx",
-      "quality_score": 0.855,
-      "type": "comparative",
-      "complexity": "high",
-      "similarity_group": 2
+      "question": "What type of algorithms did the new design aim to improve upon?",
+      "answer": "The new design aimed to improve upon earlier algorithms specifically like MD4, providing better security and reliability. Furthermore, the new design was designed as an improvement over algorithms that were resistant to collisions, which occurs when two different inputs produce the same hash, such as MD4, which is used in networking protocols like Ethernet, Wi-Fi, and PPP for data integrity. This indicates that the earlier algorithms had limitations in terms of security and reliability, which the new design sought to address.",
+      "context": "It was designed as an improvement over earlier algorithms like MD4, providing better security and reliability.",
+      "source_pdf": "Hash_Functions.pdf",
+      "quality_score": 0.939,
+      "type": "factual",
+      "complexity": "medium",
+      "similarity_group": 1,
+      "generation_method": "single_context"
     },
     {
       "id": 6,
-      "question": "What dates and quantities of QA pairs are mentioned in the document, in relation to a specific internship and a Kaggle project?",
-      "answer": "The date 13/02/2026 and 650+ QA pairs (from Kaggle), along with the registration number 24204012.",
-      "context": "• Executed GPU-based QA generation on Kaggle using llama-based pipeline. • Generated 650+ verified QA pairs with quality filtering. Evaluated TPU execution but shifted focus to GPU due to compatibility issues.\u000b• Refined GPU configuration and stabilized large-scale QA generation.\n\nRegister No : 24204012\u000b\u000bDate : 13/02/2026 Internship currently ongoing at G10X, an Artificial Intelligence focused organization.",
-      "source_pdf": "Ann_ppt.pptx",
-      "quality_score": 0.778,
-      "type": "aggregative",
-      "complexity": "high",
-      "similarity_group": 3
+      "question": "What is one of the characteristics of a poorly designed hash function?",
+      "answer": "It is resistant to collisions, meaning two different inputs can produce the same hash.",
+      "context": " Resistant to collisions (two different inputs producing the same hash).",
+      "source_pdf": "Hash_Functions.pdf",
+      "quality_score": 0.961,
+      "type": "factual",
+      "complexity": "medium",
+      "similarity_group": 1,
+      "generation_method": "single_context"
     },
     {
       "id": 7,
-      "question": "What key organizations were involved in the research and development mentioned across the document?",
-      "answer": "Drives, UI, QA, Artificial Intelligence, TPU, Hugging Face, Groq, and G10X (with Groq and Optimized Groq likely being related)",
-      "context": "G10X is a global digital services, solutions and consulting company that partners with enterprises to transform business through technology Drives digital transformation with a focus on people, solutions, and measurable results.\n\n• Converted scripts into reusable Python library qa_dataset_generator. • Created modular structure (extractors, processors, generators, utils). Implemented QADatasetPipeline for end-to-end automation. • Added context shuffling, target-based generation, and multi-format export.\u000b• Built Flask backend and web UI for document upload, configuration, generation, and download.\u000b• Completed testing and finalized production-ready system\n\n• Added context shuffling, target-based generation, and multi-format export.\u000b• Built Flask backend and web UI for document upload, configuration, generation, and download.\u000b• Completed testing and finalized production-ready system\n\nUnderstand real-world AI deployment workflows • Joined G10X AI team and attended onboarding session. • Learned core concepts: RAG, vector databases, Generative AI, and AI agents. • Assigned QA dataset generation project and planned workflow & dataset structure. • Finalized initial pipeline architecture and implemented first automated QA pipeline.\n\n• Finalized initial pipeline architecture and implemented first automated QA pipeline.\n\nResearched automated QA dataset generation workflows and document processing methods. • Designed the initial QA pipeline architecture including extraction, chunking, and generation steps. • Explored Bonito framework and Hugging Face models for QA generation. • Set up development environment and resolved dependency issues. • Finalized dataset structure and evaluated JSON/CSV output formats. Attended team discussions for architecture review and implementation planning.\n\nRegister No : 24204012\u000b\u000bDate : 13/02/2026 Internship currently ongoing at G10X, an Artificial Intelligence focused organization.\n\n• Executed GPU-based QA generation on Kaggle using llama-based pipeline. • Generated 650+ verified QA pairs with quality filtering. Evaluated TPU execution but shifted focus to GPU due to compatibility issues.\u000b• Refined GPU configuration and stabilized large-scale QA generation.\n\nRefined GPU configuration and stabilized large-scale QA generation.\n\n• Reviewed QA pipeline structure, API workflow, token usage, and cost     estimation. • Upgraded model approaches to improve output quality. • Tested Gemini API and integrated Groq API due to better performance. • Optimized Groq pipeline, generating 1,296 QA pairs. Compared AWS Bedrock outputs & finalized Groq dataset for reliability and completeness.\n\nCompared AWS Bedrock outputs & finalized Groq dataset for reliability and completeness.",
-      "source_pdf": "Ann_ppt.pptx",
-      "quality_score": 0.743,
-      "type": "aggregative",
+      "question": "Which of the following characteristics can be applied to both hashing and encryption?",
+      "answer": "One-way operations and inability to reverse the original data.",
+      "context": "Produces a unique, fixed-size output for any input. It is one-way — meaning you cannot reverse the hash to retrieve the original data.\n\nIt is one-way — meaning you cannot reverse the hash to retrieve the original data.",
+      "source_pdf": "Hash_Functions.pdf",
+      "quality_score": 0.776,
+      "type": "inferential",
       "complexity": "high",
-      "similarity_group": 4
+      "similarity_group": 2,
+      "generation_method": "cross_context"
     },
     {
       "id": 8,
-      "question": "Who are the individuals or entities mentioned in relation to the fields of Generative AI, RAG, JSON, Groq API, and data processing on platforms like Kaggle, and how are they connected?",
-      "answer": "They are individuals within a hypothetical AI development team, specifically the G10X AI team member.",
-      "context": "• Executed GPU-based QA generation on Kaggle using llama-based pipeline. • Generated 650+ verified QA pairs with quality filtering. Evaluated TPU execution but shifted focus to GPU due to compatibility issues.\u000b• Refined GPU configuration and stabilized large-scale QA generation.\n\nUnderstand real-world AI deployment workflows • Joined G10X AI team and attended onboarding session. • Learned core concepts: RAG, vector databases, Generative AI, and AI agents. • Assigned QA dataset generation project and planned workflow & dataset structure. • Finalized initial pipeline architecture and implemented first automated QA pipeline.\n\nResearched automated QA dataset generation workflows and document processing methods. • Designed the initial QA pipeline architecture including extraction, chunking, and generation steps. • Explored Bonito framework and Hugging Face models for QA generation. • Set up development environment and resolved dependency issues. • Finalized dataset structure and evaluated JSON/CSV output formats. Attended team discussions for architecture review and implementation planning.\n\n• Reviewed QA pipeline structure, API workflow, token usage, and cost     estimation. • Upgraded model approaches to improve output quality. • Tested Gemini API and integrated Groq API due to better performance. • Optimized Groq pipeline, generating 1,296 QA pairs. Compared AWS Bedrock outputs & finalized Groq dataset for reliability and completeness.",
-      "source_pdf": "Ann_ppt.pptx",
-      "quality_score": 0.772,
-      "type": "aggregative",
+      "question": "What characteristic of CityHash makes it more suitable for certain applications over other hash functions like MurmurHash or CRC-based algorithms?",
+      "answer": "CityHash is optimized for speed and efficiency, which makes it faster for use in data structures like hash tables and indexing systems.",
+      "context": "Password hashing  CityHash is a family of non-cryptographic hash functions developed by Google for high- speed hashing of strings. It is designed to compute very fast hash values for use in data structures like hash tables, databases, and indexing systems — not for security or cryptographic purposes.\n\no CityHash is optimized for speed and efficiency, especially on modern It is faster than many older hash functions like MurmurHash or CRC-based algorithms for short and long strings.",
+      "source_pdf": "Hash_Functions.pdf",
+      "quality_score": 0.949,
+      "type": "inferential",
       "complexity": "high",
-      "similarity_group": 5
+      "similarity_group": 3,
+      "generation_method": "cross_context"
     }
   ]
 }

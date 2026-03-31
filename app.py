@@ -25,7 +25,14 @@ from qa_dataset_generator import QADatasetPipeline
 from qa_dataset_generator.sql_generator import SQLDatasetPipeline
 
 app = Flask(__name__)
-CORS(app)  # Enable CORS for frontend
+# Allow browser calls when the UI is served from another dev port (e.g. Live Server) hitting Flask :5000
+CORS(app, resources={r"/api/*": {"origins": "*", "allow_headers": ["Content-Type"]}})
+
+
+@app.before_request
+def _log_incoming_api_request():
+    if request.path.startswith("/api"):
+        print(f"[api] {request.method} {request.path}", flush=True)
 
 # Configuration
 UPLOAD_FOLDER = 'uploads'
@@ -41,6 +48,128 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 os.makedirs(os.path.join(UPLOAD_FOLDER, 'schemas'), exist_ok=True)
 os.makedirs(os.path.join(OUTPUT_FOLDER, 'sql_datasets'), exist_ok=True)
+
+
+def _qa_data_preview(pairs, limit=12, max_q=420, max_a=520):
+    """Trimmed QA rows for the Results page (keeps JSON responses small)."""
+    out = []
+    for p in (pairs or [])[:limit]:
+        if not isinstance(p, dict):
+            continue
+        q = str(p.get("question") or p.get("instruction") or "")
+        a = str(p.get("answer") or p.get("response") or "")
+        out.append({
+            "id": p.get("id"),
+            "question": (q[:max_q] + "…") if len(q) > max_q else q,
+            "answer": (a[:max_a] + "…") if len(a) > max_a else a,
+        })
+    return out
+
+
+def _minimal_dashboard_from_pairs(result):
+    """If full enrichment fails, still fill evaluation_metrics (+ stub coverage) for the UI."""
+    qa_pairs = result.get("data") or []
+    if not qa_pairs:
+        return
+    md = result.setdefault("metadata", {})
+    scores = [
+        p.get("quality_score")
+        for p in qa_pairs
+        if isinstance(p.get("quality_score"), (int, float))
+    ]
+    n = len(qa_pairs)
+    if scores:
+        md["evaluation_metrics"] = {
+            "quality_score": {
+                "min": round(min(scores), 3),
+                "max": round(max(scores), 3),
+                "avg": round(sum(scores) / len(scores), 3),
+                "median": round(sorted(scores)[len(scores) // 2], 3),
+                "distribution": {
+                    "excellent": sum(1 for s in scores if s >= 0.8),
+                    "good": sum(1 for s in scores if 0.6 <= s < 0.8),
+                    "fair": sum(1 for s in scores if 0.4 <= s < 0.6),
+                    "poor": sum(1 for s in scores if s < 0.4),
+                },
+            },
+            "generation_methods": {"single_context": n},
+            "cross_context_usage": {
+                "total_questions": n,
+                "single_context": n,
+                "cross_context": 0,
+                "aggregative": 0,
+                "document_level_percentage": 0.0,
+            },
+        }
+    if not md.get("coverage"):
+        md["coverage"] = {
+            "topics_identified": 0,
+            "topics_covered": 0,
+            "coverage_percentage": 0.0,
+            "topic_distribution": {},
+            "missing_topics": [],
+            "total_questions": n,
+            "avg_questions_per_topic": 0.0,
+        }
+    if not md.get("evaluation"):
+        md["evaluation"] = {
+            "coverage_status": "unknown",
+            "coverage_percentage": md["coverage"].get("coverage_percentage", 0.0),
+            "meets_threshold": False,
+            "threshold": 80.0,
+            "warnings": ["Full topic analysis was skipped (see server logs)."],
+            "recommendations": [],
+            "quality_score": 0.0,
+        }
+    if not md.get("categorization"):
+        by_type = {}
+        low = med = high = 0
+        for p in qa_pairs:
+            t = (p.get("type") or "factual").strip() or "factual"
+            by_type[t] = by_type.get(t, 0) + 1
+            q = str(p.get("question") or p.get("instruction") or "")
+            wc = len(q.split())
+            if wc < 8:
+                low += 1
+            elif wc < 15:
+                med += 1
+            else:
+                high += 1
+        md["categorization"] = {
+            "by_type": by_type,
+            "by_complexity": {"low": low, "medium": med, "high": high},
+            "similarity_groups": 0,
+        }
+
+
+def _ensure_traditional_dashboard_metadata(pipeline, pdf_paths, result, target_total):
+    """
+    Traditional Groq path must expose coverage + evaluation_metrics for Results/Coverage/Metrics.
+    Runs here as a safety net if the library build in use skipped pipeline enrichment
+    (stale install) or enrichment failed mid-run.
+    """
+    if not result.get("data"):
+        return
+    md = result.get("metadata") or {}
+    if md.get("coverage") and md.get("evaluation_metrics"):
+        return
+    enrich = getattr(pipeline, "_enrich_result_with_dashboard_metadata", None)
+    if not callable(enrich):
+        print("[!] Pipeline has no _enrich_result_with_dashboard_metadata; using minimal dashboard.", flush=True)
+        _minimal_dashboard_from_pairs(result)
+        return
+    try:
+        print("[*] Ensuring dashboard metadata (topic coverage + evaluation metrics)...", flush=True)
+        contexts = pipeline.process_pdfs(pdf_paths)
+        if not contexts:
+            _minimal_dashboard_from_pairs(result)
+            return
+        enrich(pdf_paths, contexts, result, target_total)
+    except Exception as exc:
+        print(f"[!] Dashboard enrichment failed: {exc}", flush=True)
+        import traceback
+        traceback.print_exc()
+        _minimal_dashboard_from_pairs(result)
 
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['MAX_CONTENT_LENGTH'] = 500 * 1024 * 1024  # 500MB max file size
@@ -343,6 +472,9 @@ def generate_qa():
                 contexts_file=None,
                 use_dynamic_qa_count=True
             )
+            _ensure_traditional_dashboard_metadata(
+                pipeline, pdf_paths, result, target_total
+            )
         
         # Post-process: Reassign sequential IDs and preserve categorization fields
         final_output_file = output_qa_file
@@ -367,6 +499,8 @@ def generate_qa():
                     cleaned_pair['complexity'] = pair['complexity']
                 if 'similarity_group' in pair:
                     cleaned_pair['similarity_group'] = pair['similarity_group']
+                if 'generation_method' in pair:
+                    cleaned_pair['generation_method'] = pair['generation_method']
                 cleaned_pairs.append(cleaned_pair)
             
             result['data'] = cleaned_pairs
@@ -448,12 +582,14 @@ def generate_qa():
         
         # Prepare response with full metadata including coverage
         _meta = result.get('metadata') or {}
+        data_preview = _qa_data_preview(result.get("data"))
         response_data = {
             "message": "QA pairs generated successfully",
             "total_pairs": result['metadata']['total_pairs'],
             "output_file": final_output_file,
             "format": output_format,
             "metadata": _meta,
+            "data_preview": data_preview,
             "dashboard": {
                 "topic_coverage": bool(_meta.get('coverage')),
                 "evaluation_metrics": bool(_meta.get('evaluation_metrics')),
@@ -522,20 +658,29 @@ def download_file(file_type):
 
 @app.route('/api/status', methods=['GET'])
 def get_status():
-    """Get generation status"""
+    """QA file on disk + count of QA-ready documents in uploads/ (for status UI)."""
     qa_file = os.path.join(OUTPUT_FOLDER, 'qa_pairs_generated.json')
     has_output = os.path.exists(qa_file)
-    
+
     if has_output:
         with open(qa_file, 'r', encoding='utf-8') as f:
             data = json.load(f)
             total_pairs = data.get('metadata', {}).get('total_pairs', 0)
     else:
         total_pairs = 0
-    
+
+    upload_folder = app.config['UPLOAD_FOLDER']
+    qa_ready_count = 0
+    if os.path.isdir(upload_folder):
+        for name in os.listdir(upload_folder):
+            path = os.path.join(upload_folder, name)
+            if os.path.isfile(path) and allowed_file(name):
+                qa_ready_count += 1
+
     return jsonify({
         "has_output": has_output,
-        "total_pairs": total_pairs
+        "total_pairs": total_pairs,
+        "upload_qa_ready_count": qa_ready_count,
     })
 
 
@@ -566,6 +711,7 @@ def get_qa_latest_results():
         "output_file": qa_file,
         "format": "json",
         "metadata": meta,
+        "data_preview": _qa_data_preview(disk.get("data")),
         "dashboard": {
             "topic_coverage": bool(meta.get('coverage')),
             "evaluation_metrics": bool(meta.get('evaluation_metrics')),

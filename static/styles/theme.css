@@ -1,0 +1,62 @@
+/* theme.css - G10X Design Tokens (G10X Brand Guidelines) */
+:root {
+    /* Color palette - G10X Brand Guidelines p.22 */
+    --g10x-brand-orange: #F0500A;       
+    --g10x-brand-red: #D3072A;         
+    --g10x-brand-dark-red: #521109;  
+    --g10x-grey-900: #202020;           
+    --g10x-warm-grey: #CFC5B7;         
+    --g10x-light-grey: #F5F3F1;       
+    --g10x-white: #FFFFFF;
+
+    /* Gradients - G10X Brand Guidelines p.24 (Primary; logo/text over darker area) */
+    --g10x-primary-gradient: linear-gradient(90deg, var(--g10x-brand-dark-red), var(--g10x-brand-red), var(--g10x-brand-orange));
+    --g10x-secondary-gradient: linear-gradient(92.28deg, #D3072A 9.34%, #F0500A 103.53%);
+
+    /* Typography - Manrope Light & Bold, p.30 */
+    --g10x-font-primary: "Manrope", sans-serif;
+    --g10x-weight-light: 300;
+    --g10x-weight-bold: 700;
+
+    /* On-screen typesetting p.34: body 12–16pt, intro min 22pt, subheads 16–24pt */
+    --g10x-text-body-size: 15px;
+    --g10x-text-body-line: 1.5;
+    --g10x-text-intro-size: 22px;
+    --g10x-text-subhead-size: 18px;
+    --g10x-text-masthead-size: 32px;
+    --g10x-tracking-condensed: -0.01em;  /* -1% for masthead emphasis */
+
+    /* Spacing scale */
+    --s-4: 4px;
+    --s-6: 6px;
+    --s-8: 8px;
+    --s-12: 12px;
+    --s-16: 16px;
+    --s-20: 20px;
+    --s-24: 24px;
+    --s-28: 28px;
+    --s-32: 32px;
+    --s-36: 36px;
+    --s-40: 40px;
+    --s-48: 48px;
+    --s-56: 56px;
+    --s-64: 64px;
+    --s-72: 72px;
+    --s-80: 80px;
+
+    /* UI elements p.50: 6px corner radius on boxes */
+    --g10x-radius: 6px;
+}
+
+/* Base Rules - body text Manrope Light, G10X Grey p.34 */
+body {
+    font-family: var(--g10x-font-primary);
+    font-weight: var(--g10x-weight-light);
+    font-size: var(--g10x-text-body-size);
+    line-height: var(--g10x-text-body-line);
+    background-color: var(--g10x-light-grey);
+    color: var(--g10x-grey-900);
+    margin: 0;
+}
+
+

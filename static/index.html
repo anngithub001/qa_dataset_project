@@ -4,354 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QA Dataset Generator</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: #f5f7fa;
-            min-height: 100vh;
-            line-height: 1.6;
-            color: #2c3e50;
-        }
-        .main-header {
-            background: #ffffff;
-            padding: 20px 40px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        .header-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: #000;
-        }
-        .logo-text { font-size: 18px; font-weight: 600; }
-        .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-        .nav-links a {
-            color: #2c3e50;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-        }
-        .nav-links a:hover { color: #007bff; }
-        .nav-links a.active { color: #007bff; font-weight: 600; }
-        main {
-            max-width: 1400px;
-            margin: 32px auto;
-            padding: 0 40px 60px;
-        }
-        .page-header {
-            background: white;
-            padding: 28px 32px;
-            border-radius: 8px;
-            margin-bottom: 24px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-        .page-header h1 { font-size: 1.75rem; margin-bottom: 8px; }
-        .page-header p { color: #666; }
-        .status-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            align-items: center;
-            margin-bottom: 24px;
-            padding: 14px 20px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            font-size: 14px;
-        }
-        .status-bar .pill {
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-weight: 500;
-        }
-        .pill.ok { background: #d4edda; color: #155724; }
-        .pill.warn { background: #fff3cd; color: #856404; }
-        .pill.err { background: #f8d7da; color: #721c24; }
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        .tab-btn {
-            padding: 12px 22px;
-            border: none;
-            border-radius: 8px;
-            background: #e9ecef;
-            color: #495057;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s;
-        }
-        .tab-btn:hover { background: #dee2e6; }
-        .tab-btn.active { background: #007bff; color: white; }
-        .panel { display: none; }
-        .panel.active { display: block; }
-        .card {
-            background: white;
-            border-radius: 8px;
-            padding: 28px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            border: 1px solid #e1e8ed;
-        }
-        .card h2 {
-            font-size: 1.2rem;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid #e1e8ed;
-            color: #2c3e50;
-        }
-        .card h3 { font-size: 1rem; margin: 20px 0 12px; color: #495057; }
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-        label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #495057;
-            margin-bottom: 6px;
-        }
-        input[type="text"], input[type="password"], input[type="number"], select, textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ced4da;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-        textarea { min-height: 120px; font-family: ui-monospace, monospace; resize: vertical; }
-        .checkbox-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-        .checkbox-row label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 500;
-            margin: 0;
-            cursor: pointer;
-        }
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s, opacity 0.2s;
-        }
-        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-        .btn-primary { background: #007bff; color: white; }
-        .btn-primary:hover:not(:disabled) { background: #0056b3; }
-        .btn-secondary { background: #6c757d; color: white; }
-        .btn-secondary:hover:not(:disabled) { background: #545b62; }
-        .btn-success { background: #28a745; color: white; }
-        .btn-success:hover:not(:disabled) { background: #218838; }
-        .btn-danger { background: #dc3545; color: white; }
-        .btn-danger:hover:not(:disabled) { background: #c82333; }
-        .btn-outline {
-            background: white;
-            border: 1px solid #ced4da;
-            color: #495057;
-        }
-        .btn-outline:hover:not(:disabled) { background: #f8f9fa; }
-        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-        .file-list {
-            list-style: none;
-            margin: 12px 0;
-            max-height: 280px;
-            overflow-y: auto;
-            border: 1px solid #e1e8ed;
-            border-radius: 6px;
-        }
-        .file-list li {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 10px 14px;
-            border-bottom: 1px solid #f1f3f5;
-            font-size: 14px;
-        }
-        .file-list li:last-child { border-bottom: none; }
-        .file-meta { color: #868e96; font-size: 12px; }
-        .staged-list {
-            list-style: none;
-            margin: 16px 0;
-            border: 1px solid #e1e8ed;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .staged-list li {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 14px;
-            border-bottom: 1px solid #f1f3f5;
-            border-left: 4px solid #fd7e14;
-            background: #fff;
-        }
-        .staged-list li:last-child { border-bottom: none; }
-        .staged-remove {
-            background: transparent;
-            border: none;
-            color: #dc3545;
-            font-size: 22px;
-            line-height: 1;
-            cursor: pointer;
-            padding: 0 8px;
-        }
-        .staged-remove:hover { color: #a71d2a; }
-        .msg {
-            margin-top: 12px;
-            padding: 12px 14px;
-            border-radius: 6px;
-            font-size: 14px;
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
-        .msg.info { background: #e7f3ff; color: #004085; border: 1px solid #b8daff; }
-        .msg.ok { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-        .msg.err { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-        details.advanced {
-            margin-top: 16px;
-            border: 1px solid #e1e8ed;
-            border-radius: 8px;
-            padding: 12px 16px;
-            background: #f8f9fa;
-        }
-        details.advanced summary {
-            cursor: pointer;
-            font-weight: 600;
-            color: #495057;
-        }
-        .hidden { display: none !important; }
-        .sql-output-links a {
-            display: inline-block;
-            margin: 6px 8px 0 0;
-            padding: 8px 14px;
-            background: #28a745;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        .sql-output-links a:hover { background: #218838; }
-        .progress-wrap {
-            margin-top: 16px;
-            display: none;
-        }
-        .progress-wrap.active { display: block; }
-        .progress-bar {
-            height: 8px;
-            background: #e9ecef;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-        .progress-bar::after {
-            content: '';
-            display: block;
-            height: 100%;
-            width: 40%;
-            background: linear-gradient(90deg, #007bff, #17a2b8);
-            animation: slide 1.2s ease-in-out infinite;
-        }
-        @keyframes slide {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(350%); }
-        }
-        code.schema-preview {
-            display: block;
-            max-height: 200px;
-            overflow: auto;
-            font-size: 12px;
-            background: #212529;
-            color: #e9ecef;
-            padding: 12px;
-            border-radius: 6px;
-            margin-top: 8px;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles/theme.css">
+    <link rel="stylesheet" href="/static/styles/header.css">
+    <link rel="stylesheet" href="/static/styles/footer.css">
+    <link rel="stylesheet" href="/static/styles/pages.css">
 </head>
 <body>
-    <header class="main-header">
-        <div class="header-container">
-            <a href="/" class="logo">
-                <span class="logo-text">QA Dataset Generator</span>
-            </a>
-            <nav class="nav-links">
-                <a href="/" class="active">Generator</a>
-                <a href="/results.html">Results</a>
-                <a href="/coverage.html">Topic coverage</a>
-                <a href="/metrics.html">Evaluation metrics</a>
-            </nav>
+    <header class="header-container header-container--app" id="appHeader">
+        <div class="header-inner">
+            <div class="header-row-top">
+                <div class="header-left">
+                    <a href="/" class="logo-wrapper" aria-label="G10X home">
+                        <img src="/static/g10x-header-logo.svg" alt="" class="logo-img" width="47" height="62" />
+                    </a>
+                    <p class="header-title">QA Dataset Generator</p>
+                </div>
+                <div class="header-tabs" role="tablist" aria-label="Generator type">
+                    <button type="button" class="tab-btn active" data-tab="doc" role="tab" aria-selected="true">QA Dataset Generator</button>
+                    <button type="button" class="tab-btn" data-tab="sql" role="tab" aria-selected="false">SQL Dataset</button>
+                </div>
+            </div>
         </div>
     </header>
 
-    <main>
-        <div class="page-header">
-            <h1>Generate datasets</h1>
-            <p>Upload documents for QA pairs, or connect a live database for SQL training data. For both paths, pick the LLM provider in the UI; API keys are read from the server <code>.env</code>. SQL training format options match the Flask API.</p>
-        </div>
-
+    <main class="app-main app-main--generator">
+    <div class="app-main-inner">
         <div class="status-bar" id="statusBar">
-            <span class="pill warn" id="healthPill">API: checking…</span>
-            <span class="pill warn" id="outputPill">Saved QA file: …</span>
-            <button type="button" class="btn btn-outline" id="refreshStatusBtn" style="margin-left:auto">Refresh status</button>
-        </div>
-
-        <div class="tabs" role="tablist">
-            <button type="button" class="tab-btn active" data-tab="doc" role="tab" aria-selected="true">Document QA</button>
-            <button type="button" class="tab-btn" data-tab="sql" role="tab" aria-selected="false">SQL dataset</button>
+            <span class="status-item is-unknown" id="healthPill">Server: checking…</span>
+            <span class="status-item is-unknown" id="uploadPill">Uploads: checking…</span>
+            <span class="status-item is-unknown" id="outputPill">QA output: checking…</span>
+            <button type="button" class="btn btn-outline btn-push-end" id="refreshStatusBtn">Refresh status</button>
         </div>
 
         <!-- Document QA -->
         <div id="panel-doc" class="panel active" role="tabpanel">
-            <div class="card">
-                <h2>1. Upload documents</h2>
-                <p style="color:#666;font-size:14px;margin-bottom:12px">
-                    <strong>Select files</strong>, review the queue, remove any with <strong>×</strong>, then <strong>Upload files</strong>. Supported: PDF, DOCX, TXT, HTML, Excel, PPT, RTF, XML.
-                </p>
-                <label for="docFiles" style="font-size:14px;font-weight:600">Select document files</label>
-                <input type="file" id="docFiles" multiple style="margin-top:8px">
+            <section class="panel-hero" aria-labelledby="hero-doc-title">
+                <h2 id="hero-doc-title">Transform documents into QA dataset</h2>
+                <p class="hint-muted">Generate high-quality question-answer pairs from your documents using AI-powered extraction and intelligent context analysis.</p>
+            </section>
+            <ol class="step-strip" id="stepStripDoc" aria-label="QA workflow steps">
+                <li><a href="#doc-upload" class="flow-step-link step-strip-link--stack" data-step="upload"><span class="step-num-badge" aria-hidden="true">1</span><span class="step-strip-text">Upload</span></a></li>
+                <li><a href="#doc-configure" class="flow-step-link step-strip-link--stack" data-step="configure"><span class="step-num-badge" aria-hidden="true">2</span><span class="step-strip-text">Configure</span></a></li>
+                <li><a href="#doc-generate" class="flow-step-link step-strip-link--stack" data-step="generate"><span class="step-num-badge" aria-hidden="true">3</span><span class="step-strip-text">Generate</span></a></li>
+            </ol>
+            <div id="doc-upload" class="card step-card">
+                <h2><span class="step-num">1</span> Upload documents</h2>
+                <p class="hint-muted"><strong>Select files first</strong> — they appear in the list below. Remove any with <strong>×</strong>, then <strong>Upload files</strong>. Supported: PDF, DOCX, TXT, HTML, Excel, PPT, RTF, XML.</p>
+                <div class="file-input-wrapper">
+                    <input type="file" id="docFiles" class="file-input-hidden" multiple>
+                    <label for="docFiles" class="file-input-choose-btn">Choose files</label>
+                    <span class="file-input-label" id="docFilesLabel">No files selected</span>
+                </div>
                 <ul class="staged-list" id="stagedList" style="display:none"></ul>
-                <p id="stagedEmptyHint" style="font-size:13px;color:#999;margin-top:10px">No files queued — use “Choose Files” to add documents.</p>
+                <p id="stagedEmptyHint" class="hint-muted staged-empty-hint">No files queued — use Choose files to add documents.</p>
                 <div class="btn-group">
                     <button type="button" class="btn btn-primary" id="uploadBtn">Upload files</button>
                 </div>
                 <div id="uploadMsg"></div>
-                <ul class="staged-list" id="lastUploadList" style="display:none;margin-top:16px"></ul>
+                <ul class="staged-list" id="lastUploadList" style="display:none;margin-top:var(--s-16)"></ul>
             </div>
 
-            <div class="card">
-                <h2>2. Generation settings</h2>
-                <p style="color:#666;font-size:13px;margin-bottom:12px">
-                    LLM API keys are read from the server <code>.env</code> (<code>GROQ_API_KEY</code>, <code>OPENAI_API_KEY</code>, or <code>GEMINI_API_KEY</code> / <code>GOOGLE_API_KEY</code>) according to the provider you choose.
-                </p>
+            <div id="doc-configure" class="card step-card">
+                <h2><span class="step-num">2</span> Configure generation</h2>
+                <p class="hint-muted">LLM keys are read from the server <code>.env</code> (<code>GROQ_API_KEY</code>, <code>OPENAI_API_KEY</code>, or <code>GEMINI_API_KEY</code> / <code>GOOGLE_API_KEY</code>) for the provider you select.</p>
                 <div class="form-row">
                     <div>
                         <label for="docLlmProvider">LLM provider</label>
@@ -383,7 +101,7 @@
                     <label><input type="checkbox" id="useDocLevel"> Document-level approach</label>
                     <label><input type="checkbox" id="useEnhanced"> Enhanced embedding approach</label>
                 </div>
-                <p style="font-size:13px;color:#666;margin-bottom:12px">If both are checked, the server uses the combined pipeline.</p>
+                <p class="hint-muted">If both are checked, the server uses the combined pipeline.</p>
 
                 <div class="form-row" id="styleRow">
                     <div>
@@ -443,79 +161,91 @@
                     </div>
                 </div>
 
-                <p style="font-size:13px;color:#666;margin-top:8px">
-                    <strong>Upload</strong> in the step above, then click <strong>Generate</strong>. Processing uses only the files from your <strong>latest upload</strong>.
+                <p class="hint-muted" style="margin-top:var(--s-12)">
+                    <strong>Upload</strong> in step 1, then <strong>Generate</strong> in step 3. Only files from your <strong>latest successful upload</strong> are processed.
                 </p>
+            </div>
 
+            <div id="doc-generate" class="card step-card">
+                <h2><span class="step-num">3</span> Generate</h2>
+                <p class="hint-muted">Run generation with the options you set in Configure. This may take several minutes.</p>
                 <div class="btn-group">
                     <button type="button" class="btn btn-success" id="generateBtn">Generate QA dataset</button>
-                    <a href="/results.html" class="btn btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center">Open results page</a>
                 </div>
-                <div class="progress-wrap" id="genProgress"><p style="font-size:14px;color:#666;margin-bottom:8px">Generating… this may take several minutes.</p><div class="progress-bar"></div></div>
+                <div class="progress-wrap" id="genProgress"><p class="hint-muted" style="margin-bottom:8px">Generating… this may take several minutes.</p><div class="progress-bar"></div></div>
                 <div id="generateMsg"></div>
                 <div id="postGenDashboardHint" class="msg info" style="display:none;margin-top:12px"></div>
-                <div id="postGenDownload" class="hidden" style="margin-top:16px">
-                    <a href="#" id="directDownloadQA" class="btn btn-success" style="text-decoration:none;display:inline-block">Download QA file (selected format)</a>
+                <div id="postGenActions" class="post-gen-actions hidden">
+                    <a href="#" id="directDownloadQA" class="btn btn-success btn-inline">Download QA file (selected format)</a>
+                    <span class="post-gen-sep" aria-hidden="true">·</span>
+                    <a href="/results.html" id="viewLatestResultsLink" class="post-gen-text-link">View latest results</a>
                 </div>
             </div>
         </div>
 
         <!-- SQL -->
         <div id="panel-sql" class="panel" role="tabpanel">
-            <div class="card">
-                <h2>Database connection (schema)</h2>
-                <p style="color:#666;font-size:14px;margin-bottom:12px">
-                    Connect to your live database to read the schema (tables, columns, relationships). SQL dataset generation always uses this connection — keys for the LLM are read from the server <code>.env</code> file.
-                </p>
-                <p style="color:#666;font-size:13px;margin-bottom:12px"><code>POST /api/sql/database/test</code> · <code>/api/sql/database/extract</code></p>
-                <div class="form-row">
-                    <div>
-                        <label for="dbType">Database type</label>
-                        <select id="dbType">
-                            <option value="postgresql">postgresql</option>
-                            <option value="mysql" selected>mysql</option>
-                            <option value="sqlite">sqlite</option>
-                        </select>
+            <section class="panel-hero" aria-labelledby="hero-sql-title">
+                <h2 id="hero-sql-title">Transform schemas into SQL training data</h2>
+                <p class="hint-muted">Generate high-quality SQL training data from your database schemas using AI-powered extraction and intelligent context analysis.</p>
+            </section>
+            <ol class="step-strip" id="stepStripSql" aria-label="SQL workflow steps">
+                <li><a href="#sql-upload" class="flow-step-link step-strip-link--stack" data-step="upload"><span class="step-num-badge" aria-hidden="true">1</span><span class="step-strip-text">Database</span></a></li>
+                <li><a href="#sql-configure" class="flow-step-link step-strip-link--stack" data-step="configure"><span class="step-num-badge" aria-hidden="true">2</span><span class="step-strip-text">Configure</span></a></li>
+                <li><a href="#sql-generate" class="flow-step-link step-strip-link--stack" data-step="generate"><span class="step-num-badge" aria-hidden="true">3</span><span class="step-strip-text">Generate</span></a></li>
+            </ol>
+            <div id="sql-upload" class="card sql-step-box step-card">
+                <h2><span class="step-num">1</span> Connect live database</h2>
+                <p class="hint-muted">Schema is read from your database only (tables, columns, relationships). LLM keys for generation are taken from the server <code>.env</code> file.</p>
+                <div class="sql-subsection">
+                    <h3>Database connection</h3>
+                    <p class="hint-muted"><code>POST /api/sql/database/test</code> · <code>/api/sql/database/extract</code></p>
+                    <div class="form-row">
+                        <div>
+                            <label for="dbType">Database type</label>
+                            <select id="dbType">
+                                <option value="postgresql">postgresql</option>
+                                <option value="mysql" selected>mysql</option>
+                                <option value="sqlite">sqlite</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="dbHost">Host</label>
+                            <input type="text" id="dbHost" placeholder="localhost">
+                        </div>
+                        <div>
+                            <label for="dbPort">Port</label>
+                            <input type="text" id="dbPort" placeholder="3306 / 5432">
+                        </div>
+                        <div>
+                            <label for="dbUser">Username</label>
+                            <input type="text" id="dbUser">
+                        </div>
+                        <div>
+                            <label for="dbPass">Password</label>
+                            <input type="password" id="dbPass" autocomplete="off">
+                        </div>
+                        <div>
+                            <label for="dbName">Database name</label>
+                            <input type="text" id="dbName">
+                        </div>
                     </div>
-                    <div>
-                        <label for="dbHost">Host</label>
-                        <input type="text" id="dbHost" placeholder="localhost">
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" id="dbTestBtn">Test connection</button>
+                        <button type="button" class="btn btn-primary" id="dbExtractBtn">Extract schema</button>
                     </div>
-                    <div>
-                        <label for="dbPort">Port</label>
-                        <input type="text" id="dbPort" placeholder="3306 / 5432">
-                    </div>
-                    <div>
-                        <label for="dbUser">Username</label>
-                        <input type="text" id="dbUser">
-                    </div>
-                    <div>
-                        <label for="dbPass">Password</label>
-                        <input type="password" id="dbPass" autocomplete="off">
-                    </div>
-                    <div>
-                        <label for="dbName">Database name</label>
-                        <input type="text" id="dbName">
-                    </div>
+                    <div id="dbMsg"></div>
                 </div>
-                <div class="btn-group">
-                    <button type="button" class="btn btn-secondary" id="dbTestBtn">Test connection</button>
-                    <button type="button" class="btn btn-primary" id="dbExtractBtn">Extract schema</button>
+                <div class="sql-subsection">
+                    <h3>Schema preview</h3>
+                    <p id="schemaState" class="hint-muted">Optional: use Extract schema to preview. Generate always reads the schema again from the database using the connection above.</p>
+                    <code class="schema-preview hidden" id="schemaPreview"></code>
                 </div>
-                <div id="dbMsg"></div>
             </div>
 
-            <div class="card">
-                <h2>Schema preview (optional)</h2>
-                <p id="schemaState" style="color:#666;font-size:14px">
-                    After <strong>Extract schema</strong>, a preview appears here. Generation always re-reads the schema from the database using the connection fields below.
-                </p>
-                <code class="schema-preview hidden" id="schemaPreview"></code>
-            </div>
-
-            <div class="card">
-                <h2>Generate SQL training dataset</h2>
-                <p style="color:#666;font-size:14px;margin-bottom:12px"><code>POST /api/sql/generate</code> — uses <strong>live database</strong> above; API keys come from server <code>.env</code> (<code>GROQ_API_KEY</code>, <code>OPENAI_API_KEY</code>, or <code>GEMINI_API_KEY</code> / <code>GOOGLE_API_KEY</code>).</p>
+            <div id="sql-configure" class="card step-card">
+                <h2><span class="step-num">2</span> Configure SQL generation</h2>
+                <p class="hint-muted"><code>POST /api/sql/generate</code> — uses live database from step 1. Set <code>GROQ_API_KEY</code>, <code>OPENAI_API_KEY</code>, or <code>GEMINI_API_KEY</code> / <code>GOOGLE_API_KEY</code> in <code>.env</code> for the provider you choose.</p>
                 <div class="form-row">
                     <div>
                         <label for="sqlLlmProvider">LLM provider</label>
@@ -551,25 +281,108 @@
                     <label><input type="checkbox" id="strictValidation"> Strict validation</label>
                     <label><input type="checkbox" id="enableReasoning" checked> Enable reasoning (in sql_generation_settings)</label>
                 </div>
+            </div>
+
+            <div id="sql-generate" class="card step-card">
+                <h2><span class="step-num">3</span> Generate</h2>
+                <p class="hint-muted">Run SQL dataset generation with the loaded schema and options above.</p>
                 <div class="btn-group">
                     <button type="button" class="btn btn-success" id="sqlGenerateBtn">Generate SQL dataset</button>
                 </div>
-                <div class="progress-wrap" id="sqlProgress"><p style="font-size:14px;color:#666;margin-bottom:8px">Generating SQL dataset…</p><div class="progress-bar"></div></div>
+                <div class="progress-wrap" id="sqlProgress"><p class="hint-muted" style="margin-bottom:8px">Generating SQL dataset…</p><div class="progress-bar"></div></div>
                 <div id="sqlGenerateMsg"></div>
                 <div class="sql-output-links" id="sqlDownloadLinks"></div>
             </div>
         </div>
+    </div>
     </main>
 
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="footer-logo-wrapper">
+                <img src="/static/g10x-logo.svg" alt="G10X" class="footer-logo-img" width="32" height="43" />
+            </div>
+            <p class="footer-copyright">© G10X · QA Dataset Generator</p>
+        </div>
+    </footer>
     <script>
 (function () {
-    const API = '/api';
+    /**
+     * API base for all /api/* calls. Must point at the Flask app.
+     * - Same-origin when you open http://127.0.0.1:5000/ (or :5000 only) → relative /api is correct.
+     * - file:// or Live Server (5500, etc.) → use Flask explicitly or requests never hit the backend.
+     * Optional: set <html data-api-base="http://127.0.0.1:5000"> (no trailing slash) to override.
+     */
+    var API = '/api';
+    (function resolveApiBase() {
+        var override = document.documentElement.getAttribute('data-api-base');
+        if (override) {
+            API = override.replace(/\/$/, '') + '/api';
+            return;
+        }
+        var loc = window.location;
+        if (loc.protocol === 'file:') {
+            API = 'http://127.0.0.1:5000/api';
+            console.warn('QA Generator: opened as file:// — using ' + API + '. Prefer http://127.0.0.1:5000/ from Flask.');
+            return;
+        }
+        var devPorts = { '5500': 1, '5501': 1, '8080': 1, '3000': 1, '5173': 1, '4173': 1 };
+        if (loc.port && devPorts[loc.port]) {
+            API = 'http://127.0.0.1:5000/api';
+            console.info('QA Generator: dev server on port ' + loc.port + ' — API calls go to ' + API);
+            return;
+        }
+        API = loc.origin + '/api';
+    })();
 
-    /** Files queued locally before upload (choose → review → upload). */
     let stagedFiles = [];
-    /** Filenames from the most recent successful upload only (replaced on each upload). */
+    /** Filenames from the most recent successful upload (used for Generate). */
     let lastUploadedBatch = [];
     let sqlSchemaObject = null;
+
+    const LLM_MODELS_BY_PROVIDER = {
+        groq: [
+            { v: 'llama-3.1-8b-instant', l: 'Llama 3.1 8B Instant' },
+            { v: 'llama-3.3-70b-versatile', l: 'Llama 3.3 70B Versatile' },
+            { v: 'mixtral-8x7b-32768', l: 'Mixtral 8x7B' },
+            { v: 'gemma2-9b-it', l: 'Gemma 2 9B IT' }
+        ],
+        openai: [
+            { v: 'gpt-4o-mini', l: 'GPT-4o mini' },
+            { v: 'gpt-4o', l: 'GPT-4o' },
+            { v: 'gpt-4-turbo', l: 'GPT-4 Turbo' },
+            { v: 'gpt-3.5-turbo', l: 'GPT-3.5 Turbo' }
+        ],
+        gemini: [
+            { v: 'gemini-2.0-flash', l: 'Gemini 2.0 Flash' },
+            { v: 'gemini-2.5-flash', l: 'Gemini 2.5 Flash' },
+            { v: 'gemini-1.5-flash', l: 'Gemini 1.5 Flash' },
+            { v: 'gemini-1.5-pro', l: 'Gemini 1.5 Pro' }
+        ]
+    };
+
+    function fillModelSelect(selectId, providerValue) {
+        const sel = el(selectId);
+        if (!sel) return;
+        const list = LLM_MODELS_BY_PROVIDER[providerValue] || LLM_MODELS_BY_PROVIDER.groq;
+        const keep = sel.value;
+        sel.innerHTML = '';
+        list.forEach(function (m) {
+            const o = document.createElement('option');
+            o.value = m.v;
+            o.textContent = m.l;
+            sel.appendChild(o);
+        });
+        if (list.some(function (m) { return m.v === keep; })) sel.value = keep;
+    }
+
+    function refreshSqlModelOptions() {
+        fillModelSelect('sqlModel', el('sqlLlmProvider').value);
+    }
+
+    function refreshDocModelOptions() {
+        fillModelSelect('docModel', el('docLlmProvider').value);
+    }
 
     function stagedFileKey(f) {
         return f.name + '|' + f.size + '|' + f.lastModified;
@@ -578,6 +391,12 @@
     function renderStagedList() {
         const ul = el('stagedList');
         const hint = el('stagedEmptyHint');
+        const fileLabel = el('docFilesLabel');
+        if (fileLabel) {
+            fileLabel.textContent = stagedFiles.length
+                ? stagedFiles.length + ' file(s) in queue'
+                : 'No files selected';
+        }
         ul.innerHTML = '';
         if (!stagedFiles.length) {
             ul.style.display = 'none';
@@ -638,104 +457,17 @@
         return data;
     }
 
-    const LLM_MODELS_BY_PROVIDER = {
-        groq: [
-            { v: 'llama-3.1-8b-instant', l: 'Llama 3.1 8B Instant' },
-            { v: 'llama-3.3-70b-versatile', l: 'Llama 3.3 70B Versatile' },
-            { v: 'mixtral-8x7b-32768', l: 'Mixtral 8x7B' },
-            { v: 'gemma2-9b-it', l: 'Gemma 2 9B IT' }
-        ],
-        openai: [
-            { v: 'gpt-4o-mini', l: 'GPT-4o mini' },
-            { v: 'gpt-4o', l: 'GPT-4o' },
-            { v: 'gpt-4-turbo', l: 'GPT-4 Turbo' },
-            { v: 'gpt-3.5-turbo', l: 'GPT-3.5 Turbo' }
-        ],
-        gemini: [
-            { v: 'gemini-2.0-flash', l: 'Gemini 2.0 Flash' },
-            { v: 'gemini-2.5-flash', l: 'Gemini 2.5 Flash' },
-            { v: 'gemini-1.5-flash', l: 'Gemini 1.5 Flash' },
-            { v: 'gemini-1.5-pro', l: 'Gemini 1.5 Pro' }
-        ]
-    };
-
-    function fillModelSelect(selectId, providerValue) {
-        const sel = el(selectId);
-        if (!sel) return;
-        const list = LLM_MODELS_BY_PROVIDER[providerValue] || LLM_MODELS_BY_PROVIDER.groq;
-        const keep = sel.value;
-        sel.innerHTML = '';
-        list.forEach(function (m) {
-            const o = document.createElement('option');
-            o.value = m.v;
-            o.textContent = m.l;
-            sel.appendChild(o);
-        });
-        if (list.some(function (m) { return m.v === keep; })) sel.value = keep;
-    }
-
-    function refreshSqlModelOptions() {
-        fillModelSelect('sqlModel', el('sqlLlmProvider').value);
-    }
-
-    function refreshDocModelOptions() {
-        fillModelSelect('docModel', el('docLlmProvider').value);
-    }
-
     function updateSchemaUI() {
         const state = el('schemaState');
         const prev = el('schemaPreview');
         if (sqlSchemaObject) {
-            state.textContent = 'Schema preview below (generation will connect again and read the latest schema).';
+            state.textContent = 'Schema preview below. Generate reconnects and reads the latest schema from the database.';
             prev.textContent = JSON.stringify(sqlSchemaObject, null, 2);
             prev.classList.remove('hidden');
         } else {
-            state.textContent =
-                'Use Extract schema to preview here. Generate always uses the live connection fields in the card above.';
+            state.textContent = 'Optional: use Extract schema to preview here.';
             prev.textContent = '';
             prev.classList.add('hidden');
-        }
-    }
-
-    function setSchema(obj) {
-        sqlSchemaObject = obj;
-        updateSchemaUI();
-    }
-
-    function connectionParams() {
-        return {
-            db_type: el('dbType').value,
-            host: el('dbHost').value || undefined,
-            port: el('dbPort').value ? (isNaN(+el('dbPort').value) ? el('dbPort').value : +el('dbPort').value) : undefined,
-            username: el('dbUser').value || undefined,
-            password: el('dbPass').value || undefined,
-            database: el('dbName').value || undefined
-        };
-    }
-
-    async function refreshHealthAndStatus() {
-        const healthPill = el('healthPill');
-        const outputPill = el('outputPill');
-        try {
-            await fetchJson(API + '/health', { method: 'GET' });
-            healthPill.textContent = 'API: healthy';
-            healthPill.className = 'pill ok';
-        } catch (e) {
-            healthPill.textContent = 'API: unreachable';
-            healthPill.className = 'pill err';
-        }
-        try {
-            const st = await fetchJson(API + '/status', { method: 'GET' });
-            if (st.has_output) {
-                outputPill.textContent = 'Saved QA: ' + st.total_pairs + ' pair(s) on server';
-                outputPill.className = 'pill ok';
-            } else {
-                outputPill.textContent = 'No qa_pairs_generated.json on server yet';
-                outputPill.className = 'pill warn';
-            }
-        } catch (e) {
-            outputPill.textContent = 'Could not read /api/status';
-            outputPill.className = 'pill err';
         }
     }
 
@@ -763,6 +495,68 @@
         });
     }
 
+    function setSchema(obj) {
+        sqlSchemaObject = obj;
+        updateSchemaUI();
+    }
+
+    function connectionParams() {
+        return {
+            db_type: el('dbType').value,
+            host: el('dbHost').value || undefined,
+            port: el('dbPort').value ? (isNaN(+el('dbPort').value) ? el('dbPort').value : +el('dbPort').value) : undefined,
+            username: el('dbUser').value || undefined,
+            password: el('dbPass').value || undefined,
+            database: el('dbName').value || undefined
+        };
+    }
+
+    async function refreshHealthAndStatus() {
+        const healthPill = el('healthPill');
+        const uploadPill = el('uploadPill');
+        const outputPill = el('outputPill');
+        let apiUp = false;
+        try {
+            await fetchJson(API + '/health', { method: 'GET' });
+            apiUp = true;
+            healthPill.textContent = 'Server: running';
+            healthPill.className = 'status-item is-up';
+        } catch (e) {
+            healthPill.textContent = 'Server: stopped';
+            healthPill.className = 'status-item is-down';
+        }
+        if (!apiUp) {
+            uploadPill.textContent = 'Uploads: unavailable';
+            uploadPill.className = 'status-item is-down';
+            outputPill.textContent = 'QA output: unavailable';
+            outputPill.className = 'status-item is-down';
+            return;
+        }
+        try {
+            const st = await fetchJson(API + '/status', { method: 'GET' });
+            const n = typeof st.upload_qa_ready_count === 'number' ? st.upload_qa_ready_count : 0;
+            if (n > 0) {
+                uploadPill.textContent = 'Uploads: ' + n + ' document(s) on server';
+                uploadPill.className = 'status-item is-up';
+            } else {
+                uploadPill.textContent = 'Uploads: none on server';
+                uploadPill.className = 'status-item is-down';
+            }
+            if (st.has_output) {
+                outputPill.textContent = 'QA output: ' + st.total_pairs + ' pair(s) saved';
+                outputPill.className = 'status-item is-up';
+            } else {
+                outputPill.textContent = 'QA output: not generated yet';
+                outputPill.className = 'status-item is-down';
+            }
+        } catch (e) {
+            uploadPill.textContent = 'Uploads: status error';
+            uploadPill.className = 'status-item is-down';
+            outputPill.textContent = 'QA output: status error';
+            outputPill.className = 'status-item is-down';
+        }
+    }
+
     function escapeHtml(s) {
         if (!s) return '';
         const d = document.createElement('div');
@@ -784,6 +578,36 @@
         el('docLevelOptions').style.display = doc ? 'flex' : 'none';
     }
 
+    function flowPrefix() {
+        return document.getElementById('panel-doc').classList.contains('active') ? 'doc' : 'sql';
+    }
+
+    function syncFlowLinks() {
+        document.querySelectorAll('a[data-step]').forEach(function (a) {
+            var step = a.getAttribute('data-step');
+            a.setAttribute('href', '#' + flowPrefix() + '-' + step);
+        });
+    }
+
+    function headerScrollOffset() {
+        var h = document.getElementById('appHeader');
+        return h ? h.offsetHeight + 16 : 100;
+    }
+
+    document.querySelectorAll('a[data-step]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            e.preventDefault();
+            var href = a.getAttribute('href');
+            if (!href || href.indexOf('#') !== 0) return;
+            var target = document.getElementById(href.slice(1));
+            if (!target) return;
+            var y = target.getBoundingClientRect().top + window.scrollY - headerScrollOffset();
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        });
+    });
+
+    syncFlowLinks();
+
     // Tabs
     document.querySelectorAll('.tab-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -795,6 +619,7 @@
             document.querySelectorAll('.panel').forEach(function (p) {
                 p.classList.toggle('active', p.id === 'panel-' + tab);
             });
+            syncFlowLinks();
         });
     });
 
@@ -836,11 +661,12 @@
                 sizeByName[f.name] = (f.size / 1024).toFixed(f.size < 10240 ? 2 : 0);
             });
             lastUploadedBatch = (data.files || []).map(function (n) {
-                return { filename: n, size_kb: sizeByName.hasOwnProperty(n) ? sizeByName[n] : null };
+                return { filename: n, size_kb: Object.prototype.hasOwnProperty.call(sizeByName, n) ? sizeByName[n] : null };
             });
             stagedFiles = [];
             renderStagedList();
             renderLastUploadList();
+            await refreshHealthAndStatus();
         } catch (e) {
             showMsg('uploadMsg', e.message, 'err');
         }
@@ -851,7 +677,7 @@
 
     el('generateBtn').addEventListener('click', async function () {
         clearMsg('generateMsg');
-        el('postGenDownload').classList.add('hidden');
+        el('postGenActions').classList.add('hidden');
         el('postGenDashboardHint').style.display = 'none';
         el('postGenDashboardHint').textContent = '';
 
@@ -892,6 +718,7 @@
         el('generateBtn').disabled = true;
         el('genProgress').classList.add('active');
         try {
+            console.info('QA generate → POST', API + '/generate', { files: names.length });
             const data = await fetchJson(API + '/generate', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -909,15 +736,15 @@
             } else if (!dash.topic_coverage && !dash.evaluation_metrics) {
                 hintEl.style.display = 'block';
                 hintEl.textContent =
-                    'Traditional mode: QA file and downloads work. Topic Coverage and Evaluation Metrics charts need Document-level and/or Enhanced embedding — enable at least one and generate again to fill those dashboards.';
+                    'This run did not include topic coverage or evaluation metrics (e.g. generation failed early). Regenerate, or check server logs.';
             } else {
                 hintEl.style.display = 'block';
                 hintEl.textContent =
-                    'This run only includes some dashboard data. For full Topic Coverage + Evaluation Metrics, use Document-level and/or Enhanced embedding where supported.';
+                    'This run includes partial dashboard data only. Open Results / Coverage / Metrics to see what was saved.';
             }
             const fmt = data.format || 'json';
             el('directDownloadQA').href = API + '/download/qa?format=' + encodeURIComponent(fmt);
-            el('postGenDownload').classList.remove('hidden');
+            el('postGenActions').classList.remove('hidden');
             await refreshHealthAndStatus();
         } catch (e) {
             showMsg('generateMsg', e.message, 'err');
@@ -1044,8 +871,8 @@
     updateDocLevelVisibility();
     refreshSqlModelOptions();
     refreshDocModelOptions();
-    refreshHealthAndStatus();
     renderLastUploadList();
+    refreshHealthAndStatus();
 })();
     </script>
 </body>

@@ -1,0 +1,307 @@
+.header-container {
+  background: white;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 80px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 50;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-container.visible {
+  transform: translateY(0);
+}
+
+.header-container.hidden {
+  transform: translateY(-100%);
+}
+
+.header-content {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0;
+}
+
+.header-left {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+}
+
+.logo-wrapper {
+  height: 62px;
+  width: 47px;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.header-title {
+  font-family: "Manrope", sans-serif;
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 20px;
+  color: #202020;
+  margin: 0;
+}
+
+.nav-menu {
+  display: flex;
+  font-family: "Manrope", sans-serif;
+  font-weight: bold;
+  gap: 40px;
+  align-items: center;
+  line-height: 20px;
+  font-size: 14px;
+}
+
+.nav-item {
+  cursor: pointer;
+  transition: color 0.3s ease;
+  margin: 0;
+}
+
+.nav-item:hover {
+  color: #f0500a;
+}
+
+.nav-item.active {
+  color: #f0500a;
+}
+
+.nav-item:not(.active) {
+  color: #202020;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 32px;
+  border: 1px solid #202020;
+  border-radius: 24px 24px 10px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-button:hover {
+  background-color: #f0500a;
+  border-color: #f0500a;
+}
+
+.contact-button:hover .contact-text {
+  color: white;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 24px;
+  height: 18px;
+}
+
+.hamburger-icon span {
+  width: 100%;
+  height: 2px;
+  background-color: black;
+  transition: all 0.3s ease;
+}
+
+.close-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 24px;
+  height: 18px;
+  position: relative;
+}
+
+.close-icon span {
+  width: 100%;
+  height: 2px;
+  background-color: black;
+  transition: all 0.3s ease;
+}
+
+.close-icon span:first-child {
+  transform: rotate(45deg);
+  position: absolute;
+  top: 8px;
+}
+
+.close-icon span:last-child {
+  transform: rotate(-45deg);
+  position: absolute;
+  top: 8px;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 40;
+}
+
+.mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-nav-menu {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header-title-mobile {
+  font-family: "Manrope", sans-serif;
+  font-weight: bold;
+  font-size: 18px;
+  color: #202020;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.mobile-nav-item {
+  cursor: pointer;
+  transition: color 0.3s ease;
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 20px;
+  padding: 8px 0;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.mobile-nav-item:hover {
+  color: #f0500a;
+}
+
+.mobile-nav-item.active {
+  color: #f0500a;
+}
+
+.mobile-nav-item:not(.active) {
+  color: black;
+}
+
+.mobile-contact-button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 24px;
+  border: 1px solid black;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+  justify-content: center;
+}
+
+.mobile-contact-button:hover {
+  background-color: #f0500a;
+  border-color: #f0500a;
+}
+
+.mobile-contact-button:hover .contact-text {
+  color: white;
+}
+
+.contact-text {
+  font-family: "Manrope", sans-serif;
+  font-weight: bold;
+  line-height: 20px;
+  font-size: 14px;
+  color: #202020;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+@media (max-width: 1200px) {
+  .header-left {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 875px) {
+  .header-container {
+    padding: 12px 16px;
+  }
+
+  .header-left {
+    gap: 20px;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .contact-button {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-left {
+    gap: 10px;
+  }
+
+  .logo-wrapper {
+    height: 50px;
+    width: 38px;
+  }
+
+  .mobile-menu-toggle {
+    padding: 4px;
+  }
+
+  .hamburger-icon,
+  .close-icon {
+    width: 20px;
+    height: 16px;
+  }
+}

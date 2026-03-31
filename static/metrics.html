@@ -5,199 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Evaluation Metrics - QA Dataset Generator</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: #f5f7fa;
-            min-height: 100vh;
-            line-height: 1.6;
-            color: #2c3e50;
-        }
-
-        .main-header {
-            background: #ffffff;
-            padding: 20px 40px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        
-        .header-container {
-            max-width: 1400px;
-            width: 100%;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: #000;
-        }
-
-        .logo-text {
-            font-size: 18px;
-            font-weight: 600;
-            color: #000;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: #2c3e50;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: #007bff;
-        }
-
-        .back-btn {
-            background: #007bff;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: background 0.2s;
-        }
-
-        .back-btn:hover {
-            background: #0056b3;
-        }
-
-        main {
-            max-width: 1400px;
-            width: 100%;
-            margin: 40px auto;
-            padding: 0 40px;
-        }
-
-        .page-header {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        .page-header h1 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-size: 2em;
-        }
-
-        .evaluation-dashboard {
-            margin: 30px 0;
-            padding: 30px;
-            background: white;
-            border: 2px solid #e1e8ed;
-            border-radius: 8px;
-        }
-
-        .evaluation-dashboard h2 {
-            color: #2c3e50;
-            margin-bottom: 25px;
-            font-size: 1.5em;
-            border-bottom: 2px solid #e1e8ed;
-            padding-bottom: 15px;
-        }
-
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 25px;
-            margin-top: 20px;
-        }
-
-        .metric-card {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid #e1e8ed;
-        }
-
-        .metric-card h3 {
-            color: #2c3e50;
-            margin-bottom: 15px;
-            font-size: 1.2em;
-        }
-
-        .quality-stats,
-        .usage-stats,
-        .similarity-info {
-            margin-bottom: 15px;
-        }
-
-        .stat-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #e1e8ed;
-        }
-
-        .stat-row:last-child {
-            border-bottom: none;
-        }
-
-        .stat-row span:first-child {
-            font-weight: 500;
-            color: #555;
-        }
-
-        .stat-row span:last-child {
-            font-weight: 600;
-            color: #2c3e50;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 50px;
-            color: #666;
-        }
-
-        .error {
-            text-align: center;
-            padding: 50px;
-            color: #dc3545;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles/theme.css">
+    <link rel="stylesheet" href="/static/styles/header.css">
+    <link rel="stylesheet" href="/static/styles/footer.css">
+    <link rel="stylesheet" href="/static/styles/pages.css">
 </head>
 <body>
-    <header class="main-header">
-        <div class="header-container">
-            <a href="/" class="logo">
-                <span class="logo-text">QA Dataset Generator</span>
-            </a>
-            <nav class="nav-links">
-                <a href="/results.html">Back to Results</a>
-                <a href="/" class="back-btn">Back to Generator</a>
-            </nav>
+    <header class="header-container">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="/" class="logo-wrapper" aria-label="G10X home">
+                    <img src="/static/g10x-header-logo.svg" alt="" class="logo-img" width="47" height="62" />
+                </a>
+                <p class="header-title">QA Dataset Generator</p>
+            </div>
         </div>
     </header>
 
-    <main>
+    <main class="app-main app-main--subpage">
+    <div class="app-main-inner app-main-inner--subpage">
+        <nav class="site-nav" aria-label="Site">
+            <a href="/">Generator</a>
+            <a href="/results.html">Results</a>
+            <a href="/coverage.html">Topic coverage</a>
+            <a href="/metrics.html" class="active">Evaluation metrics</a>
+        </nav>
+
         <div class="page-header">
             <h1>Evaluation Metrics</h1>
             <p>Comprehensive metrics and statistics for your generated QA dataset</p>
@@ -209,7 +45,7 @@
 
         <div id="errorState" class="error" style="display: none;">
             <p id="metricsErrorText">No evaluation metrics found. Please generate a dataset first.</p>
-            <a href="/" class="back-btn" style="display: inline-block; margin-top: 20px;">Go to Generator</a>
+            <a href="/" class="back-btn inline-back">Go to Generator</a>
         </div>
 
         <div id="evaluationMetricsDashboard" class="evaluation-dashboard" style="display: none;">
@@ -237,19 +73,25 @@
                             <span id="qualityMax">-</span>
                         </div>
                     </div>
-                    <canvas id="qualityDistributionChart"></canvas>
+                    <div class="chart-canvas-host">
+                        <canvas id="qualityDistributionChart"></canvas>
+                    </div>
                 </div>
 
                 <!-- Question Type Distribution -->
                 <div class="metric-card">
                     <h3>Question Type Distribution</h3>
-                    <canvas id="typeDistributionChart"></canvas>
+                    <div class="chart-canvas-host">
+                        <canvas id="typeDistributionChart"></canvas>
+                    </div>
                 </div>
 
                 <!-- Complexity Breakdown -->
                 <div class="metric-card">
                     <h3>Complexity Breakdown</h3>
-                    <canvas id="complexityChart"></canvas>
+                    <div class="chart-canvas-host">
+                        <canvas id="complexityChart"></canvas>
+                    </div>
                 </div>
 
                 <!-- Cross-Context Usage -->
@@ -273,7 +115,9 @@
                             <span id="documentLevelPercentage">-</span>%
                         </div>
                     </div>
-                    <canvas id="generationMethodChart"></canvas>
+                    <div class="chart-canvas-host">
+                        <canvas id="generationMethodChart"></canvas>
+                    </div>
                 </div>
 
                 <!-- Similarity Groups -->
@@ -288,32 +132,56 @@
                 </div>
             </div>
         </div>
+    </div>
     </main>
 
+    <footer class="footer-container">
+        <div class="footer-content">
+            <div class="footer-logo-wrapper">
+                <img src="/static/g10x-logo.svg" alt="G10X" class="footer-logo-img" width="32" height="43" />
+            </div>
+            <p class="footer-copyright">© G10X · QA Dataset Generator</p>
+        </div>
+    </footer>
     <script>
         let qualityChart = null;
         let typeChart = null;
         let complexityChart = null;
         let generationMethodChart = null;
 
+        function metadataHasDashboard(meta) {
+            return !!(meta && meta.evaluation_metrics);
+        }
+
         async function loadResultsPayload() {
+            let fromSession = null;
             const raw = sessionStorage.getItem('qaGenerationResults');
             if (raw) {
                 try {
-                    return JSON.parse(raw);
+                    fromSession = JSON.parse(raw);
                 } catch (e) {
                     console.warn('Invalid sessionStorage qaGenerationResults', e);
                 }
             }
+            let fromServer = null;
             try {
                 const r = await fetch('/api/qa-latest-results');
                 if (r.ok) {
-                    return await r.json();
+                    fromServer = await r.json();
                 }
             } catch (e) {
                 console.warn('Could not fetch /api/qa-latest-results', e);
             }
-            return null;
+            if (!fromSession) {
+                return fromServer;
+            }
+            if (!fromServer) {
+                return fromSession;
+            }
+            if (metadataHasDashboard(fromServer.metadata) && !metadataHasDashboard(fromSession.metadata)) {
+                return fromServer;
+            }
+            return fromSession;
         }
 
         async function loadMetricsData() {
@@ -330,7 +198,7 @@
                 if (!data.metadata || !data.metadata.evaluation_metrics) {
                     document.getElementById('loadingState').style.display = 'none';
                     document.getElementById('metricsErrorText').textContent =
-                        'Your last run has no evaluation_metrics block. Enable Document-level and/or Enhanced embedding, then generate again (traditional mode does not produce these charts).';
+                        'No evaluation metrics in this run. Generate a new dataset from the home page, then open this page again (metrics are saved with each successful generation).';
                     document.getElementById('errorState').style.display = 'block';
                     return;
                 }
@@ -377,13 +245,13 @@
                                     qs.distribution.fair || 0,
                                     qs.distribution.poor || 0
                                 ],
-                                backgroundColor: ['#28a745', '#17a2b8', '#ffc107', '#dc3545'],
+                                backgroundColor: ['#F0500A', '#D3072A', '#CFC5B7', '#521109'],
                                 borderWidth: 2
                             }]
                         },
                         options: {
                             responsive: true,
-                            maintainAspectRatio: true,
+                            maintainAspectRatio: false,
                             plugins: {
                                 legend: { display: false },
                                 tooltip: {
@@ -415,14 +283,14 @@
                             labels: Object.keys(typeData),
                             datasets: [{
                                 data: Object.values(typeData),
-                                backgroundColor: ['#007bff', '#28a745', '#ffc107', '#dc3545', '#6f42c1'],
+                                backgroundColor: ['#D3072A', '#F0500A', '#CFC5B7', '#521109', '#202020'],
                                 borderWidth: 2,
                                 borderColor: '#fff'
                             }]
                         },
                         options: {
                             responsive: true,
-                            maintainAspectRatio: true,
+                            maintainAspectRatio: false,
                             plugins: {
                                 legend: { position: 'bottom' },
                                 tooltip: {
@@ -453,14 +321,14 @@
                             labels: Object.keys(complexityData),
                             datasets: [{
                                 data: Object.values(complexityData),
-                                backgroundColor: ['#28a745', '#ffc107', '#dc3545'],
+                                backgroundColor: ['#F0500A', '#CFC5B7', '#D3072A'],
                                 borderWidth: 2,
                                 borderColor: '#fff'
                             }]
                         },
                         options: {
                             responsive: true,
-                            maintainAspectRatio: true,
+                            maintainAspectRatio: false,
                             plugins: {
                                 legend: { position: 'bottom' },
                                 tooltip: {
@@ -499,13 +367,13 @@
                             datasets: [{
                                 label: 'Number of Questions',
                                 data: Object.values(methods),
-                                backgroundColor: ['#007bff', '#28a745', '#ffc107', '#6f42c1'],
+                                backgroundColor: ['#D3072A', '#F0500A', '#CFC5B7', '#202020'],
                                 borderWidth: 2
                             }]
                         },
                         options: {
                             responsive: true,
-                            maintainAspectRatio: true,
+                            maintainAspectRatio: false,
                             plugins: {
                                 legend: { display: false },
                                 tooltip: {

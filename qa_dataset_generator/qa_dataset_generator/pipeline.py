@@ -157,6 +157,147 @@ class QADatasetPipeline:
             print(f"[✓] Saved contexts to {output_contexts_file}")
         
         return contexts
+
+    def _enrich_result_with_dashboard_metadata(
+        self,
+        pdf_paths: List[str],
+        contexts: List[Dict],
+        result: Dict,
+        target_total: Optional[int] = None,
+    ) -> None:
+        """
+        Add coverage, evaluation, evaluation_metrics, and categorization so the
+        web Results / Topic coverage / Evaluation metrics pages work for the
+        traditional (single-call Groq) pipeline — same signals as document-level.
+        Mutates result['metadata'] in place.
+        """
+        qa_pairs = result.get("data") or []
+        if not qa_pairs:
+            return
+        md = result.setdefault("metadata", {})
+
+        print("\n" + "=" * 60)
+        print("TRADITIONAL PIPELINE — Topic coverage & evaluation metrics")
+        print("=" * 60)
+
+        topic_extractor = TopicExtractor(max_topics=12)
+        topics = topic_extractor.extract_from_documents(
+            pdf_paths=list(pdf_paths),
+            contexts=contexts,
+            entity_tracking=None,
+            concept_aggregation=None,
+        )
+
+        if not topics:
+            print(
+                "\n[!] No topic phrases from headings/TF-IDF; "
+                "coverage will use 0 identified topics until content yields phrases."
+            )
+
+        print("\n[*] Analyzing topic coverage...")
+        coverage_analyzer = CoverageAnalyzer()
+        coverage_result = coverage_analyzer.analyze_coverage(
+            topics=topics or [],
+            qa_pairs=qa_pairs,
+            similarity_threshold=0.3,
+        )
+        coverage_metadata = {
+            "topics_identified": coverage_result["topics_identified"],
+            "topics_covered": coverage_result["topics_covered"],
+            "coverage_percentage": coverage_result["coverage_percentage"],
+            "topic_distribution": coverage_result["topic_distribution"],
+            "missing_topics": coverage_result["missing_topics"],
+            "total_questions": coverage_result.get("total_questions", len(qa_pairs)),
+            "avg_questions_per_topic": coverage_result.get("avg_questions_per_topic", 0),
+        }
+        print(
+            f"  [✓] Coverage: {coverage_result['topics_covered']}/"
+            f"{coverage_result['topics_identified']} topics "
+            f"({coverage_result['coverage_percentage']}%)"
+        )
+        print("\n[*] Evaluating coverage quality...")
+        evaluator = CoverageEvaluator()
+        evaluation_metadata = evaluator.evaluate_coverage(
+            coverage_result,
+            target_total=target_total,
+        )
+        print(
+            f"  [✓] Coverage status: {evaluation_metadata['coverage_status'].upper()} "
+            f"(quality score: {evaluation_metadata['quality_score']:.2f})"
+        )
+
+        print("\n[*] Organizing questions for metrics (type / complexity / similarity)...")
+        organizer = QuestionOrganizer()
+        organized = organizer.organize_questions(
+            qa_pairs,
+            sort_by_similarity=True,
+            group_similar=True,
+        )
+        by_type = organized.get("by_type", {})
+        by_complexity = organized.get("by_complexity", {})
+        type_counts = {k: len(v) for k, v in by_type.items()}
+        complexity_counts = {k: len(v) for k, v in by_complexity.items()}
+        similarity_group_count = len(organized.get("by_similarity", []))
+        categorization_metadata = {
+            "by_type": type_counts,
+            "by_complexity": complexity_counts,
+            "similarity_groups": similarity_group_count,
+        }
+        print(f"  [✓] Types: {type_counts}, complexity: {complexity_counts}")
+
+        evaluation_metrics: Dict = {}
+        quality_scores = [
+            qa.get("quality_score", 0)
+            for qa in qa_pairs
+            if isinstance(qa.get("quality_score"), (int, float))
+        ]
+        if quality_scores:
+            evaluation_metrics["quality_score"] = {
+                "min": round(min(quality_scores), 3),
+                "max": round(max(quality_scores), 3),
+                "avg": round(sum(quality_scores) / len(quality_scores), 3),
+                "median": round(sorted(quality_scores)[len(quality_scores) // 2], 3),
+                "distribution": {
+                    "excellent": sum(1 for s in quality_scores if s >= 0.8),
+                    "good": sum(1 for s in quality_scores if 0.6 <= s < 0.8),
+                    "fair": sum(1 for s in quality_scores if 0.4 <= s < 0.6),
+                    "poor": sum(1 for s in quality_scores if s < 0.4),
+                },
+            }
+
+        generation_methods: Dict[str, int] = {}
+        for qa in qa_pairs:
+            method = qa.get("generation_method") or "single_context"
+            generation_methods[method] = generation_methods.get(method, 0) + 1
+        evaluation_metrics["generation_methods"] = generation_methods
+        n = len(qa_pairs)
+        evaluation_metrics["cross_context_usage"] = {
+            "total_questions": n,
+            "single_context": generation_methods.get("single_context", 0),
+            "cross_context": generation_methods.get("cross_context", 0),
+            "aggregative": generation_methods.get("aggregative", 0),
+            "document_level_percentage": round(
+                (
+                    (
+                        generation_methods.get("cross_context", 0)
+                        + generation_methods.get("aggregative", 0)
+                    )
+                    / n
+                    * 100
+                )
+                if n
+                else 0,
+                2,
+            ),
+        }
+
+        md["categorization"] = categorization_metadata
+        md["coverage"] = coverage_metadata
+        md["evaluation"] = evaluation_metadata
+        if evaluation_metrics:
+            md["evaluation_metrics"] = evaluation_metrics
+
+        md["pipeline_mode"] = "traditional"
     
     def generate_qa_from_pdfs(
         self,
@@ -201,7 +342,12 @@ class QADatasetPipeline:
             output_file=output_qa_file,
             use_dynamic_qa_count=use_dynamic_qa_count
         )
-        
+        self._enrich_result_with_dashboard_metadata(
+            pdf_paths=pdf_paths,
+            contexts=contexts,
+            result=result,
+            target_total=target_total,
+        )
         return result
     
     def generate_qa_from_pdf_directory(
@@ -253,7 +399,18 @@ class QADatasetPipeline:
             output_file=output_qa_file,
             use_dynamic_qa_count=use_dynamic_qa_count
         )
-        
+        dir_paths = [
+            os.path.join(pdf_dir, f)
+            for f in sorted(os.listdir(pdf_dir))
+            if os.path.isfile(os.path.join(pdf_dir, f))
+        ]
+        pdf_paths_for_topics = [p for p in dir_paths if p.lower().endswith(".pdf")]
+        self._enrich_result_with_dashboard_metadata(
+            pdf_paths=pdf_paths_for_topics or dir_paths,
+            contexts=contexts,
+            result=result,
+            target_total=target_total,
+        )
         return result
     
     def generate_qa_document_level(
