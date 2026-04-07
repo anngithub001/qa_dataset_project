@@ -1,117 +1,17 @@
-# 📄 QA Dataset Creation from PDF using Bonito-style Pipeline + Hugging Face
+This project presents an end-to-end automated system designed to generate structured training datasets for Artificial Intelligence models from unstructured documents and database schemas. The system was developed as part of an AI internship and focuses on solving one of the major challenges in modern AI development, which is the lack of scalable and high-quality training data.
 
-## 📌 Project Overview
+The system consists of two core components: a Question–Answer dataset generator and a Natural Language to SQL dataset generator. Together, these components enable the transformation of raw textual and structured data into formats that can be directly used for training large language models and other machine learning systems.
 
-This project implements an end-to-end automated pipeline to generate a high-quality Question–Answer (QA) dataset from PDF documents.  
-The system converts raw PDF files into structured text, preprocesses and chunks the content, generates context-grounded questions and answers using Hugging Face models, applies quality filtering, and produces a fine-tuning-ready QA dataset.
+The Question–Answer dataset generator processes input documents through a sequence of stages that include text extraction, preprocessing, semantic chunking, embedding generation, question generation, answer extraction, and dataset structuring. Instead of relying on simple sentence splitting, the system uses semantic chunking techniques to preserve contextual meaning within text segments. Each chunk is converted into vector embeddings, which capture semantic relationships between different parts of the document and improve the relevance of generated outputs.
 
-The project follows a **Bonito-style synthetic QA generation methodology** implemented using the Hugging Face ecosystem.
+Based on these contextual representations, the system generates meaningful questions and corresponding answers that are grounded in the original document content. The generated question–answer pairs are compiled into structured datasets, ensuring that each entry maintains contextual accuracy and linguistic coherence. This approach allows the system to produce datasets suitable for training conversational AI models and question-answering systems.
 
----
+In addition to QA generation, the system incorporates a Natural Language to SQL dataset generator, which converts database schema information into training datasets. The system first extracts schema details such as tables, columns, and relationships, and then generates natural language questions that reflect real-world database queries. These questions are automatically translated into corresponding SQL queries, forming structured pairs that can be used to train models capable of understanding and generating database queries from natural language inputs.
 
-## 🏗️ Architecture Overview
+To ensure reliability and correctness, validation mechanisms are integrated into the pipeline. The SQL queries are checked for syntactic correctness and schema compatibility, while the generated question–answer pairs are evaluated for contextual relevance and accuracy. These validation steps improve the overall quality of the generated datasets and make them suitable for real-world AI training scenarios.
 
-The pipeline consists of the following layers:
+The system is designed with a modular architecture, where each stage of the pipeline operates as an independent component. This modular design improves scalability, maintainability, and flexibility, allowing new features or models to be integrated without affecting the overall workflow. The pipeline supports multiple dataset formats, including conversational formats such as Alpaca, ShareGPT, and OASST, ensuring compatibility with various AI training frameworks.
 
-1. Document Parsing Layer  
-2. Text Preprocessing Layer  
-3. Context Chunking Layer  
-4. QA Dataset Generation Layer (Bonito-style)  
-5. Quality Control & Validation Layer  
-6. Dataset Storage Layer  
-7. Fine-Tuning Ready Dataset  
+The final output of the system is a structured dataset that can be exported in formats such as JSON, JSONL, and Excel. These datasets can be directly used for fine-tuning large language models, training question-answering systems, or developing natural language interfaces for databases.
 
----
-
-## 📂 Folder Structure
-
-
-
----
-
-## 🔧 Technologies & Libraries Used
-
-### Libraries
-- Python 3.10
-- Unstructured
-- Tesseract OCR
-- spaCy
-- Hugging Face Transformers
-- Hugging Face Hub
-- SentencePiece
-- PyTorch
-
-### Models Used
-- Question Generation: `valhalla/t5-base-qg-hl`
-- Answer Generation: Hugging Face extractive QA model
-- Tokenization: T5 SentencePiece tokenizer
-
----
-
-## ⚙️ Installation & Setup
-
-### Create Virtual Environment
-```bash
-python -m venv venv
-venv\Scripts\activate
-
-
-Install Dependencies
-pip install -r requirements.txt
-
-Install spaCy Model
-python -m spacy download en_core_web_sm
-
-Install Tesseract OCR (Windows)
-
-Download from: https://github.com/UB-Mannheim/tesseract/wiki
-
-Add Tesseract to system PATH
-
-Verify:
-
-tesseract --version
-
-Pipeline Execution
-Step 1: Extract Text from PDF
-python src/extract_text.py
-
-
-Output: output/extracted_text/sample.txt
-
-Step 2: Preprocess Text & Create Context Chunks
-python src/preprocess.py
-
-
-Output: output/contexts/contexts.json
-
-Step 3: Question Generation (Bonito-style)
-python src/qa_generate.py
-
-
-Output:
-
-output/qa_pairs.json
-
-output/qa_with_answers.json
-
-Step 4: Quality Filtering
-python src/filter_qa.py
-
-
-Final Output:
-
-output/final_qa_dataset.json
-
-{
-  "context": "Text passage from PDF",
-  "question": "Generated question",
-  "answer": "Context-grounded answer"
-}
-
-
-Author
-
-Ann Maria Thomas
-MCA | AI Intern
-Project: Automated QA Dataset Generation
+Overall, this project demonstrates how automated pipelines combining Natural Language Processing techniques, embedding-based semantic understanding, and structured validation can significantly reduce manual effort in dataset creation while improving scalability and consistency. The system provides a practical foundation for dataset engineering in modern AI workflows and highlights the importance of automation in building large-scale AI training data.
